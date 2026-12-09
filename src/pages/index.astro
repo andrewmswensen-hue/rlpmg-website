@@ -230,12 +230,12 @@ const schemaNodes = [serviceNode({
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
           <article class="card card-hover card-link flex flex-col relative overflow-hidden">
-            <svg class="absolute right-3.5 bottom-3.5 w-[54px] h-[54px] text-crimson opacity-[.14] pointer-events-none"
+            <svg class="svc-ico absolute right-3.5 bottom-3.5 w-[54px] h-[54px] text-crimson opacity-[.14] pointer-events-none"
                  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"
                  set:html={serviceIcons[s.icon]} />
             <h3 class="relative text-[20px] mb-2">{s.h}</h3>
             <p class="relative text-[15px] text-muted mb-3.5 flex-1">{s.p}</p>
-            <a href={s.href} class="card-link-a self-start pr-16 font-sans text-[14px] font-semibold text-crimson no-underline">{s.cta} →</a>
+            <a href={s.href} class="card-link-a self-start pr-16 font-sans text-[14px] font-semibold text-crimson no-underline">{s.cta} <span class="svc-arrow" aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -475,6 +475,16 @@ const schemaNodes = [serviceNode({
   /* Where we work: five red region columns, always open. */
   /* Andrew, 2026-12-09: a white header with red type inside a red outline, which runs
      straight into the solid red city list below. */
+  /* Andrew, 2026-12-09: the same hover as the resident task cards. The corner icon
+     tips, grows a touch and darkens; the arrow slides. */
+  .svc-ico { transition: transform .25s cubic-bezier(.2, .7, .2, 1), opacity .2s; transform-origin: 70% 70%; }
+  .svc-arrow { display: inline-block; transition: transform .2s cubic-bezier(.2, .7, .2, 1); }
+  .card-link:hover .svc-ico, .card-link:focus-within .svc-ico { opacity: .32; transform: rotate(-8deg) scale(1.08); }
+  .card-link:hover .svc-arrow, .card-link:focus-within .svc-arrow { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .card-link:hover .svc-ico, .card-link:focus-within .svc-ico { transform: none; }
+    .card-link:hover .svc-arrow, .card-link:focus-within .svc-arrow { transform: none; }
+  }
   .region-col { background: #fff; color: var(--color-crimson); border: 2px solid var(--color-crimson); border-radius: 16px; overflow: hidden; }
   .region-h { font-size: 20px; line-height: 1.2; color: var(--color-crimson) !important; margin: 0; }
   /* Five columns: keep every region name on one line so the headers line up. */
