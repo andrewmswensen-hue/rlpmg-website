@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, kpis, rentPolicy, pricing, areas, areaUrl, usd } from '../../data/facts';
+import { company, kpis, domAnnual, rentPolicy, pricing, areas, areaUrl, usd } from '../../data/facts';
 import { partitionAreas } from '../../lib/areas';
 import { rentByBedroom } from '../../data/markets';
 
@@ -58,7 +58,6 @@ const bedroomRows = Object.entries(rentByBedroom).map(([beds, v]) => ({
   sample: v.sample,
 }));
 
-const dom = kpis.metrics.find((m) => m.id === 'dom')?.value;
 const occupancy = kpis.metrics.find((m) => m.id === 'occupancy')?.value;
 const repairDays = kpis.metrics.find((m) => m.id === 'repairDays')?.value;
 
@@ -74,7 +73,7 @@ const faq = [
   { q: 'What do I need to qualify for a rental?',
     a: 'Every applicant is screened on the same published criteria: identity, income, credit, rental history, and background. The full thresholds are on our application criteria page. [SOURCE NEEDED: income multiple, credit score minimum, and rental history requirements].' },
   { q: 'How fast do your rentals get leased?',
-    a: `Median days on market across the portfolio is ${dom} days as of ${kpis.asOfLabel}, measured as ${kpis.domDefinition.charAt(0).toLowerCase() + kpis.domDefinition.slice(1)} Portfolio occupancy is ${occupancy}.` },
+    a: `Across the portfolio, our typical annual average is ${domAnnual.phrase} on market. Portfolio occupancy is ${occupancy}.` },
   { q: 'Do you rent to applicants using a housing voucher?',
     a: 'Yes. Columbus City Code sections 2331.02 and 4551.03 prohibit refusing to rent to someone because their income includes housing assistance, and many surrounding Central Ohio municipalities have the same protection. We apply the same screening criteria to every applicant regardless of how the income arrives.' },
   { q: 'What areas do you have rentals in?',
@@ -164,7 +163,7 @@ const faq = [
         </li>
       </ol>
       <p class="text-[15px] text-muted mt-6">
-        Median days on market across our portfolio: {dom} days as of {kpis.asOfLabel}.
+        Our typical annual average across the portfolio: {domAnnual.phrase} on market.
       </p>
     </div>
   </section>

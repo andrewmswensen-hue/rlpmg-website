@@ -9,13 +9,31 @@
  * The stars are decorative because the rating is already stated in text right
  * next to them; announcing both would just read the same thing twice.
  */
-interface Props { rating: number; size?: number }
-const { rating, size = 15 } = Astro.props;
+interface Props {
+  rating: number; size?: number;
+  /** Fill the stars left to right once, when first seen (motion kit .rv-wipe). */
+  animate?: boolean;
+}
+const { rating, size = 15, animate = false } = Astro.props;
 const rounded = Math.round(rating * 2) / 2;
 const full = Math.floor(rounded);
 const half = rounded % 1 !== 0;
 const D = 'M8 1.4l2 4.1 4.5.7-3.3 3.2.8 4.5L8 11.8 4 13.9l.8-4.5L1.5 6.2 6 5.5z';
+/* For the animated version: a grey row with a gold row on top, clipped to the
+   rounded rating. The gap between stars is 2px. */
+const total = 5 * size + 4 * 2;
+const covered = full * (size + 2) + (half ? size / 2 : 0);
 ---
+{animate ? (
+<span class="relative inline-flex shrink-0" aria-hidden="true">
+  <span class="inline-flex items-center gap-[2px]">
+    {Array.from({ length: 5 }).map(() => (<svg width={size} height={size} viewBox="0 0 16 16"><path d={D} fill="#dde5eb" /></svg>))}
+  </span>
+  <span class="absolute inset-0 inline-flex items-center gap-[2px] rv-wipe" style={`--wipe-r:${total - covered}px;--i:3`}>
+    {Array.from({ length: 5 }).map(() => (<svg width={size} height={size} viewBox="0 0 16 16"><path d={D} fill="#f5a623" /></svg>))}
+  </span>
+</span>
+) : (
 <span class="inline-flex items-center gap-[2px] shrink-0" aria-hidden="true">
   {Array.from({ length: 5 }).map((_, i) => (
     <svg width={size} height={size} viewBox="0 0 16 16">
@@ -37,3 +55,4 @@ const D = 'M8 1.4l2 4.1 4.5.7-3.3 3.2.8 4.5L8 11.8 4 13.9l.8-4.5L1.5 6.2 6 5.5z'
     </svg>
   ))}
 </span>
+)}

@@ -51,7 +51,7 @@ const differences = [
   { h: 'A custom lease reviewed by legal counsel',
     p: 'Written for Ohio landlord-tenant law and Franklin County practice, not a form download.' },
   { h: 'We publish our operating numbers',
-    p: `The scorecard is public and refreshed monthly: ${kpis.metrics[0].value} median days on market, ${kpis.metrics[3].value} occupancy, ${kpis.metrics[6].value} of rent collected by the 5th.` },
+    p: `The scorecard is public and refreshed monthly: ${kpis.metrics[3].value} occupancy, ${kpis.metrics[6].value} of rent collected by the 5th.` },
   { h: 'Local since 2013',
     p: `The team works out of ${company.address.city}, Ohio. Nothing is managed remotely from another state.` },
   { h: 'We are selective about the work',
@@ -94,6 +94,8 @@ const related = [
     secondaryCta={{ label: 'Meet the team', href: '/team/' }}
   
     image={{ src: "team-hands", alt: "Colleagues putting their hands together in the middle of a group", widths: [640, 1000, 1400], ratio: 1.5 }}
+  
+    story="reviews"
   />
 
   <KeyFacts items={keyFacts} />

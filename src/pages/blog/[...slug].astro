@@ -74,6 +74,7 @@ const schemaNodes = [articleNode({
 <Base title={pageTitle(d.seoTitle ?? d.title, company.name)} description={desc} {breadcrumbs} {schemaNodes}
       datePublished={d.pubDate.toISOString()} dateModified={(d.updatedDate ?? d.pubDate).toISOString()}
       ogImage={d.heroImage}>
+  <div class="read-progress" aria-hidden="true"></div>
   <article>
     <header class="pt-12 pb-8">
       <div class="wrap max-w-[760px]">

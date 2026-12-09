@@ -253,6 +253,34 @@ export const kpis = {
 } as const;
 
 /**
+ * Days on market as a standing claim (Andrew, 2026-12-09): "Market changes week
+ * to week and month to month. Other than our scorecard, we're going to leave
+ * that off of places on the website unless we want to do an annual average DOM,
+ * which would be 14-17 as a healthy range."
+ *
+ * So the monthly `kpis` DOM figure appears ONLY on the scorecard (the
+ * /key-performance-indicators/ page and the homepage scorecard section).
+ * Everywhere else that needs a days-on-market number uses this annual range.
+ * Calculators default RL's days on market to `high`, the conservative end.
+ */
+export const domAnnual = {
+  low: 14,
+  high: 17,
+  phrase: '14 to 17 days',
+  note: 'Typical annual average days on market across our portfolio',
+} as const;
+
+/**
+ * The scorecard metrics for any page OTHER than the scorecard itself: the same
+ * list with the monthly days-on-market figure swapped for the annual range.
+ */
+export const kpiMetricsOffScorecard = kpis.metrics.map((m) =>
+  m.id === 'dom'
+    ? { id: 'dom', value: `${domAnnual.low} to ${domAnnual.high}`, label: 'Days on market, typical annual average' }
+    : m,
+);
+
+/**
  * The 35 communities we serve (docs/area-page-strategy.md, final page list). `slug` is the URL segment.
  * `existingUrl` marks the seven that already rank on the live site; those keep
  * their exact URLs so their search equity carries over untouched.

@@ -7,7 +7,7 @@ import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
 import Cta from '../../../components/Cta.astro';
 import CalcStickyBar from '../../../components/CalcStickyBar.astro';
-import { company, pricing, kpis, typicalManager, usd } from '../../../data/facts';
+import { company, pricing, kpis, domAnnual, typicalManager, usd } from '../../../data/facts';
 import { rentByBedroom } from '../../../data/markets';
 import { DAYS_IN_MONTH, lostRent, vacancyCost, compareManagers, stickyLine } from '../../../lib/calculators/vacancyCost';
 import { estimateRent, describeEstimate, sqftHint, BEDROOM_OPTIONS, BATHROOM_OPTIONS, bathLabel } from '../../../lib/calculators/rentEstimate';
@@ -27,7 +27,8 @@ import { estimateRent, describeEstimate, sqftHint, BEDROOM_OPTIONS, BATHROOM_OPT
  *   - The processed <script> at the bottom recomputes as the owner types. No
  *     network calls, no tracking, no storage, no email gate.
  * Every rent point comes from the portfolio medians in src/data/markets.ts and
- * every day count from the KPIs in facts.ts. RLPM's numbers reach the script
+ * every day count from facts.ts (turn time from the KPIs, days on market from
+ * domAnnual, the high end of the annual average range). RLPM's numbers reach the script
  * through data attributes on the form, never typed into the script.
  */
 
@@ -37,8 +38,14 @@ const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)?.value ?? '';
 const daily = (rent: number) => Math.round(rent / DAYS_IN_MONTH);
 const cost = (rent: number, days: number) => Math.round(lostRent(rent, days));
 
-/** Published KPI day counts, parsed so the page cannot drift from the scorecard. */
-const domDays = Number(kpi('dom'));
+/**
+ * Day counts. Turn time is the published KPI. Days on market is the high (conservative)
+ * end of our annual average range (domAnnual in facts.ts), never the monthly scorecard
+ * figure, which moves week to week (Andrew, 2026-12-09).
+ */
+const domDays = domAnnual.high;
+/** "the high end of our 14 to 17 day annual average", built from the fact bank. */
+const domHighNote = `the high end of our ${domAnnual.low} to ${domAnnual.high} day annual average`;
 const turnDays = Number(kpi('turn'));
 const cycleDays = domDays + turnDays;
 
@@ -126,7 +133,7 @@ const unitFields: Field[] = [
   { id: 'vc-rent', label: 'Monthly rent', value: D.rent, pre: '$', mode: 'decimal',
     hint: `Default: typical rent for a ${DEFAULT_BEDS} bed, ${DEFAULT_BATHS} bath home we manage. Type yours, or edit property details.` },
   { id: 'vc-days', label: 'Days vacant', value: D.days, post: 'days', mode: 'numeric',
-    hint: `Default: our median ${turnDays} days to turn plus ${domDays} days on market. Count from move-out to the first day of new rent.` },
+    hint: `Default: our median ${turnDays} days to turn plus ${domDays} days on market, ${domHighNote}. Count from move-out to the first day of new rent.` },
   { id: 'vc-vacant', label: 'Utilities, lawn and snow while empty', value: D.vacantMonthly, pre: '$', post: '/ month', mode: 'decimal',
     hint: 'Assumption. What you pay only because no resident is there.' },
   { id: 'vc-turn', label: 'Turn cost, one time', value: D.turn, pre: '$', mode: 'decimal',
@@ -164,7 +171,7 @@ const facts = [
   `Daily cost of a vacant unit equals monthly rent divided by ${DAYS_IN_MONTH}`,
   `At the ${usd(two.rent)} median 2 bed rent, that is ${usd(two.daily)} a day`,
   `At the ${usd(three.rent)} median 3 bed rent, that is ${usd(three.daily)} a day`,
-  `Median ${turnDays} days to turn a unit plus ${domDays} median days on market is a ${cycleDays}-day cycle`,
+  `Median ${turnDays} days to turn a unit plus ${domDays} days on market (${domHighNote}) is a ${cycleDays}-day cycle`,
   `A ${cycleDays}-day cycle on a 3 bed costs ${usd(three.atCycle)}, about ${three.pctOfYear}% of a year's gross rent`,
   `Portfolio occupancy is ${kpi('occupancy')}`,
   `${company.shortName} credits management fees back after ${VACANCY_CREDIT_DAYS} days of vacancy`,
@@ -175,7 +182,7 @@ const faq = [
   { q: 'How do you calculate the cost of a vacant rental property?',
     a: `Divide monthly rent by ${DAYS_IN_MONTH} to get the daily cost, then multiply by the number of days the unit is empty. At the ${usd(three.rent)} portfolio median for a Columbus 3 bed, that is ${usd(three.daily)} a day, ${usd(three.at30)} for a month and ${usd(three.at60)} for two. Then add the turn and leasing costs and the utilities, lawn and snow you pay while it is empty. Mortgage, taxes and insurance are paid either way, so they raise the cash you put in, not the cost of the vacancy.` },
   { q: 'How long does a rental usually sit empty?',
-    a: `Across the ${company.unitsManaged} units ${company.name} manages, median days on market is ${domDays} and median days to turn a unit is ${turnDays}, so a typical full cycle from move-out to signed lease runs about ${cycleDays} days. ${kpis.domDefinition} Portfolio occupancy is ${kpi('occupancy')}.` },
+    a: `Across the ${company.unitsManaged} units ${company.name} manages, our typical annual average is ${domAnnual.phrase} on market and median days to turn a unit is ${turnDays}. Using ${domDays} days on market, ${domHighNote}, a typical full cycle from move-out to signed lease runs about ${cycleDays} days. Portfolio occupancy is ${kpi('occupancy')}.` },
   { q: 'Is it worth holding out for a higher rent?',
     a: `Only if the wait is short. ${usd(RENT_CUT)} a month is ${usd(RENT_CUT * 12)} over a year. On a ${usd(three.rent)} 3 bed, that is the same as ${three.daysPerCut} extra vacant days, and on a ${usd(two.rent)} 2 bed it is ${two.daysPerCut} days. If holding the higher price costs more days than that, the lower rent earned more money.` },
   { q: 'What costs are there beyond the lost rent?',
@@ -206,7 +213,7 @@ const faq = [
     <div class="wrap max-w-[1060px]">
       <h2 id="calc-h" class="text-[clamp(28px,3.3vw,40px)]">What will your vacancy cost?</h2>
       <p class="text-[17px] text-muted mt-3 mb-7 max-w-[44em]">
-        Change any number and the result updates. Rent and days start at our portfolio medians. Every
+        Change any number and the result updates. Rent and days start at our own portfolio figures. Every
         other default is an assumption, so replace it with yours.
       </p>
 
@@ -270,7 +277,7 @@ const faq = [
           </fieldset>
 
           <section class="card !p-6 sm:!p-7 min-w-0" id="vc-results" aria-labelledby="vc-res-h">
-            <h3 id="vc-res-h" class="eyebrow !mb-1.5">This vacancy costs you</h3>
+            <h3 id="vc-res-h" class="eyebrow no-rule !mb-1.5">This vacancy costs you</h3>
             <p class="vc-total" id="vc-total">{usd(initial.total)}</p>
             <p class="text-[15px] text-muted mt-1 mb-0">
               <strong class="text-navy" id="vc-perday">{usd(initial.perDay)}</strong> per vacant day,
@@ -305,7 +312,7 @@ const faq = [
           <h3 class="text-[21px]">What would the same vacancy cost with us?</h3>
           <p class="text-[15px] text-muted mt-2 mb-5 max-w-[46em]">
             Same rent, turn cost and vacant-unit costs as above. Both sides get our median {turnDays}-day
-            turn plus their own days on market. Ours are our published {domDays}-day median and
+            turn plus their own days on market. Ours are {domDays} days on market, {domHighNote}, and a
             {' '}{usd(pricing.leasingFee)} leasing fee.
           </p>
           <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-start">
@@ -413,8 +420,8 @@ const faq = [
         </table>
       </div>
       <p class="text-[15.5px] text-muted mt-6">
-        The {cycleDays}-day column is our median turn of {turnDays} days plus our median {domDays} days on
-        market. {kpis.domDefinition} The last column is that cycle against twelve months of gross rent.
+        The {cycleDays}-day column is our median turn of {turnDays} days plus {domDays} days on market,
+        {' '}{domHighNote}. The last column is that cycle against twelve months of gross rent.
       </p>
     </div>
   </section>
@@ -472,7 +479,7 @@ const faq = [
           <h3 class="text-[19.5px] mb-3">A 3 bed at {usd(three.rent)}, turned and leased on schedule</h3>
           <p class="text-[15.5px] text-muted">
             Daily cost is {usd(three.rent)} divided by {DAYS_IN_MONTH}, or {usd(three.daily)}. The turn runs
-            our median {turnDays} days and the unit leases in our median {domDays} days on market, so
+            our median {turnDays} days and the unit leases in {domDays} days on market ({domHighNote}), so
             {' '}{cycleDays} vacant days in total.
           </p>
           <p class="text-[15.5px] text-navy font-semibold mt-3 mb-0">
@@ -548,7 +555,7 @@ const faq = [
       </div>
       <p class="text-[15.5px] text-muted mt-6">
         On a {usd(three.rent)} 3 bed, holding out for {usd(RENT_CUT)} more rent pays off only if it costs
-        fewer than {three.daysPerCut} extra vacant days. Our median days on market is {domDays}, so pricing
+        fewer than {three.daysPerCut} extra vacant days. Our typical annual average is {domAnnual.phrase} on market, so pricing
         to the market on day one usually beats testing a number for two weeks.
       </p>
       <p class="text-[15.5px] text-muted mt-4">
@@ -566,7 +573,7 @@ const faq = [
       <div class="mt-8"><Verified date="2026-09-09" /></div>
       <p class="text-[13px] text-faint mt-3">
         Rent medians are across the {company.unitsManaged} units {company.name} manages, as of
-        {' '}{kpis.asOfLabel}. Day counts come from our published scorecard. Calculator defaults marked as
+        {' '}{kpis.asOfLabel}. Turn time comes from our published scorecard, and days on market uses {domHighNote}. Calculator defaults marked as
         assumptions are placeholders for your own numbers. Figures are rounded to the nearest dollar and
         illustrate the formula; they are not a forecast for any specific property.
       </p>

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, usd } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, usd } from '../../data/facts';
 
 /**
  * Direct mail landing page. Noindexed on purpose: it exists to receive traffic
@@ -24,7 +24,7 @@ const description = 'Flat-fee property management for Columbus rental owners. No
       <ul class="mt-7 grid gap-1">
         {[
           `${company.unitsManaged} units managed across the Columbus metro`,
-          `${kpis.metrics.find((m) => m.id === 'dom')?.value} day median time on market`,
+          `${domAnnual.phrase} on market, our typical annual average`,
           `${kpis.metrics.find((m) => m.id === 'collectedBy5')?.value} of rent collected by the 5th`,
           `${pricing.portfolioDiscount.short}`,
         ].map((x) => (

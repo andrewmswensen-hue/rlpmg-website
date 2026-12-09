@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import MotionScript from '../components/MotionScript.astro';
 import Photo from '../components/Photo.astro';
 import Stars from '../components/Stars.astro';
+import PhotoStory from '../components/PhotoStory.astro';
 import PricingTable from '../components/PricingTable.astro';
 import Faq from '../components/Faq.astro';
-import { company, pricing, kpis, areas, areaUrl, areaRegions, usd, typicalManager } from '../data/facts';
+import { company, pricing, kpis, domAnnual, areas, areaUrl, areaRegions, usd, typicalManager } from '../data/facts';
 import { partitionAreas } from '../lib/areas';
 import { totalActiveDoors } from '../data/markets';
 import { serviceNode } from '../lib/schema';
@@ -101,7 +102,7 @@ const faq = [
   { q: 'What areas does RL Property Management serve?',
     a: `RL Property Management serves ${areas.length} communities across the Columbus, Ohio metro, including Columbus, Dublin, Upper Arlington, Westerville, Worthington, Gahanna, Hilliard, Powell, New Albany, Bexley, Grove City, Reynoldsburg and Pickerington.` },
   { q: 'How quickly does RL Property Management fill a vacancy?',
-    a: `Median days on market across the portfolio is ${kpi('dom')} days, and median time to turn a unit is ${kpi('turn')} days, as of ${kpis.asOfLabel}.` },
+    a: `Across the portfolio, our typical annual average is ${domAnnual.phrase} on market. The monthly figure moves with the season and is published on our scorecard. Median time to turn a unit is ${kpi('turn')} days, as of ${kpis.asOfLabel}.` },
   { q: 'How does RL Property Management bill repairs?',
     a: `In-house work is billed at ${usd(pricing.maintenance.inHouseHourly)} per hour plus a ${usd(pricing.maintenance.tripCharge)} trip charge, plus materials. Third-party vendor work is billed at vendor cost plus a ${pricing.maintenance.vendorProjectFeePct}% project management fee on vendor costs up to ${usd(pricing.maintenance.vendorProjectFeeAppliesUpTo)}, capped at ${usd(pricing.maintenance.vendorProjectFeeCap)} per project.` },
   { q: 'What insurance does RL Property Management require?',
@@ -133,7 +134,7 @@ const schemaNodes = [serviceNode({
       srcset="/images/photos/columbus-skyline-900.webp 900w, /images/photos/columbus-skyline-1400.webp 1400w, /images/photos/columbus-skyline-2000.webp 2000w"
       sizes="100vw" alt="" aria-hidden="true" width="2000" height="1125"
       loading="eager" fetchpriority="high" decoding="async"
-      class="absolute inset-0 -z-10 w-full h-full object-cover" />
+      class="absolute inset-0 -z-10 w-full h-full object-cover hero-push" />
     <div class="absolute inset-0 -z-10" aria-hidden="true"
          style="background:linear-gradient(180deg, rgb(11 34 48 / .55) 0%, rgb(11 34 48 / .72) 100%)"></div>
 
@@ -166,7 +167,7 @@ const schemaNodes = [serviceNode({
           </div>
           <ul class="hidden sm:flex flex-wrap gap-x-7 gap-y-2 text-[14.5px] text-muted mt-7 pt-6 border-t border-line">
             <li class="flex items-center gap-2"><span class="text-crimson font-extrabold" aria-hidden="true">✓</span> {company.unitsManaged} units managed</li>
-            <li class="flex items-center gap-2"><span class="text-crimson font-extrabold" aria-hidden="true">✓</span> {kpi('dom')}-day median time to lease</li>
+            <li class="flex items-center gap-2"><span class="text-crimson font-extrabold" aria-hidden="true">✓</span> {domAnnual.phrase} on market, annual average</li>
             <li class="flex items-center gap-2"><span class="text-crimson font-extrabold" aria-hidden="true">✓</span> {usd(pricing.leasingFee)} leasing fee</li>
           </ul>
         </div>
@@ -189,7 +190,7 @@ const schemaNodes = [serviceNode({
           </ul>
           <a href={company.reviews.url} target="_blank" rel="noopener"
              class="mt-6 pt-5 border-t border-line flex items-center gap-2 text-[13.5px] no-underline group">
-            <Stars rating={company.reviews.rating} />
+            <Stars rating={company.reviews.rating} animate />
             <span class="font-semibold text-navy group-hover:underline">{company.reviews.rating} out of 5</span>
             <span class="text-muted group-hover:underline">&middot; {company.reviews.display} Google reviews</span>
           </a>
@@ -260,11 +261,14 @@ const schemaNodes = [serviceNode({
           it is hidden from assistive technology and the list still reads as an
           ordered list of four steps.
         -->
-        <div class="hidden xl:block absolute left-[12.5%] right-[12.5%] top-[26px] h-px bg-line rv-grow-x" aria-hidden="true"></div>
+        <div class="hidden xl:block absolute left-[12.5%] right-[12.5%] top-[25px] h-[2px] bg-line" aria-hidden="true">
+          <div class="h-full bg-crimson rv-grow-x" style="--rv-gap:567ms;animation-duration:1.7s;animation-timing-function:linear"></div>
+        </div>
         {howItWorks.map((step, i) => (
-          <li class="relative text-center rv" style={`--i:${i}`}>
+          <li class="relative text-center rv" style={`--i:${i};--rv-gap:567ms`}>
             <div class="w-[52px] h-[52px] mx-auto rounded-full border-2 border-crimson bg-white
-                        grid place-items-center font-serif text-[20px] font-semibold text-navy relative z-10">
+                        grid place-items-center font-serif text-[20px] font-semibold text-navy relative z-10 rv-pop"
+                 style={`--i:${i};--rv-gap:567ms`}>
               {i + 1}
             </div>
             <h3 class="text-[20px] mt-5 mb-2.5">{step.h}</h3>
@@ -361,12 +365,9 @@ const schemaNodes = [serviceNode({
         </div>
         <p class="text-[13px] text-faint mt-5 mb-0">As of {kpis.asOfLabel}.</p>
       </div>
-      <div class="rounded-[18px] overflow-hidden aspect-[4/3] border border-line">
-        <Photo src="aerial-autumn-suburb" widths={[640, 1000, 1400]} ratio={3 / 2}
-               sizes="(max-width: 900px) 92vw, 46vw"
-               alt="An aerial view of a Central Ohio residential neighborhood in autumn, streets of homes under orange and red trees at sunset"
-               imgClass="w-full h-full object-cover" />
-      </div>
+      <PhotoStory kind="scorecard" frameClass="aspect-[4/3]" sizes="(max-width: 900px) 92vw, 46vw"
+        image={{ src: 'aerial-autumn-suburb', widths: [640, 1000, 1400], ratio: 3 / 2,
+                 alt: 'An aerial view of a Central Ohio residential neighborhood in autumn, streets of homes under orange and red trees at sunset' }} />
     </div>
   </section>
 
@@ -417,10 +418,10 @@ const schemaNodes = [serviceNode({
                 <span class="region-n">{list.length + named.length} communities</span>
               </summary>
               <ul class="region-list">
-                {list.map((a) => (
-                  <li><a href={a.href}><span>{a.name}</span><span class="region-arrow" aria-hidden="true">&rarr;</span></a></li>
+                {list.map((a, k) => (
+                  <li style={`--k:${k}`}><a href={a.href}><span>{a.name}</span><span class="region-arrow" aria-hidden="true">&rarr;</span></a></li>
                 ))}
-                {named.map((a) => (<li><span>{a.name}</span></li>))}
+                {named.map((a, k) => (<li style={`--k:${list.length + k}`}><span>{a.name}</span></li>))}
               </ul>
             </details>
           );
@@ -428,7 +429,13 @@ const schemaNodes = [serviceNode({
       </div>
       <script is:inline>
         if (matchMedia('(max-width: 639px)').matches)
-          document.querySelectorAll('details.region-col').forEach(function (d) { d.open = false; });
+          document.querySelectorAll('details.region-col').forEach(function (d) {
+            d.open = false;
+            d.addEventListener('toggle', function () {
+              if (!d.open) return;
+              d.classList.remove('is-opening'); void d.offsetWidth; d.classList.add('is-opening');
+            });
+          });
       </script>
       <p class="text-center mt-8 mb-0">
         <a href="/areas-we-serve/" class="font-sans text-[15.5px] font-semibold text-crimson no-underline hover:underline">See all {areas.length} areas we serve &rarr;</a>
@@ -495,6 +502,11 @@ const schemaNodes = [serviceNode({
   .region-list { list-style: none; margin: 0; padding: 4px 0 0; border-top: 1px solid rgb(255 255 255 / .25); }
   .region-list li { border-bottom: 1px solid rgb(255 255 255 / .14); }
   .region-list li:last-child { border-bottom: 0; }
+  /* B9 (2026-12-09): on phones, a region's cities slide in one after another when it opens. */
+  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .region-col.is-opening .region-list li { animation: region-in .38s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--k, 0) * 45ms); }
+    @keyframes region-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  }
   .region-list a, .region-list li > span {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 0; font-family: var(--font-sans); font-size: 15px; font-weight: 500;

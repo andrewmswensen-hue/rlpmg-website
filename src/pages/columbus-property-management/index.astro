@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, rentPolicy, areas, areaUrl, typicalManager, usd } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, kpiMetricsOffScorecard, rentPolicy, areas, areaUrl, typicalManager, usd } from '../../data/facts';
 import { partitionAreas } from '../../lib/areas';
 import { rentByBedroom } from '../../data/markets';
 import { serviceNode } from '../../lib/schema';
@@ -40,7 +40,7 @@ const typicalLeasing = typicalManager.leasingFee(avgRent);
 const keyFacts = [
   `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
   `${usd(pricing.leasingFee)} leasing fee on every plan, every time a unit turns`,
-  `Median ${kpis.metrics[0].value} days on market and ${kpis.metrics[1].value} days to turn a unit`,
+  `Median ${kpis.metrics[1].value} days to turn a unit`,
   `${kpis.metrics[6].value} of rent collected by the 5th, owner funds sent on the ${rentPolicy.ownerDisbursementDay}th`,
   `${pricing.portfolioDiscount.short}`,
 ];
@@ -74,7 +74,7 @@ const faq = [
   { q: 'Do you work with owners who have more than one property?',
     a: `Yes. Portfolio owners are the core of the business. ${pricing.portfolioDiscount.line}` },
   { q: 'How long does it take to rent a house in Columbus?',
-    a: `Median days on market across the ${company.unitsManaged} units under management is ${kpis.metrics[0].value} days, measured as ${kpis.domDefinition.charAt(0).toLowerCase() + kpis.domDefinition.slice(1)} Median time to turn a vacant unit is ${kpis.metrics[1].value} days.` },
+    a: `Across the ${company.unitsManaged} units under management, our typical annual average is ${domAnnual.phrase} on market. The monthly figure moves with the season and is published on our scorecard. Median time to turn a vacant unit is ${kpis.metrics[1].value} days.` },
   { q: 'Do I still pay a management fee while the unit is vacant?',
     a: 'Yes, management continues while we are marketing and maintaining the unit. If a property has been listed longer than 60 days, we proactively credit management fees back to your account.' },
   { q: 'What insurance do I need on a Columbus rental?',
@@ -102,6 +102,8 @@ const schemaNodes = [
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   
     image={{ src: "columbus-skyline", alt: "The downtown Columbus skyline seen across the Scioto Mile riverfront park on a clear autumn day", widths: [900, 1400, 2000], ratio: 1.77778 }}
+  
+    story="areas"
   />
 
   <KeyFacts items={keyFacts} />
@@ -175,7 +177,7 @@ const schemaNodes = [
         us or not.
       </p>
       <div class="grid gap-4 grid-cols-2 lg:grid-cols-4 mt-8">
-        {kpis.metrics.map((m) => (
+        {kpiMetricsOffScorecard.map((m) => (
           <div class="card text-center !p-5">
             <div class="font-sans text-[30px] font-extrabold tracking-[-.03em] text-navy leading-none">{m.value}</div>
             <div class="font-sans text-[13px] text-muted mt-2">{m.label}</div>
@@ -183,7 +185,8 @@ const schemaNodes = [
         ))}
       </div>
       <p class="text-[14px] text-faint mt-5">
-        Days on market is defined as: {kpis.domDefinition} Full methodology and history live on the
+        Days on market is shown as our typical annual average, because the monthly figure moves week to week.
+        The monthly figure, its definition, full methodology and history live on the
         {' '}<a href="/key-performance-indicators/" class="text-crimson font-semibold no-underline hover:underline">scorecard</a>.
       </p>
     </div>

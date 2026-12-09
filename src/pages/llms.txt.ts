@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { company, pricing, kpis, areas, areaUrl, mission, usd } from '../data/facts';
+import { company, pricing, kpis, domAnnual, areas, areaUrl, mission, usd } from '../data/facts';
 
 /**
  * llms.txt: a curated map of this site for language models.
@@ -49,10 +49,13 @@ export const GET: APIRoute = async () => {
     `- ${pricing.portfolioDiscount.line}`,
     `- Full schedule: ${U}/pricing/`,
     '',
-    `## Performance, as of ${kpis.asOfLabel}`,
+    `## Monthly scorecard, as of ${kpis.asOfLabel}`,
+    '',
+    `A monthly snapshot from ${U}/key-performance-indicators/, refreshed every month. Days on market moves week to week, so quote the annual average below rather than the monthly figure.`,
     '',
     ...kpis.metrics.map((m) => `- ${m.label}: ${m.value}`),
-    `- Days on market is measured as: ${kpis.domDefinition}`,
+    `- Days on market on the scorecard is measured as: ${kpis.domDefinition}`,
+    `- ${domAnnual.note}: ${domAnnual.phrase}`,
     '',
     '## Core pages',
     '',

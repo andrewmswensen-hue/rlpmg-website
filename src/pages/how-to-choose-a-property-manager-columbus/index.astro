@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, rentPolicy, typicalManager, usd } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, rentPolicy, typicalManager, usd } from '../../data/facts';
 import { articleNode, serviceNode } from '../../lib/schema';
 
 /**
@@ -84,7 +84,7 @@ const questions = [
     q: 'What is your days on market, and how do you measure it?',
     why: 'Every manager has a leasing statistic and almost none define it. Days from listing to lease signed, days from vacancy to move-in, and days from rent-ready to application are three very different numbers from the same portfolio.',
     look: 'The definition first, then the number, then how recently it was measured and across how many units. Without a definition, you cannot compare the number with figures from other managers.',
-    ours: `${kpis.metrics[0].value} days, defined as ${kpis.domDefinition.charAt(0).toLowerCase() + kpis.domDefinition.slice(1)} As of ${kpis.asOfLabel}.`,
+    ours: `A typical annual average of ${domAnnual.phrase} on market. The monthly figure, with its written definition, is on our published scorecard.`,
   },
   {
     q: 'What is your renewal rate and your collection rate?',

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { company, pricing, kpis, areas, areaUrl, mission, coreValues } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, areas, areaUrl, mission, coreValues } from '../../data/facts';
 
 /**
  * The whole fact bank as structured JSON, so an agent or answer engine can read
@@ -36,7 +36,12 @@ export const GET: APIRoute = () => {
       reserves: pricing.reserves,
       insuranceRequired: pricing.insuranceRequired,
     },
-    performance: { asOf: kpis.asOfLabel, metrics: kpis.metrics },
+    performance: {
+      asOf: kpis.asOfLabel,
+      note: 'Monthly scorecard snapshot. Days on market moves week to week; daysOnMarketAnnualAverage is the standing figure.',
+      metrics: kpis.metrics,
+      daysOnMarketAnnualAverage: { low: domAnnual.low, high: domAnnual.high, display: domAnnual.phrase, note: domAnnual.note },
+    },
     coreValues,
     areasServed: areas.map((a) => ({
       name: a.name, county: a.county, state: 'OH', url: `${company.url}${areaUrl(a)}`,

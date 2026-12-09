@@ -5,7 +5,7 @@ import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
 import CalcStickyBar from '../../components/CalcStickyBar.astro';
-import { company, pricing, kpis, usd } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, usd } from '../../data/facts';
 import { rentByBedroom } from '../../data/markets';
 import { serviceNode } from '../../lib/schema';
 import {
@@ -103,7 +103,7 @@ const groups: { legend: string; fields: Field[] }[] = [
   ] },
   { legend: 'Vacancy', fields: [
     { id: 'vacantDays', label: 'Days your units sat empty last year, all units combined', post: 'days', step: 1,
-      hint: `Our published medians: ${kpi('dom')} days on market and ${kpi('turn')} days to turn a unit.` },
+      hint: `Ours for comparison: ${domAnnual.phrase} on market (our typical annual average) and a median ${kpi('turn')} days to turn a unit.` },
     { id: 'vacancySavedPct', label: 'Share of those days a manager would save you', post: '%', step: 5, assumption: true,
       hint: 'Our starting assumption, not a measured figure. Change it to yours.' },
   ] },

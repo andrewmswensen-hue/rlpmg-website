@@ -6,7 +6,7 @@ import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
 import Cta from '../../../components/Cta.astro';
-import { company, pricing, kpis, commitments, rentPolicy, usd } from '../../../data/facts';
+import { company, pricing, kpis, domAnnual, commitments, rentPolicy, usd } from '../../../data/facts';
 import { rentByBedroom } from '../../../data/markets';
 import { serviceNode } from '../../../lib/schema';
 import LegalNote from '../../../components/LegalNote.astro';
@@ -69,7 +69,7 @@ const facts = [
   `A year of management costs about the same as ${mid.daysOfVacancy} days of vacancy at ${usd(mid.rent)} rent`,
   `Roughly ${pricing.eviction.disputeRatePct}% of rentals reach eviction, litigation or another significant dispute`,
   `A Franklin County eviction costs ${usd(pricing.eviction.hardCostTotal)} in hard costs before anyone's time`,
-  `Portfolio results: ${kpi('dom')} median days on market, ${kpi('renewal')} renewal rate, ${kpi('collectedBy5')} of rent collected by the 5th`,
+  `Portfolio results: ${kpi('renewal')} renewal rate, ${kpi('collectedBy5')} of rent collected by the 5th`,
   `Median ${kpi('repairDays')} days to close a repair, ${kpi('turn')} days to turn a unit`,
   `Self-managing is a real option. This page lists the work either way`,
 ];
@@ -78,7 +78,7 @@ const facts = [
 const jobs = [
   {
     h: 'Marketing and leasing the unit',
-    b: `Pricing the unit against live comparables, photographing it, writing the listing, syndicating it to every major portal, answering inquiries within hours rather than days, and running showings. Vacancy is the most expensive thing that happens to a rental, so speed here is worth more than almost anything else you do. Median days on market across our portfolio is ${kpi('dom')}. ${kpis.domDefinition}`,
+    b: `Pricing the unit against live comparables, photographing it, writing the listing, syndicating it to every major portal, answering inquiries within hours rather than days, and running showings. Vacancy is the most expensive thing that happens to a rental, so speed here is worth more than almost anything else you do. Across our portfolio, the typical annual average is ${domAnnual.phrase} on market.`,
     diy: 'Doable if you can answer inquiries during the workday and show the unit on evenings and weekends. A slow reply loses more leases than a bad property does.',
   },
   {
@@ -152,7 +152,7 @@ const faq = [
   { q: 'What does it cost to switch from self-managing to a manager?',
     a: `Nothing to start on an occupied unit: our startup fee is ${usd(pricing.startupFeeOccupied)}. On a vacant unit the fee varies by unit count and plan and is quoted in writing before you sign. A maintenance reserve of ${usd(pricing.reserves.min)} to ${usd(pricing.reserves.max)} per unit is held on your account so routine repairs do not wait on a funding request, and it stays your money.` },
   { q: 'Will a property manager get me more rent?',
-    a: `Not automatically, and any manager who promises that is guessing. A manager can change time on market, renewal rate and collection discipline. Across our portfolio that runs ${kpi('dom')} median days on market, a ${kpi('renewal')} renewal rate, ${kpi('occupancy')} occupancy and ${kpi('collectedBy5')} of rent collected by the 5th. Ask any manager for their numbers and the definition behind each one.` },
+    a: `Not automatically, and any manager who promises that is guessing. A manager can change time on market, renewal rate and collection discipline. Across our portfolio that runs a ${kpi('renewal')} renewal rate, ${kpi('occupancy')} occupancy and ${kpi('collectedBy5')} of rent collected by the 5th. Ask any manager for their numbers and the definition behind each one.` },
   { q: 'What should I do first if I want to compare the two?',
     a: `Price the property honestly, then run the vacancy math. A free rent evaluation gives you a written rent range and the comparables behind it, and it is yours to keep whether you hire us, hire someone else or keep managing it yourself. Portfolio medians across the ${company.unitsManaged} units we manage are ${usd(rentByBedroom['2'].median)} for a 2 bed and ${usd(rentByBedroom['3'].median)} for a 3 bed.` },
 ];
@@ -256,8 +256,8 @@ const schemaNodes = [
       <p class="text-[15.5px] text-muted mt-6">
         The last column cuts both ways. At {usd(mid.rent)} rent, a full year of
         management costs what {mid.daysOfVacancy} vacant days cost. If a manager leases your unit that much
-        faster than you would, the fee is paid for. If it does not, the fee is not paid for. Median days on market across
-        our portfolio is {kpi('dom')} and median days to turn a unit is {kpi('turn')}.
+        faster than you would, the fee is paid for. If it does not, the fee is not paid for. Across our portfolio,
+        the typical annual average is {domAnnual.phrase} on market, and median days to turn a unit is {kpi('turn')}.
       </p>
       <p class="text-[15.5px] text-muted mt-4">
         We deliberately do not publish an hours-per-unit-per-month figure for self-management. The numbers circulating online for this are not traceable, and putting one here would make

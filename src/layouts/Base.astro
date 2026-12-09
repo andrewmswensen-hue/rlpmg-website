@@ -15,6 +15,7 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MotionScript from '../components/MotionScript.astro';
 import { company } from '../data/facts';
 import { graph, organizationNode, websiteNode, webPageNode, breadcrumbNode, faqNode } from '../lib/schema';
 import { metaDescription, fitTitle } from '../lib/blog';
@@ -120,6 +121,7 @@ const jsonld = graph(
     <meta name="geo.placename" content="Columbus, Ohio" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} is:inline />
+    <MotionScript />
   </head>
   <body class={`${bodyClass} ${ownerSurface ? 'has-mobile-cta' : ''}`.trim()}>
     <a href="#main" class="skip-link">Skip to content</a>

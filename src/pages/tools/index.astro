@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, usd } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, usd } from '../../data/facts';
 import { rentByBedroom } from '../../data/markets';
 
 /**
@@ -23,7 +23,8 @@ const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)?.value ?? '';
 
 const DAYS_IN_MONTH = 30;
 const dailyThreeBed = Math.round(rentByBedroom['3'].median / DAYS_IN_MONTH);
-const domDays = Number(kpi('dom'));
+/** RL's days on market: the high (conservative) end of the annual average range, not the monthly scorecard figure. */
+const domDays = domAnnual.high;
 const turnDays = Number(kpi('turn'));
 const cycleDays = domDays + turnDays;
 
@@ -86,7 +87,7 @@ const facts = [
   'Nothing here is gated: no email, no account and no sales call',
   `Vacancy: a ${usd(rentByBedroom['3'].median)} 3 bed costs ${usd(dailyThreeBed)} for every day it sits empty`,
   `Reserves: ${usd(pricing.reserves.min)} to ${usd(pricing.reserves.max)} per unit, by plan`,
-  `A typical turn and lease-up cycle runs ${cycleDays} days: ${turnDays} to turn plus ${domDays} on market`,
+  `A typical turn and lease-up cycle runs ${cycleDays} days: ${turnDays} to turn plus ${domDays} on market, the high end of our ${domAnnual.low} to ${domAnnual.high} day annual average`,
   `Every figure is drawn from the ${company.unitsManaged} units we manage, and the source is named`,
   `Portfolio occupancy ${kpi('occupancy')}, renewal rate ${kpi('renewal')}`,
   'Use them against any manager, including us',

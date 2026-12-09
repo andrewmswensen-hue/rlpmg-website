@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, rentPolicy, areas, usd, pma } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, rentPolicy, areas, usd, pma } from '../../data/facts';
 import { serviceNode } from '../../lib/schema';
 import LegalNote from '../../components/LegalNote.astro';
 
@@ -116,7 +116,7 @@ const categories = [
       { q: 'Where do you advertise available rentals?',
         a: 'On every major rental portal plus our own site, with self-guided and agent-led showings. We do not advertise on classifieds sites that cannot verify a listing.' },
       { q: 'How long does it take to rent out a property in Columbus?',
-        a: `Median days on market across the portfolio is ${kpis.metrics[0].value} days, defined as ${kpis.domDefinition.charAt(0).toLowerCase() + kpis.domDefinition.slice(1)} Median time to turn a vacant unit is ${kpis.metrics[1].value} days.` },
+        a: `Across the portfolio, our typical annual average is ${domAnnual.phrase} on market. The monthly figure moves with the season and is published on our scorecard. Median time to turn a vacant unit is ${kpis.metrics[1].value} days.` },
       { q: 'Do you guarantee a lease will be signed by a certain date?',
         a: 'No. A guaranteed lease date means cutting rent or lowering the screening bar as the date nears, and both cost more than a few extra vacant days.' },
       { q: 'Do I still pay a management fee while the unit is vacant?',

@@ -7,7 +7,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, rentPolicy, areas, typicalManager, usd } from '../../data/facts';
+import { company, pricing, kpis, kpiMetricsOffScorecard, rentPolicy, areas, typicalManager, usd } from '../../data/facts';
 import { serviceNode } from '../../lib/schema';
 
 /**
@@ -94,7 +94,7 @@ const faq = [
   { q: 'What reporting do portfolio owners get?',
     a: 'Monthly statements per property and consolidated across the portfolio, year-end reporting for your accountant, and a live portal showing rent received, every expense and the invoice behind it.' },
   { q: 'What are the operating numbers?',
-    a: `As of ${kpis.asOfLabel}: ${kpis.metrics[0].value} median days on market, ${kpis.metrics[1].value} median days to turn a unit, ${kpis.metrics[2].value} lease renewal rate, ${kpis.metrics[3].value} portfolio occupancy, ${kpis.metrics[6].value} of rent collected by the 5th and ${kpis.metrics[5].value} median days to close a repair.` },
+    a: `As of ${kpis.asOfLabel}: ${kpis.metrics[1].value} median days to turn a unit, ${kpis.metrics[2].value} lease renewal rate, ${kpis.metrics[3].value} portfolio occupancy, ${kpis.metrics[6].value} of rent collected by the 5th and ${kpis.metrics[5].value} median days to close a repair.` },
 ];
 
 const schemaNodes = [
@@ -116,6 +116,8 @@ const schemaNodes = [
     wide
   
     image={{ src: "brick-home-lawn", alt: "A large brick two-story rental home with a manicured lawn and mature landscaping", widths: [640, 1000, 1400], ratio: 1.5 }}
+  
+    story="rents"
   />
 
   <KeyFacts items={keyFacts} />
@@ -213,7 +215,7 @@ const schemaNodes = [
         Every unit under management, as of {kpis.asOfLabel}, with each definition published.
       </p>
       <div class="grid gap-4 grid-cols-2 lg:grid-cols-4 mt-8">
-        {kpis.metrics.map((m) => (
+        {kpiMetricsOffScorecard.map((m) => (
           <div class="card text-center !p-5">
             <div class="font-sans text-[30px] font-extrabold tracking-[-.03em] text-navy leading-none">{m.value}</div>
             <div class="font-sans text-[13px] text-muted mt-2">{m.label}</div>
@@ -221,7 +223,7 @@ const schemaNodes = [
         ))}
       </div>
       <p class="text-[14px] text-faint mt-5">
-        Days on market is defined as: {kpis.domDefinition}
+        Days on market is shown as our typical annual average, because the monthly figure moves week to week.
         {' '}<a href="/key-performance-indicators/" class="text-crimson font-semibold no-underline hover:underline">Full methodology and history</a>.
       </p>
     </div>

@@ -1,0 +1,361 @@
+---
+/**
+ * PHOTO STORY (Andrew, 2026-12-09). A photo with a notched top-right corner and
+ * a small card that animates in over it, then a pill that pops in below. The
+ * idea came from a product site Andrew liked; the look is RL's own.
+ *
+ * Why it is cheap:
+ *  - The card is real HTML and CSS, not a GIF or a video. It adds a few hundred
+ *    bytes, not megabytes, and search engines read the text.
+ *  - It uses the shared motion kit (src/styles/motion.css). Each piece plays
+ *    once, the first time it is seen. With reduced motion, or without the
+ *    script, the finished card simply shows.
+ *  - The photo itself is unchanged and still loads first. The card animates
+ *    after it, so it never delays the largest paint.
+ *
+ * FACTS RULE: every number on a card comes from src/data/facts.ts or
+ * src/data/markets.ts. Days on market never appears here (Andrew, 2026-12-09:
+ * the monthly figure lives on the scorecard only).
+ *
+ * The card is aria-hidden: it illustrates what the page already says in words,
+ * so a screen reader would only hear it twice.
+ *
+ * The notch is drawn with three small blocks in the page background color
+ * (--ps-bg, white by default). Put the component on a white band, or set
+ * --ps-bg to match the band it sits on.
+ */
+import Photo from './Photo.astro';
+import Stars from './Stars.astro';
+import { kpis, company, pricing, rentPolicy, areas, areaRegions, usd, typicalManager } from '../data/facts';
+import { rentByBedroom } from '../data/markets';
+
+import type { StoryKind } from '../lib/photoStory';
+
+interface Props {
+  kind: StoryKind;
+  image: { src: string; alt: string; widths: number[]; ratio: number };
+  sizes?: string;
+  eager?: boolean;
+  /** Aspect classes for the photo frame. */
+  frameClass?: string;
+}
+const {
+  kind, image, sizes = '(max-width: 1024px) 92vw, 42vw', eager = false,
+  frameClass = 'aspect-[4/3] lg:aspect-[5/4]',
+} = Astro.props;
+
+const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)!.value;
+const pct = (id: string) => parseInt(kpi(id), 10);
+const avgRent = parseInt(kpi('avgRent').replace(/[^0-9]/g, ''), 10);
+const planTwo = pricing.plans[1].monthly;
+const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+
+/* Base delay so the card follows the photo instead of racing it. */
+const B = 2;
+const step = (n: number) => `--i:${B + n}`;
+
+const regionCounts = areaRegions.map((r) => ({ r, n: areas.filter((a) => a.region === r).length }));
+const regionPos: Record<string, [number, number]> = {
+  'Central Columbus': [110, 66], North: [110, 16], South: [110, 112], West: [40, 66], East: [180, 66],
+};
+const regionShort: Record<string, string> = { 'Central Columbus': 'Central' };
+
+const beds = (['1', '2', '3', '4'] as const).map((b) => ({ b, v: rentByBedroom[b].median }));
+const maxBed = Math.max(...beds.map((x) => x.v));
+---
+<figure class:list={['ps', `ps-${kind}`]}>
+  <div class:list={['ps-frame', frameClass]}>
+    <Photo src={image.src} alt={image.alt} widths={image.widths} ratio={image.ratio} eager={eager}
+           sizes={sizes} imgClass="w-full h-full object-cover" />
+    <span class="ps-notch" aria-hidden="true"></span>
+    <span class="ps-c ps-c1" aria-hidden="true"></span>
+    <span class="ps-c ps-c2" aria-hidden="true"></span>
+  </div>
+
+  <div class="ps-card rv" style={step(0)} aria-hidden="true">
+
+    {kind === 'scorecard' && (
+      <>
+        <div class="ps-head"><span>Scorecard</span><span class="ps-tag">{kpis.asOfLabel}</span></div>
+        <div class="ps-ring-row">
+          <svg class="ps-ring" viewBox="0 0 44 44" width="58" height="58">
+            <circle cx="22" cy="22" r="18" class="ps-ring-bg" />
+            <circle cx="22" cy="22" r="18" class="ps-ring-fg rv-x" pathLength="100"
+                    style={`--len:${pct('occupancy')};${step(1)}`} />
+          </svg>
+          <div>
+            <div class="ps-big"><span class="rv-count" style={`--to:${pct('occupancy')};${step(1)}`} data-suf="%">{kpi('occupancy')}</span></div>
+            <div class="ps-label">Portfolio occupancy</div>
+          </div>
+        </div>
+        <div class="ps-row"><span class="ps-label">Rent collected by the 5th</span><b>{kpi('collectedBy5')}</b></div>
+        <div class="ps-track"><span class="ps-fill rv-grow-x" style={`width:${kpi('collectedBy5')};${step(3)}`}></span></div>
+        <div class="ps-row mt-2.5"><span class="ps-label">Lease renewal rate</span><b>{kpi('renewal')}</b></div>
+        <div class="ps-track"><span class="ps-fill rv-grow-x" style={`width:${kpi('renewal')};${step(4)}`}></span></div>
+      </>
+    )}
+
+    {kind === 'rent' && (
+      <>
+        <div class="ps-head"><span>Resident portal</span><span class="ps-tag">Due {rentPolicy.dueDate}</span></div>
+        <div class="ps-label">Rent this month</div>
+        <div class="ps-big">{usd(avgRent)}</div>
+        <div class="ps-paybtn">
+          <span class="ps-pay-a">Pay rent</span>
+          <span class="ps-pay-b rv-x" style={step(3)}>Paid <span class="ps-tick-inline">✓</span></span>
+        </div>
+        <div class="ps-label mt-2">Posted to your ledger with a dated receipt</div>
+      </>
+    )}
+
+    {kind === 'repair' && (
+      <>
+        <div class="ps-head"><span>Work order</span><span class="ps-tag">Appliance</span></div>
+        <ol class="ps-steps">
+          {['Request submitted', 'Repair scheduled', 'Repair completed'].map((s, n) => (
+            <li class="rv-check" style={step(1 + n)}><span class="ps-tick rv-tick">✓</span>{s}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'leasing' && (
+      <>
+        <div class="ps-head"><span>Your listing</span><span class="ps-tag">Leasing</span></div>
+        <div class="ps-flow">
+          <svg viewBox="0 0 200 14" preserveAspectRatio="none" class="ps-flow-line" aria-hidden="true">
+            <line x1="12" y1="7" x2="188" y2="7" class="ps-flow-bg" />
+            <line x1="12" y1="7" x2="188" y2="7" class="ps-flow-fg rv-draw" pathLength="1" style={step(1)} />
+          </svg>
+          {[0, 1, 2].map((n) => (
+            <span class="ps-flow-pt" style={`left:${6 + n * 44}%`}>
+              <span class="ps-dot rv-pop" style={step(1 + n * 2)}></span>
+            </span>
+          ))}
+        </div>
+        <div class="ps-flow-labels">
+          {['Listed', 'Showings', 'Lease signed'].map((s) => <span>{s}</span>)}
+        </div>
+      </>
+    )}
+
+    {kind === 'statement' && (
+      <>
+        <div class="ps-head"><span>Owner statement</span><span class="ps-tag">Example</span></div>
+        <div class="ps-row rv" style={step(1)}><span class="ps-label">Rent collected</span><b>{usd(avgRent)}</b></div>
+        <div class="ps-row rv" style={step(2)}><span class="ps-label">Management</span><b class="text-muted">&minus;{usd(planTwo)}</b></div>
+        <div class="ps-rule"></div>
+        <div class="ps-row rv-pop" style={step(4)}><span class="ps-label !text-navy !font-semibold">Net to you</span><b class="ps-net">{usd(avgRent - planTwo)}</b></div>
+      </>
+    )}
+
+    {kind === 'collection' && (
+      <>
+        <div class="ps-head"><span>Rent collected</span><span class="ps-tag">{kpis.asOfLabel}</span></div>
+        <div class="ps-days">
+          {[1, 2, 3, 4, 5].map((d, n) => (
+            <span class="ps-day rv-pop" style={step(1 + n * .6)}>{ord(d)}</span>
+          ))}
+        </div>
+        <div class="ps-row mt-3"><span class="ps-label">Collected by the 5th</span><b class="ps-big !text-[22px]"><span class="rv-count" style={`--to:${pct('collectedBy5')};${step(4)}`} data-suf="%">{kpi('collectedBy5')}</span></b></div>
+        <div class="ps-track"><span class="ps-fill rv-grow-x" style={`width:${kpi('collectedBy5')};${step(4)}`}></span></div>
+      </>
+    )}
+
+    {kind === 'screening' && (
+      <>
+        <div class="ps-head"><span>Application review</span><span class="ps-tag">Screening</span></div>
+        <ol class="ps-steps ps-steps-tight">
+          {['Credit', 'Criminal', 'Income', 'Rental history', 'Eviction'].map((s, n) => (
+            <li class="rv-check" style={step(1 + n * .7)}><span class="ps-tick rv-tick">✓</span>{s}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'rents' && (
+      <>
+        <div class="ps-head"><span>Median rent</span><span class="ps-tag">Homes we manage</span></div>
+        <div class="ps-bars">
+          {beds.map((x, n) => (
+            <div class="ps-bar-col">
+              <span class="ps-bar-v rv" style={step(1.5 + n)}>{usd(x.v)}</span>
+              <span class="ps-bar rv-grow-y" style={`height:${Math.round((x.v / maxBed) * 64)}px;${step(1 + n)}`}></span>
+              <span class="ps-bar-k">{x.b} bd</span>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    {kind === 'reviews' && (
+      <>
+        <div class="ps-head"><span>Google reviews</span></div>
+        <div class="flex items-center gap-3">
+          <span class="ps-big !text-[34px]">{company.reviews.rating}</span>
+          <Stars rating={company.reviews.rating} size={18} animate />
+        </div>
+        <div class="ps-label mt-1.5">
+          <span class="rv-count" style={`--to:${parseInt(company.reviews.display, 10)};${step(2)}`} data-suf="+">{company.reviews.display}</span> reviews from owners and residents
+        </div>
+      </>
+    )}
+
+    {kind === 'areas' && (
+      <>
+        <div class="ps-head"><span>Where we work</span><span class="ps-tag">{areas.length} communities</span></div>
+        <svg viewBox="0 0 220 142" class="ps-map" aria-hidden="true">
+          <circle cx="110" cy="66" r="52" class="ps-map-ring" />
+          <path d="M110 16 V112 M40 66 H180" class="ps-map-road" />
+          {regionCounts.map(({ r, n }, k) => {
+            const [x, y] = regionPos[r];
+            return (
+              <g class="rv-x ps-pin" style={`--x:${x}px;--y:${y}px;${step(1 + k * .8)}`}>
+                <circle cx={x} cy={y} r="11" class="ps-pin-c" />
+                <text x={x} y={y + 3.6} class="ps-pin-n">{n}</text>
+                <text x={x} y={y + 23} class="ps-pin-l">{regionShort[r] ?? r}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </>
+    )}
+  </div>
+
+  <div class="ps-pill rv-pop" style={step(6)} aria-hidden="true">
+    {kind === 'scorecard' && <><span class="ps-chip">Monthly</span> Updated every month, good or bad</>}
+    {kind === 'rent' && <><span class="ps-chip">Online</span> Pay through the resident portal</>}
+    {kind === 'repair' && <><span class="ps-chip">{kpi('repairDays')} days</span> Median time to close a repair</>}
+    {kind === 'leasing' && <><span class="ps-chip">$0</span> Leasing fee. Typical: <s class="rv-strike" style={step(6)}>{usd(typicalManager.leasingFee(avgRent))}</s></>}
+    {kind === 'statement' && <><span class="ps-chip">The {ord(rentPolicy.ownerDisbursementDay)}</span> Owner payouts every month</>}
+    {kind === 'collection' && <><span class="ps-chip">The {ord(rentPolicy.ownerDisbursementDay)}</span> Paid out to owners</>}
+    {kind === 'screening' && <><span class="ps-chip">Written</span> Same criteria for every applicant</>}
+    {kind === 'rents' && <><span class="ps-chip">2026</span> From the rentals we manage</>}
+    {kind === 'reviews' && <><span class="ps-chip">{company.reviews.rating} of 5</span> Rated on Google</>}
+    {kind === 'areas' && <><span class="ps-chip">{areaRegions.length} regions</span> Across Central Ohio</>}
+  </div>
+</figure>
+
+<style>
+  .ps { --ps-bg: #fff; --R: 18px; --nw: 30%; --nh: 15%; position: relative; margin: 0 0 30px; }
+  .ps-frame { position: relative; border-radius: var(--R); overflow: hidden; isolation: isolate;
+    box-shadow: 0 24px 40px -28px rgb(18 49 67 / .45); }
+  .ps-frame :global(img) { display: block; }
+
+  /* The notch: a block in the page color, plus two small inverted corners so
+     every edge of the photo stays rounded. */
+  .ps-notch { position: absolute; top: 0; right: 0; width: var(--nw); height: var(--nh);
+    background: var(--ps-bg); border-bottom-left-radius: var(--R); z-index: 2; }
+  .ps-c { position: absolute; width: var(--R); height: var(--R); z-index: 2;
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--R) - .5px), var(--ps-bg) var(--R)); }
+  .ps-c1 { top: 0; right: var(--nw); }
+  .ps-c2 { top: var(--nh); right: 0; }
+
+  /* The card */
+  .ps-card { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: min(250px, 62%);
+    background: #fff; border: 1px solid var(--color-line); border-radius: 14px; padding: 13px 15px 14px;
+    box-shadow: 0 1px 2px rgb(18 49 67 / .06), 0 18px 38px -14px rgb(18 49 67 / .38);
+    font-family: var(--font-sans); color: var(--color-navy); font-size: 13px; line-height: 1.35; }
+  @media (min-width: 1024px) { .ps-card { right: -18px; bottom: 14%; } }
+  /* Phones: the card sits under the photo, overlapping its bottom edge, so it
+     never covers most of the picture. */
+  @media (max-width: 639px) {
+    .ps { margin-bottom: 8px; }
+    .ps-card { position: relative; right: auto; bottom: auto; width: min(270px, 82%);
+      margin: -64px 12px 0 auto; padding-bottom: 20px; }
+    .ps .ps-pill { position: relative; left: auto; bottom: auto; translate: none; z-index: 4;
+      display: flex; width: max-content; max-width: calc(100% - 24px); margin: -14px 20px 0 auto; }
+  }
+
+  .ps-head { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted);
+    margin-bottom: 9px; }
+  .ps-tag { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: 11px;
+    color: #fff; background: var(--color-navy); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .ps-label { color: var(--color-muted); font-size: 12px; }
+  .ps-big { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--color-navy); }
+  .ps-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .ps-row b { font-weight: 700; }
+  .ps-rule { height: 1px; background: var(--color-line); margin: 8px 0; }
+  .ps-net { color: var(--color-crimson); font-size: 17px; }
+
+  .ps-track { height: 7px; border-radius: 99px; background: var(--color-wash); margin-top: 5px; overflow: hidden; }
+  .ps-fill { display: block; height: 100%; border-radius: 99px; background: var(--color-navy); }
+
+  .ps-ring-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .ps-ring { transform: rotate(-90deg); flex: 0 0 auto; }
+  .ps-ring circle { fill: none; stroke-width: 5; }
+  .ps-ring-bg { stroke: var(--color-wash); }
+  .ps-ring-fg { stroke: var(--color-crimson); stroke-linecap: round; stroke-dasharray: var(--len) 100; }
+
+  .ps-paybtn { position: relative; margin-top: 10px; height: 34px; border-radius: 999px; overflow: hidden;
+    font-weight: 700; font-size: 13.5px; color: #fff; text-align: center; line-height: 34px; }
+  .ps-pay-a, .ps-pay-b { position: absolute; inset: 0; border-radius: 999px; }
+  .ps-pay-a { background: var(--color-crimson); }
+  .ps-pay-b { background: #1d7a4c; }
+  .ps-tick-inline { margin-left: 3px; }
+
+  .ps-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ps-steps-tight { gap: 6px; }
+  .ps-steps li { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+  .ps-tick { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--color-crimson); color: #fff; font-size: 11px; font-weight: 800; flex: 0 0 auto; }
+
+  .ps-flow { position: relative; height: 30px; margin-top: 2px; }
+  .ps-flow-labels { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .ps-flow-labels span:nth-child(2) { text-align: center; }
+  .ps-flow-labels span:nth-child(3) { text-align: right; }
+  .ps-flow-line { position: absolute; left: 0; right: 0; top: 6px; width: 100%; height: 14px; }
+  .ps-flow-line line { stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .ps-flow-bg { stroke: var(--color-wash); }
+  .ps-flow-fg { stroke: var(--color-crimson); }
+  .ps-flow-pt { position: absolute; top: 0; width: 0; display: flex; flex-direction: column; align-items: center; }
+  .ps-dot { width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; background: #fff; border: 3px solid var(--color-crimson); }
+
+  .ps-days { display: flex; gap: 5px; }
+  .ps-day { flex: 1; text-align: center; font-size: 11.5px; font-weight: 700; padding: 5px 0; border-radius: 8px;
+    background: var(--color-wash-soft); border: 1px solid var(--color-line); }
+
+  .ps-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; height: 104px; align-items: end; }
+  .ps-bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .ps-bar-v { font-size: 10.5px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; }
+  .ps-bar { display: block; width: 100%; min-height: 8px; border-radius: 5px 5px 2px 2px; background: var(--color-navy); }
+  .ps-bar-col:last-child .ps-bar { background: var(--color-crimson); }
+  .ps-bar-k { font-size: 11px; color: var(--color-muted); margin-top: 4px; }
+
+  .ps-map { display: block; width: 100%; height: auto; }
+  .ps-map-ring { fill: none; stroke: var(--color-line); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .ps-map-road { stroke: var(--color-wash); stroke-width: 3; fill: none; }
+  .ps-pin-c { fill: var(--color-crimson); }
+  .ps-pin-n { fill: #fff; font-size: 10px; font-weight: 800; text-anchor: middle; font-family: var(--font-sans); }
+  .ps-pin-l { fill: var(--color-navy); font-size: 9.5px; font-weight: 700; text-anchor: middle; font-family: var(--font-sans); }
+
+  /* The pill under the card, overlapping the photo's bottom edge. */
+  .ps-pill { position: absolute; z-index: 3; left: 50%; bottom: -17px; translate: -50% 0;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    background: #fff; border: 1px solid var(--color-line); border-radius: 999px; padding: 6px 13px 6px 6px;
+    box-shadow: 0 10px 24px -12px rgb(18 49 67 / .4);
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--color-navy); }
+  @media (min-width: 1024px) { .ps-pill { left: auto; right: 8%; translate: none; } }
+  @media (max-width: 420px) { .ps-pill { font-size: 11.5px; } }
+  .ps-chip { background: var(--color-crimson); color: #fff; font-weight: 800; font-size: 11px;
+    padding: 3px 8px; border-radius: 999px; letter-spacing: .02em; }
+  .ps-pill s { color: var(--color-muted); }
+  :global(.rv-js) .ps-pill s { text-decoration: none; }
+
+  /* Custom motions on the kit's .rv-x hook. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.rv-js) .ps-ring-fg { animation-name: ps-ring; animation-duration: 1.4s; }
+    @keyframes ps-ring { from { stroke-dasharray: 0 100; } to { stroke-dasharray: var(--len) 100; } }
+
+    :global(.rv-js) .ps-pay-b { animation-name: ps-paid; animation-duration: .5s; }
+    @keyframes ps-paid { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
+
+    :global(.rv-js) .ps-pin { animation-name: ps-drop; animation-duration: .6s; transform-box: fill-box; transform-origin: 50% 100%; }
+    @keyframes ps-drop {
+      0% { opacity: 0; transform: translateY(-14px) scale(.7); }
+      70% { opacity: 1; transform: translateY(2px) scale(1.04); }
+      100% { opacity: 1; transform: none; }
+    }
+  }
+</style>

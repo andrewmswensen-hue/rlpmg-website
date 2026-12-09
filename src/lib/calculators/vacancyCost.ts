@@ -120,7 +120,7 @@ export interface CompareInputs {
   /** The other manager: days on market and leasing charge as a percent of one month's rent. */
   otherDaysOnMarket: number;
   otherLeasingPct: number;
-  /** RL Property Management: published median days on market and leasing fee (facts.ts). */
+  /** RL Property Management: days on market (domAnnual.high, the high end of the annual average) and leasing fee (facts.ts). */
   rlDaysOnMarket: number;
   rlLeasingFee: number;
 }

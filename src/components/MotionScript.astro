@@ -1,8 +1,10 @@
 ---
 /**
  * Plays each motion-kit animation ONCE, the first time its element scrolls into
- * view (see src/styles/motion.css). Include this only on pages that animate:
- * every other page stays JavaScript-free. Safe to include twice on one page.
+ * view (see src/styles/motion.css). Since 2026-12-09 the layout loads it in the
+ * <head> of every page (about 700 bytes), so the eyebrow rules and the photo
+ * cards animate site-wide and nothing flickers on load. Pages that still
+ * include it directly are harmless: it runs once.
  *
  * Without this script, or with reduced motion, the CSS shows the finished state.
  * Elements a page script adds later (the rent vs. sell chart redraws on every
@@ -15,7 +17,7 @@
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root = document.documentElement;
   root.classList.add('rv-js');
-  var sel = '.rv,.rv-grow-y,.rv-grow-x,.rv-draw,.rv-check,.rv-count,.rv-strike,.rv-pop';
+  var sel = '.rv,.rv-grow-y,.rv-grow-x,.rv-draw,.rv-check,.rv-count,.rv-strike,.rv-pop,.rv-wipe,.rv-x,.eyebrow';
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }

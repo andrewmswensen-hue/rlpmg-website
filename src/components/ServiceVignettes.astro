@@ -16,7 +16,7 @@
  *    finished state is the default, so no-motion and no-CSS readers see the
  *    complete picture. No JavaScript.
  */
-import { pricing, kpis, rentPolicy, usd } from '../data/facts';
+import { pricing, kpis, domAnnual, rentPolicy, usd } from '../data/facts';
 import { rentByBedroom } from '../data/markets';
 
 type PanelId = 'leasing' | 'screening' | 'maintenance' | 'rent';
@@ -40,7 +40,6 @@ const ordinal = (n: number) => {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
 
-const dom = kpi('dom');
 const repairDays = kpi('repairDays');
 const collected = kpi('collectedBy5');
 const payoutDay = ordinal(rentPolicy.ownerDisbursementDay);
@@ -57,7 +56,7 @@ const collectDay = 5;
 
 const panels: { id: PanelId; href: string; label: string; line: string }[] = [
   { id: 'leasing', href: '/services/marketing-and-leasing/', label: 'Marketing and leasing',
-    line: `Listed, shown and leased. Median ${dom} days on market. ${usd(pricing.leasingFee)} leasing fee on every plan.` },
+    line: `Listed, shown and leased. Our typical annual average is ${domAnnual.phrase} on market. ${usd(pricing.leasingFee)} leasing fee on every plan.` },
   { id: 'screening', href: '/services/tenant-screening/', label: 'Tenant screening',
     line: `Every adult applicant is checked on credit, criminal record, income, rental history and eviction record, against one written standard.` },
   { id: 'maintenance', href: '/services/maintenance/', label: 'Maintenance',
@@ -128,8 +127,8 @@ const Outer = only ? 'div' : 'section';
                     </div>
                     <div class="vg-tiles">
                       <div class="vg-tile">
-                        <span class="vg-num"><span class="rv-count" style={`--to:${kpiInt('dom')};--i:1`} data-suf=" days">{dom} days</span></span>
-                        <span class="vg-tile-l">median on market</span>
+                        <span class="vg-num rv-pop" style="--i:1">{domAnnual.low} to {domAnnual.high}<small> days</small></span>
+                        <span class="vg-tile-l">on market, annual average</span>
                       </div>
                       <div class="vg-tile">
                         <span class="vg-num vg-accent rv-pop" style="--i:2">{usd(pricing.leasingFee)}</span>

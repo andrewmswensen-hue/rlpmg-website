@@ -7,7 +7,7 @@ import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
 import ServiceVignettes from '../../components/ServiceVignettes.astro';
-import { company, pricing, kpis, commitments, rentPolicy, areas, typicalManager, usd } from '../../data/facts';
+import { company, pricing, kpis, kpiMetricsOffScorecard, commitments, rentPolicy, areas, typicalManager, usd } from '../../data/facts';
 import { serviceNode } from '../../lib/schema';
 
 /**
@@ -53,7 +53,7 @@ const facts = [
   `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
   `${usd(pricing.leasingFee)} leasing fee on all three plans`,
   `${usd(pricing.startupFeeOccupied)} startup fee on an occupied unit`,
-  `Median ${kpi('dom')} days on market, median ${kpi('turn')} days to turn a unit`,
+  `Median ${kpi('turn')} days to turn a unit`,
   `${kpi('collectedBy5')} of rent collected by the 5th`,
   `Owner funds disbursed on the ${rentPolicy.ownerDisbursementDay}th of each month`,
   `${company.unitsManaged} units under management across ${areas.length} Central Ohio communities`,
@@ -216,18 +216,18 @@ import MotionScript from '../../components/MotionScript.astro';
     <div class="wrap max-w-[900px]">
       <h2 id="score-h" class="text-[clamp(28px,3.3vw,40px)]">How do you know a manager is doing the job?</h2>
       <p class="text-[17.5px] text-muted mt-4 mb-8 max-w-[46em]">
-        Ask for dated numbers and how each is measured. Ours are published. Median days on market
-        is measured as {kpis.domDefinition.charAt(0).toLowerCase() + kpis.domDefinition.slice(1)}
+        Ask for dated numbers and how each is measured. Ours are published, with definitions, on our
+        {' '}<a href="/key-performance-indicators/" class="text-crimson font-semibold no-underline hover:underline">scorecard</a>.
       </p>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {kpis.metrics.map((m) => (
+        {kpiMetricsOffScorecard.map((m) => (
           <div class="card !p-5">
             <div class="font-sans text-[30px] font-extrabold tracking-[-.04em] text-navy leading-none">{m.value}</div>
             <div class="text-[14px] text-muted mt-2">{m.label}</div>
           </div>
         ))}
       </div>
-      <p class="text-[14px] text-faint mt-5">Scorecard as of {kpis.asOfLabel}.</p>
+      <p class="text-[14px] text-faint mt-5">Scorecard as of {kpis.asOfLabel}. Days on market is shown as our typical annual average.</p>
     </div>
   </section>
 

@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Cta from '../../components/Cta.astro';
-import { company, pricing, kpis, areas, usd } from '../../data/facts';
+import { company, pricing, kpis, domAnnual, areas, usd } from '../../data/facts';
 import { rentByBedroom, rentByMarketAndBedroom } from '../../data/markets';
 import { serviceNode } from '../../lib/schema';
 
@@ -34,7 +34,7 @@ const breadcrumbs = [
 const keyFacts = [
   'Free, written, and yours whether or not you hire us',
   `Priced against the ${company.unitsManaged} units we manage, not a national estimate tool`,
-  `Median ${kpis.metrics[0].value} days on market across the portfolio`,
+  `${domAnnual.phrase} on market across the portfolio, our typical annual average`,
   'No fee to place a resident if you do hire us',
 ];
 
@@ -73,7 +73,7 @@ const faq = [
   { q: 'What happens after I submit the form?',
     a: 'Our team reviews the address, pulls comparable listings and our own leasing data, and emails you a written rent range with the comps attached. If anything is unclear, we call before guessing.' },
   { q: 'Does pricing rent too high cost me money?',
-    a: `Yes, usually more than the extra rent is worth: every vacant month costs a full month of rent, so a listing that sits two extra months takes years to break even. Pricing under market is the opposite mistake, because the low number is locked in for a year. Median days on market across our portfolio is ${kpis.metrics[0].value} days.` },
+    a: `Yes, usually more than the extra rent is worth: every vacant month costs a full month of rent, so a listing that sits two extra months takes years to break even. Pricing under market is the opposite mistake, because the low number is locked in for a year.` },
   { q: 'What does it cost to have you manage the property afterward?',
     a: `A flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month depending on plan, with a ${usd(pricing.leasingFee)} leasing fee and no startup fee on an occupied unit. The complete fee schedule is published.` },
   { q: 'Do you evaluate more than one property at a time?',

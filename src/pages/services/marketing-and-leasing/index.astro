@@ -7,7 +7,7 @@ import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
 import Cta from '../../../components/Cta.astro';
 import Photo from '../../../components/Photo.astro';
-import { company, pricing, kpis, rentPolicy, typicalManager, usd } from '../../../data/facts';
+import { company, pricing, kpis, domAnnual, rentPolicy, typicalManager, usd } from '../../../data/facts';
 import { serviceNode } from '../../../lib/schema';
 
 /**
@@ -24,7 +24,7 @@ const photoFee = pricing.otherFees.find((f) => f.name === 'Property photography'
 const title = 'Rental Marketing and Leasing in Columbus, Ohio | RL Property Management';
 const description =
   `How a Columbus rental gets photographed, priced, syndicated, shown and leased. ` +
-  `${usd(pricing.leasingFee)} leasing fee on every plan, median ${kpi('dom')} days on market. Photography is billed separately at $250 to $450.`;
+  `${usd(pricing.leasingFee)} leasing fee on every plan, ${domAnnual.phrase} on market as a typical annual average. Photography is billed separately at $250 to $450.`;
 const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Services', path: '/services/' },
@@ -33,12 +33,12 @@ const breadcrumbs = [
 
 const answer =
   `Marketing a rental means pricing it to the comps, photographing it well, syndicating the listing everywhere, ` +
-  `and showing it quickly. ${company.name} charges ${usd(pricing.leasingFee)} to lease a unit, and median time ` +
-  `on market is ${kpi('dom')} days.`;
+  `and showing it quickly. ${company.name} charges ${usd(pricing.leasingFee)} to lease a unit, and our typical ` +
+  `annual average is ${domAnnual.phrase} on market.`;
 
 const facts = [
   `${usd(pricing.leasingFee)} leasing fee on all three plans, every time the unit turns`,
-  `Median ${kpi('dom')} days on market across the portfolio`,
+  `${domAnnual.phrase} on market across the portfolio, our typical annual average`,
   `Median ${kpi('turn')} days to turn a unit between residents`,
   `${kpi('renewal')} lease renewal rate, so units turn less often`,
   `${kpi('occupancy')} portfolio occupancy`,
@@ -76,7 +76,7 @@ const faq = [
   { q: 'How much does it cost to lease a rental property in Columbus?',
     a: `${company.name} charges ${usd(pricing.leasingFee)} to place a resident, on every plan. Most Columbus managers charge about ${typicalManager.leasingFeePhrase}, which on the ${kpi('avgRent')} average rent under our management is about ${usd(typicalManager.leasingFee(avgRentNum))} each time the unit turns. Photography is the one leasing cost we bill separately, at $250 to $450.` },
   { q: 'How long does it take to rent a house in Columbus?',
-    a: `Median days on market across our portfolio is ${kpi('dom')}. That is measured as ${kpis.domDefinition.charAt(0).toLowerCase() + kpis.domDefinition.slice(1)} When a unit sits past 60 days, the cause is almost always pricing or condition rather than marketing.` },
+    a: `Across our portfolio, our typical annual average is ${domAnnual.phrase} on market. The monthly figure moves with the season and is published on our scorecard. When a unit sits past 60 days, the cause is almost always pricing or condition rather than marketing.` },
   { q: 'Is photography included in the leasing fee?',
     a: `No. Photography is billed separately at $250 to $450 by property size, at vendor cost plus our standard markup, on new vacant units and units with major cosmetic work (effective October 1, 2026). Existing photos that still represent the property are reused at no charge, and the photos are yours to keep.` },
   { q: 'What happens if my property does not lease?',
@@ -109,6 +109,8 @@ const schemaNodes = [
     secondaryCta={{ label: 'See pricing', href: '/pricing/' }}
   
     image={{ src: "for-rent-sign", alt: "A For Rent sign in the front garden of a single-family home with a covered porch", widths: [640, 1000, 1400], ratio: 1.5 }}
+  
+    story="leasing"
   />
 
   <KeyFacts items={facts} />
