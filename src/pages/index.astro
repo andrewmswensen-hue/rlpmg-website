@@ -262,7 +262,7 @@ const schemaNodes = [serviceNode({
           ordered list of four steps.
         -->
         <div class="hidden xl:block absolute left-[12.5%] right-[12.5%] top-[25px] h-[2px] bg-line" aria-hidden="true">
-          <div class="h-full bg-crimson rv-grow-x" style="--rv-gap:567ms;animation-duration:1.7s;animation-timing-function:linear"></div>
+          <div class="h-full bg-crimson rv-grow-x" style="--rv-gap:567ms;animation-duration:calc(1.7s * var(--rv-pace, 1));animation-timing-function:linear"></div>
         </div>
         {howItWorks.map((step, i) => (
           <li class="relative text-center rv" style={`--i:${i};--rv-gap:567ms`}>
