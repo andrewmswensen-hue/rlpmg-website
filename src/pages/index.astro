@@ -476,10 +476,10 @@ const schemaNodes = [serviceNode({
   /* Andrew, 2026-12-09: a white header with red type inside a red outline, which runs
      straight into the solid red city list below. */
   /* Andrew, 2026-12-09: the same hover as the resident task cards. The corner icon
-     tips, grows a touch and darkens; the arrow slides. */
-  .svc-ico { transition: transform .25s cubic-bezier(.2, .7, .2, 1), opacity .2s; transform-origin: 70% 70%; }
+     tips, grows a touch and turns full red; the arrow slides. */
+  .svc-ico { transition: transform .25s cubic-bezier(.2, .7, .2, 1), opacity .25s; transform-origin: 70% 70%; }
   .svc-arrow { display: inline-block; transition: transform .2s cubic-bezier(.2, .7, .2, 1); }
-  .card-link:hover .svc-ico, .card-link:focus-within .svc-ico { opacity: .32; transform: rotate(-8deg) scale(1.08); }
+  .card-link:hover .svc-ico, .card-link:focus-within .svc-ico { opacity: 1; transform: rotate(-8deg) scale(1.08); }
   .card-link:hover .svc-arrow, .card-link:focus-within .svc-arrow { transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) {
     .card-link:hover .svc-ico, .card-link:focus-within .svc-ico { transform: none; }
