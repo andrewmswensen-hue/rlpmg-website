@@ -95,7 +95,7 @@ For a single-family owner, new Class A apartments are a pricing ceiling on small
 
 Seasonality follows the broader Columbus pattern: spring and summer bring the most applicants, and November and December listings tend to sit longer. Plant hiring and job transfers soften that curve somewhat but do not erase it. If a lease ends in winter, offer a [renewal term](/services/marketing-and-leasing/) that rolls the next expiration into spring. RLPM’s guide on [how long it takes to rent a property in Columbus](/blog/how-long-to-rent-property-columbus-2026/) covers timing strategy in more depth.
 
-For current managed-portfolio benchmarks, RLPM publishes a [live KPI scorecard](/key-performance-indicators/). As of July 2026 it showed a median of 11 days on market and 91% occupancy across the Columbus-area portfolio. Those are metro figures, not Marysville-only numbers.
+For current managed-portfolio benchmarks, RLPM publishes a [live KPI scorecard](/key-performance-indicators/). As of July 2026 it showed 91% occupancy across the Columbus-area portfolio, and homes typically lease in 14 to 17 days on market on an annual average. Those are metro figures, not Marysville-only numbers.
 
 ## What Investors Should Know Before Buying
 

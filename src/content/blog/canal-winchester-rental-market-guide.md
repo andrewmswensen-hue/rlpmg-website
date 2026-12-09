@@ -106,7 +106,7 @@ Canal Winchester demand is family-shaped, and family moves cluster around the sc
 
 Two different clocks get confused in market write-ups. On the **for-sale** side, RLPM’s [2026 market report](/2026-columbus-market-report/) found Columbus-area homes taking 46 to 49 days to sell in winter, compressing to 29 days by May, and Redfin put Canal Winchester’s own median at 34 days in June 2026 with a 99.8 percent sale-to-list ratio. That is the acquisition clock, and it argues for shopping in the slower winter window.
 
-Leasing runs much faster. RLPM’s [live KPI scorecard](/key-performance-indicators/) showed a median 11 days on market to lease and a median 12-day turn as of July 2026, against 91 percent occupancy and a 72 percent renewal rate. The report’s 95 percent-plus occupancy benchmark is the target; the scorecard is one real portfolio in one month. Check the live page for current figures.
+Leasing runs much faster. RLPM’s [live KPI scorecard](/key-performance-indicators/) showed a median 12-day turn as of July 2026, against 91 percent occupancy and a 72 percent renewal rate, and homes typically lease in 14 to 17 days on market on an annual average. The report’s 95 percent-plus occupancy benchmark is the target; the scorecard is one real portfolio in one month. Check the live page for current figures.
 
 Set lease end dates deliberately. A 14-month or 10-month term that lands a renewal decision in late spring is worth more than the extra month of rent from a term expiring in January.
 

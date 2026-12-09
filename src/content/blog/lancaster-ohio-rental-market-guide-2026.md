@@ -85,7 +85,7 @@ First, residents move less often. In ACS 2020 to 2024 data, [85.3% of Lancaster 
 
 Second, the seasonal curve is visible in the data. Zumper showed Lancaster rents down 3% month over month in September 2026, and Redfin’s median dropped 6.6% over the same stretch. That matches the pattern across Central Ohio: the strongest leasing window runs from late spring through August, and listings that hit the market in November or December tend to sit longer or need a sharper price.
 
-Plan on 4 to 6 weeks to lease once a home is rent-ready, which is the range RL Property Management uses for its own budgeting. Portfolio-wide performance, including median days on market (11 days as of July 2026), is updated on the [live KPI scorecard](/key-performance-indicators/). For a longer walkthrough of timing and pricing, see [how long it takes to rent a property in Columbus](/blog/how-long-to-rent-property-columbus-2026/).
+Plan on 4 to 6 weeks to lease once a home is rent-ready, which is the range RL Property Management uses for its own budgeting. Across the portfolio, days on market runs 14 to 17 days as a typical annual average, and monthly performance is updated on the [live KPI scorecard](/key-performance-indicators/). For a longer walkthrough of timing and pricing, see [how long it takes to rent a property in Columbus](/blog/how-long-to-rent-property-columbus-2026/).
 
 ## What Investors Should Know Before Buying
 

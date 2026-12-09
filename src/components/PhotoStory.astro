@@ -1,7 +1,8 @@
 ---
 /**
- * PHOTO STORY (Andrew, 2026-12-09). A photo with a notched top-right corner and
- * a small card that animates in over it, then a pill that pops in below. The
+ * PHOTO STORY (Andrew, 2026-12-09). A rounded photo with a small card that
+ * animates in over its right edge, then a pill that pops in below. (A notched
+ * corner was tried the same day and dropped as too much.) The
  * idea came from a product site Andrew liked; the look is RL's own.
  *
  * Why it is cheap:
@@ -19,10 +20,6 @@
  *
  * The card is aria-hidden: it illustrates what the page already says in words,
  * so a screen reader would only hear it twice.
- *
- * The notch is drawn with three small blocks in the page background color
- * (--ps-bg, white by default). Put the component on a white band, or set
- * --ps-bg to match the band it sits on.
  */
 import Photo from './Photo.astro';
 import Stars from './Stars.astro';
@@ -67,9 +64,6 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   <div class:list={['ps-frame', frameClass]}>
     <Photo src={image.src} alt={image.alt} widths={image.widths} ratio={image.ratio} eager={eager}
            sizes={sizes} imgClass="w-full h-full object-cover" />
-    <span class="ps-notch" aria-hidden="true"></span>
-    <span class="ps-c ps-c1" aria-hidden="true"></span>
-    <span class="ps-c ps-c2" aria-hidden="true"></span>
   </div>
 
   <div class="ps-card rv" style={step(0)} aria-hidden="true">
@@ -237,26 +231,21 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 </figure>
 
 <style>
-  .ps { --ps-bg: #fff; --R: 18px; --nw: 30%; --nh: 15%; position: relative; margin: 0 0 30px; }
-  .ps-frame { position: relative; border-radius: var(--R); overflow: hidden; isolation: isolate;
-    box-shadow: 0 24px 40px -28px rgb(18 49 67 / .45); }
+  .ps { position: relative; margin: 0 0 30px; }
+  .ps-frame { position: relative; border-radius: 18px; overflow: hidden; isolation: isolate;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 1px 2px rgb(18 49 67 / .05), 0 14px 36px rgb(18 49 67 / .10); }
+  /* Tablet and up: the photo is a little narrower than its column, so the card
+     hangs past its right edge and covers less of the picture. */
+  @media (min-width: 640px) { .ps-frame { width: 86%; } }
   .ps-frame :global(img) { display: block; }
-
-  /* The notch: a block in the page color, plus two small inverted corners so
-     every edge of the photo stays rounded. */
-  .ps-notch { position: absolute; top: 0; right: 0; width: var(--nw); height: var(--nh);
-    background: var(--ps-bg); border-bottom-left-radius: var(--R); z-index: 2; }
-  .ps-c { position: absolute; width: var(--R); height: var(--R); z-index: 2;
-    background: radial-gradient(circle at 0 100%, transparent calc(var(--R) - .5px), var(--ps-bg) var(--R)); }
-  .ps-c1 { top: 0; right: var(--nw); }
-  .ps-c2 { top: var(--nh); right: 0; }
 
   /* The card */
   .ps-card { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: min(250px, 62%);
     background: #fff; border: 1px solid var(--color-line); border-radius: 14px; padding: 13px 15px 14px;
     box-shadow: 0 1px 2px rgb(18 49 67 / .06), 0 18px 38px -14px rgb(18 49 67 / .38);
     font-family: var(--font-sans); color: var(--color-navy); font-size: 13px; line-height: 1.35; }
-  @media (min-width: 1024px) { .ps-card { right: -18px; bottom: 14%; } }
+  @media (min-width: 640px) { .ps-card { right: 0; bottom: 14%; } }
   /* Phones: the card sits under the photo, overlapping its bottom edge, so it
      never covers most of the picture. */
   @media (max-width: 639px) {

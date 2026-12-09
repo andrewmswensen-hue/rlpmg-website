@@ -60,7 +60,7 @@ For context on the range, the RL Property Management portfolio average rent is $
 
 Other income is smaller and real: pet rent, application fees you keep, parking on a multifamily, laundry, and utility reimbursement where the lease assigns it.
 
-Then take a vacancy allowance off the top. Discount gross rent by 4 to 8 percent depending on the property, the submarket and how long your typical resident stays. On a $1,650 rent, 6 percent is about $99 a month. Owners who skip this line are projecting a property that is never empty, which no property is. For reference, current portfolio occupancy runs 91 percent and the median unit takes 20 days from listing to signed lease.
+Then take a vacancy allowance off the top. Discount gross rent by 4 to 8 percent depending on the property, the submarket and how long your typical resident stays. On a $1,650 rent, 6 percent is about $99 a month. Owners who skip this line are projecting a property that is never empty, which no property is. For reference, portfolio occupancy runs 91 percent and a typical unit takes 14 to 17 days from listing to signed lease, on an annual average.
 
 ## Which expenses belong in the calculation?
 
@@ -154,7 +154,7 @@ Yes. Management is an operating expense and it belongs in the projection whether
 
 **What vacancy rate should I assume?**
 
-Discount gross rent by 4 to 8 percent. Use the low end for a stable submarket and a long-term resident, the high end for higher turnover or a property that is harder to lease. Current portfolio occupancy is 91 percent, with a median 20 days from listing to signed lease.
+Discount gross rent by 4 to 8 percent. Use the low end for a stable submarket and a long-term resident, the high end for higher turnover or a property that is harder to lease. Portfolio occupancy is 91 percent, and a typical unit takes 14 to 17 days from listing to signed lease, on an annual average.
 
 **Why did my cash flow drop after I bought the property?**
 

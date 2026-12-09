@@ -473,25 +473,26 @@ const schemaNodes = [serviceNode({
 
 <style>
   /* Where we work: five red region columns, always open. */
-  .region-col { background: var(--color-crimson); color: #fff; border-radius: 16px; padding: 20px 20px 18px; }
-  .region-h { font-size: 20px; line-height: 1.2; color: #fff !important; margin: 0; }
+  /* Andrew, 2026-12-09: a white header with red type inside a red outline, which runs
+     straight into the solid red city list below. */
+  .region-col { background: #fff; color: var(--color-crimson); border: 2px solid var(--color-crimson); border-radius: 16px; overflow: hidden; }
+  .region-h { font-size: 20px; line-height: 1.2; color: var(--color-crimson) !important; margin: 0; }
   /* Five columns: keep every region name on one line so the headers line up. */
   @media (min-width: 1024px) { .region-h { white-space: nowrap; font-size: clamp(16px, 1.45vw, 20px); } }
-  .region-n { display: block; grid-column: 1; font-family: var(--font-sans); font-size: 13px; color: rgb(255 255 255 / .78); margin: 4px 0 12px; }
-  .region-sum { list-style: none; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start; }
+  .region-n { display: block; grid-column: 1; font-family: var(--font-sans); font-size: 13px; color: var(--color-crimson); opacity: .8; margin: 4px 0 0; }
+  .region-sum { list-style: none; padding: 18px 20px 16px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start; }
   .region-sum::-webkit-details-marker { display: none; }
-  .region-plus { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 28px; height: 28px; border-radius: 999px; background: rgb(255 255 255 / .16); }
+  .region-plus { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 28px; height: 28px; border-radius: 999px; background: rgb(166 5 48 / .1); }
   .region-plus::before, .region-plus::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px;
-    background: #fff; transform: translate(-50%, -50%); transition: transform .2s;
+    background: var(--color-crimson); transform: translate(-50%, -50%); transition: transform .2s;
   }
   .region-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
   .region-col[open] .region-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
   /* Phones: the summary is a tap target. Closed regions lose the bottom gap. */
   @media (max-width: 639px) {
     .region-sum { cursor: pointer; }
-    .region-col:not([open]) .region-n { margin-bottom: 0; }
-    .region-sum:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 8px; }
+    .region-sum:focus-visible { outline: 2px solid var(--color-crimson); outline-offset: -6px; border-radius: 12px; }
   }
   /* Tablet and desktop: always open, nothing to toggle. */
   @media (min-width: 640px) {
@@ -499,7 +500,7 @@ const schemaNodes = [serviceNode({
     .region-plus { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .region-plus::before, .region-plus::after { transition: none; } }
-  .region-list { list-style: none; margin: 0; padding: 4px 0 0; border-top: 1px solid rgb(255 255 255 / .25); }
+  .region-list { list-style: none; margin: 0; padding: 4px 20px 10px; background: var(--color-crimson); }
   .region-list li { border-bottom: 1px solid rgb(255 255 255 / .14); }
   .region-list li:last-child { border-bottom: 0; }
   /* B9 (2026-12-09): on phones, a region's cities slide in one after another when it opens. */

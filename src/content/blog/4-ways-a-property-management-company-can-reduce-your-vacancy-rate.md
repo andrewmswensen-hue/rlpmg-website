@@ -38,7 +38,7 @@ Everything, and then the turn. A vacant unit pays taxes, insurance, utilities, l
 
 Put a number on it before deciding what a vacant day is worth avoiding. At the RL Property Management portfolio average rent of $1,653, one day is about $54, one week is about $380, and one month is $1,653 plus whatever the turn costs. Turnover work on a Columbus single-family rental is its own bill, covered in [what a rental property turnover actually costs](/blog/rental-property-turnover-cost-columbus/).
 
-Some downtime between residents is normal and belongs in your projections. The current portfolio numbers give a benchmark to plan against: 20 days is the median time from listing to signed lease, 12 days is the median time to turn a unit, and portfolio occupancy runs 91 percent.
+Some downtime between residents is normal and belongs in your projections. The portfolio numbers give a benchmark to plan against: a typical annual average of 14 to 17 days from listing to signed lease, a median 12 days to turn a unit, and portfolio occupancy of 91 percent.
 
 > Vacancy is the only expense line where you pay everything and collect nothing. Every other cost at least buys you something.
 
@@ -123,11 +123,11 @@ Four things, concretely.
 
 **What is a good vacancy rate for a rental property in Columbus?**
 
-Look at occupancy rather than a target vacancy percentage on a single unit, because one house is either occupied or not. Across the RL Property Management portfolio, occupancy runs 91 percent, the median time from listing to signed lease is 20 days, and the median turn takes 12 days.
+Look at occupancy rather than a target vacancy percentage on a single unit, because one house is either occupied or not. Across the RL Property Management portfolio, occupancy runs 91 percent, a home typically goes from listing to signed lease in 14 to 17 days on an annual average, and the median turn takes 12 days.
 
 **How long should it take to rent a house in Columbus?**
 
-Plan around the published median of 20 days from listing to signed lease, and expect a wider spread in practice. Season, price and condition drive most of the variation. A well-priced, rent-ready unit listed in May behaves very differently from the same unit listed in December.
+Plan around our typical annual average of 14 to 17 days from listing to signed lease, and expect a wider spread in practice. Season, price and condition drive most of the variation. A well-priced, rent-ready unit listed in May behaves very differently from the same unit listed in December.
 
 **How much does one vacant month cost?**
 
