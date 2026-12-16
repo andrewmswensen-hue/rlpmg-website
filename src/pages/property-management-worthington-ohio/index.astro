@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -71,15 +70,6 @@ const breadcrumbs = [
 
 const rent = rentByMarketAndBedroom[CITY];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Worthington unit turns`,
-  'Exterior work inside the Architectural Review District needs board approval first',
-  'Worthington is entirely in Franklin County, so evictions are heard at 375 S. High St.',
-  `Median rent across the units we manage in Worthington: ${usd(rent['3'].median)} for a 3 bedroom`,
-  `Median Worthington home was built in ${MEDIAN_YEAR_BUILT} (US Census, ACS 2024 5-year estimates)`,
-];
-
 const faq = [
   { q: 'What is the Worthington Architectural Review District, and is my rental in it?',
     a: 'It is the part of Worthington, centered on the older core around High Street and the Village Green, where exterior changes need Architectural Review Board approval first. Most Worthington houses sit outside it; the city Architectural Review District Map shows the exact boundary.' },
@@ -123,8 +113,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Worthington, at a glance" />
 
   <!-- DESIGN REVIEW. The single most useful thing on this page. -->
   <section class="band-tight" aria-labelledby="arb-h">

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -138,15 +137,6 @@ const byCounty = COUNTY_ORDER.map((county) => ({
     .sort((a, b) => a.city.localeCompare(b.city)),
 })).filter((g) => g.cities.length > 0);
 
-const keyFacts = [
-  `${markets.length} Central Ohio communities across seven counties`,
-  'One office, at 750 Cross Pointe Rd in Columbus, serving the whole metro',
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month everywhere we work`,
-  `${usd(pricing.leasingFee)} leasing fee in every one of these markets`,
-  'Franklin County Municipal Court hears evictions for every Franklin County address',
-  'A one-time, no-fee rental registration with the county auditor is required in Franklin County',
-];
-
 const faq = [
   { q: 'What areas does RL Property Management serve?',
     a: `${company.name} manages rental property in ${markets.length} Central Ohio communities. The core of the portfolio is Columbus and the inner Franklin County suburbs, and the footprint extends into Delaware, Licking, Fairfield, Pickaway, Madison and Union counties.` },
@@ -182,8 +172,6 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     secondaryCta={{ label: 'See pricing', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} />
 
   <!-- COLUMBUS, THE ANCHOR -->
 

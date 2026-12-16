@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -73,15 +72,6 @@ const breadcrumbs = [
 
 const cbus = rentByMarketAndBedroom['Columbus'];
 
-const keyFacts = [
-  'A Columbus district in Franklin County, largely zip code 43201',
-  'Victorian Village sits west of High Street, Italian Village east, each with its own commission',
-  'The Short North Design Guidelines, adopted in 2011, cover the High Street corridor itself',
-  'Evictions are heard at Franklin County Municipal Court, 375 S. High St.',
-  `Columbus rental registry applies: ${usd(15)} per unit per year, capped at ${usd(1500)} per complex`,
-  'Water and sewer billed by the City of Columbus, with the owner liable for unpaid charges',
-];
-
 const faq = [
   { q: 'Which historic commission reviews work on a Short North property?',
     a: 'It depends on the side of High Street. West is the Victorian Village Commission, east is the Italian Village Commission. Both issue Certificates of Appropriateness under Columbus City Code chapters 3116 and 3119, with applications through the Columbus Citizens Access Portal roughly a month before the meeting, and the High Street corridor also falls under the Short North Design Guidelines, adopted September 19, 2011.' },
@@ -120,8 +110,6 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     secondaryCta={{ label: 'See pricing', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="The Short North, the short version" />
 
   <!-- GEOGRAPHY -->
   <section class="band-tight" aria-labelledby="where-h">

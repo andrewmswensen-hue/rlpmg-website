@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -120,17 +119,6 @@ const answer =
   `${pctLabel(PCT_HIGH)} of collected rent, usually plus a leasing fee of about ${leasePhrase} per placement. ` +
   `${company.shortName} charges ${usd(plan.monthly)} flat and ${usd(pricing.leasingFee)} to lease.`;
 
-const facts = [
-  `${company.name} charges ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit per month, flat`,
-  `Leasing fee: ${usd(pricing.leasingFee)} on all three plans`,
-  `A percentage manager at ${pctLabel(PCT_HIGH)} of a ${usd(mid.rent)} rent charges ${usd(pctMonthly(mid.rent, PCT_HIGH))} a month`,
-  `A typical leasing fee of ${leasePhrase} on ${usd(mid.rent)} rent is ${usd(mid.lease)}`,
-  `Over a ${CYCLE_YEARS}-year tenancy at ${usd(cycleMid.rent)}, the flat fee runs ${gap(cycleMid.d10)} than ${pctLabel(PCT_HIGH)}`,
-  `Below roughly ${usd(breakEvens[1].at10)} rent, a ${pctLabel(PCT_HIGH)} manager is the cheaper structure`,
-  `A percentage fee rises every time rent rises. A flat fee does not`,
-  `Average rent across the ${company.unitsManaged} units we manage: ${avgRent}`,
-];
-
 const faq = [
   { q: 'Is flat fee or percentage property management better?',
     a: `It depends on the rent. A flat fee costs the same at ${usd(rents[0])} rent and at ${usd(rents[2])} rent, so its advantage widens as rent rises. Over a ${CYCLE_YEARS}-year tenancy on ${plan.name} at ${usd(plan.monthly)} per unit per month, flat pricing costs the same as a ${pctLabel(PCT_HIGH)} manager at about ${usd(breakEvens[1].at10)} rent and about ${usd(breakEvens[1].at8)} against an ${pctLabel(PCT_LOW)} manager. Above those rents the flat fee is cheaper. Below them the percentage fee is cheaper.` },
@@ -169,8 +157,6 @@ const schemaNodes = [
     primaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
     secondaryCta={{ label: 'Get a portfolio quote', href: '/property-management-consultation/' }}
   />
-
-  <KeyFacts items={facts} />
 
   <!-- WHAT THE TWO STRUCTURES ACTUALLY ARE -->
   <section class="band" aria-labelledby="what-h">

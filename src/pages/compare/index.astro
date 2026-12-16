@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -52,7 +51,7 @@ const rules = [
   },
   {
     h: 'Our own numbers are exact and published',
-    b: `Our side of every comparison comes from our published fee schedule: ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit per month, ${usd(pricing.leasingFee)} to place a resident, ${usd(pricing.leaseRenewalFee)} at renewal, ${usd(pricing.startupFeeOccupied)} to start on an occupied unit.`,
+    b: `Our side of every comparison comes from our published fee schedule: ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit per month, ${usd(pricing.leasingFee)} to place a resident, ${usd(pricing.leaseRenewalFee)} at renewal, ${usd(pricing.startupFeeOccupied)} to start on an occupied unit. Our portfolio results are published too: a ${kpi('renewal')} renewal rate and ${kpi('occupancy')} occupancy.`,
   },
   {
     h: 'We show the cases where we lose',
@@ -75,17 +74,6 @@ const answer =
   `Two comparisons for Columbus rental owners: flat fee against percentage management, and self-managing ` +
   `against hiring a manager. Both show the arithmetic at real rents, and both state where the other answer ` +
   `is the better one.`;
-
-const facts = [
-  `${company.name} charges ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit per month, flat`,
-  `Leasing fee: ${usd(pricing.leasingFee)} on all three plans`,
-  `A percentage manager typically charges 8% to 10% of rent plus about ${typicalManager.leasingFeePhrase} per placement`,
-  `On ${usd(REF_RENT)} rent, that leasing fee is ${usd(typicalLeasing)} every time the unit turns`,
-  `We publish the rents at which a percentage manager costs less than we do`,
-  `Portfolio results: ${kpi('renewal')} renewal rate, ${kpi('occupancy')} occupancy`,
-  'No competitor is named on any comparison page',
-  'Every figure traces to our published fee schedule or our portfolio data',
-];
 
 const faq = [
   { q: 'Is flat fee or percentage property management better?',
@@ -111,8 +99,6 @@ const faq = [
     primaryCta={{ label: 'See our pricing', href: '/pricing/' }}
     secondaryCta={{ label: 'Get a portfolio quote', href: '/property-management-consultation/' }}
   />
-
-  <KeyFacts items={facts} />
 
   <!-- THE COMPARISONS -->
   <section class="band" aria-labelledby="cmp-h">

@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -35,17 +34,6 @@ const answer =
   `Marketing a rental means pricing it to the comps, photographing it well, syndicating the listing everywhere, ` +
   `and showing it quickly. ${company.name} charges ${usd(pricing.leasingFee)} to lease a unit, and our typical ` +
   `annual average is ${domAnnual.phrase} on market.`;
-
-const facts = [
-  `${usd(pricing.leasingFee)} leasing fee on all three plans, every time the unit turns`,
-  `${domAnnual.phrase} on market across the portfolio, our typical annual average`,
-  `Median ${kpi('turn')} days to turn a unit between residents`,
-  `${kpi('renewal')} lease renewal rate, so units turn less often`,
-  `${kpi('occupancy')} portfolio occupancy`,
-  `Average rent under management ${kpi('avgRent')}`,
-  'Photography is billed separately at $250 to $450, not included',
-  `${usd(pricing.leaseRenewalFee)} lease renewal fee, charged on the renewal date`,
-];
 
 /** Solid step icons, simple filled shapes on a 24-unit grid (Andrew, 2026-11-16). */
 const stepIcons = [
@@ -113,15 +101,13 @@ const schemaNodes = [
     story="leasing"
   />
 
-  <KeyFacts items={facts} />
-
   <section class="band" aria-labelledby="cost-h">
     <div class="wrap max-w-[880px]">
       <h2 id="cost-h" class="text-[clamp(28px,3.3vw,40px)]">What does vacancy cost?</h2>
       <p class="text-[17.5px] text-muted mt-4">
         A full month of rent, while you still pay the mortgage, taxes, insurance and utilities. On the
         {kpi('avgRent')} average rent under our management, thirty extra days vacant costs more than a year of
-        our flat management at {usd(pricing.plans[0].monthly)} a month.
+        our flat management at {usd(pricing.plans[0].monthly)} a month. Portfolio occupancy is {kpi('occupancy')}.
       </p>
       <p class="text-[17.5px] text-muted mt-4">
         A manager who charges {typicalManager.leasingFeePhrase} to lease a unit is paid more when your unit turns. At a

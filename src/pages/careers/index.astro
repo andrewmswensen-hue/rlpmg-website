@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -64,15 +63,6 @@ const functions = [
   ['Operations, people and marketing', 'Process, hiring, internal support and publishing.'],
 ];
 
-const keyFacts = [
-  `Based in ${company.address.city}, Ohio, serving ${areas.length} Central Ohio communities`,
-  'Medical, dental and vision for full-time employees and dependents',
-  '3% company match on 401k contributions',
-  'Two weeks paid time off plus six paid holidays',
-  'Up to three weeks paid parental leave',
-  'Continued education assistance for certifications',
-];
-
 const faq = [
   { q: 'Is RL Property Management hiring?',
     a: `Open roles are listed on this page when there are any. ${company.name} hires in Columbus, Ohio across maintenance, leasing and vacant units, resident support, owner service, and operations. If nothing listed fits, you can still send a resume to ${company.email}.` },
@@ -107,14 +97,12 @@ const related = [
     secondaryCta={{ label: 'Meet the team', href: '/team/' }}
   />
 
-  <KeyFacts items={keyFacts} heading="The short version" />
-
   <section class="band-tight" aria-labelledby="why-h">
     <div class="wrap max-w-[880px] prose-rl">
       <h2 id="why-h">Why work at RL Property Management?</h2>
       <p>
         Concrete work, and very little hidden. We manage {company.unitsManaged} {company.propertyTypes}
-        {' '}in Central Ohio, publish our prices and numbers, and list the
+        {' '}across {areas.length} Central Ohio communities, publish our prices and numbers, and list the
         {' '}<a href="/team/">whole team by name</a>. The job is closing loops fast: a furnace at 11pm,
         an upset resident, a vacant unit losing money every day.
       </p>

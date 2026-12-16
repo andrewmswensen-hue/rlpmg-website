@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -101,15 +100,6 @@ const breadcrumbs = [
 
 const publishesOwnRent = canPublishOwnRent(CITY);
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Commercial Point unit turns`,
-  'A 614 area code, but Pickaway County, not Franklin',
-  'Evictions are heard at Circleville Municipal Court',
-  'The village runs its own water and sewer and bills them monthly',
-  'Population roughly doubled, from 1,582 in 2010 to 3,078 in 2020',
-];
-
 const faq = [
   { q: 'What county is Commercial Point, Ohio in?',
     a: 'Pickaway County. Commercial Point is a village in Scioto Township with a 614 area code and the 43116 ZIP code, which leads many owners to assume Franklin County. The eviction and the property tax bill both run through Pickaway County instead.' },
@@ -149,8 +139,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Commercial Point, at a glance" />
 
   <!-- COURT: the 614 area code makes owners assume Franklin County. -->
   <section class="band-tight" aria-labelledby="court-h">

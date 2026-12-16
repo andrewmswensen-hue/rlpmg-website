@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -110,15 +109,6 @@ const breadcrumbs = [
 const publishesOwnRent = canPublishOwnRent(CITY);
 const evictionTotal = pricing.eviction.attorneyFee + COURT_FILING + pricing.eviction.rlpmProcessFee;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee each time a Marysville unit turns`,
-  'Marysville is the Union County seat, and evictions go to Marysville Municipal Court',
-  `The court's eviction filing fee is ${usd(COURT_FILING)}, plus ${usd(COURT_EXTRA_DEFENDANT)} per extra defendant`,
-  'City water in a tenant name needs a contract signed by the owner and every resident on the lease',
-  'Union County is under the population line for the state rental filing with the auditor',
-];
-
 const faq = [
   { q: 'What county is Marysville, Ohio in?',
     a: 'Union County, and Marysville is the county seat. Evictions go to Marysville Municipal Court, which also covers the Union County part of Dublin. Property taxes run through the Union County Auditor at 233 West Sixth Street.' },
@@ -158,8 +148,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Marysville, at a glance" />
 
   <!-- COVERAGE AND DEMAND -->
   <section class="band-tight" aria-labelledby="demand-h">

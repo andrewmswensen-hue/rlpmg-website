@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -40,14 +39,6 @@ const answer =
   `Non-emergency repairs are filed in the resident portal in writing, with photos. Median time to close a ` +
   `repair across the portfolio is ${repairDays} days. For an emergency, call ${company.phone}, which is ` +
   `answered 24 hours a day.`;
-
-const keyFacts = [
-  `Median ${repairDays} days to close a maintenance request`,
-  `Emergency line answered 24 hours a day at ${company.phone}`,
-  'Routine requests go in the portal, in writing, with photos',
-  `Resident satisfaction ${satisfaction} out of 5 across the portfolio`,
-  'Fire, gas smell or immediate danger: call 911 first',
-];
 
 /** Two-minute checks that resolve a real share of reported problems. */
 const selfChecks = [
@@ -90,8 +81,6 @@ const faq = [
     primaryCta={{ label: 'Go to the resident hub', href: '/residents/' }}
     secondaryCta={{ label: `Emergency? Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
   />
-
-  <KeyFacts items={keyFacts} heading="Repairs, in short" />
 
   <!-- TRIAGE -->
   <section class="band-tight" aria-labelledby="triage-h">
@@ -149,7 +138,8 @@ const faq = [
       <h2 id="next-h" class="text-[clamp(28px,3.3vw,40px)]">What happens after I submit a request?</h2>
       <p class="text-[17.5px] text-muted mt-4">
         An in-house technician or vendor is assigned and schedules with you. Median time to close:
-        {' '}{repairDays} days as of {kpis.asOfLabel}.
+        {' '}{repairDays} days as of {kpis.asOfLabel}. Resident satisfaction across the portfolio is
+        {' '}{satisfaction} out of 5.
       </p>
       <div class="grid gap-4 sm:grid-cols-2 mt-7">
         <div class="card">

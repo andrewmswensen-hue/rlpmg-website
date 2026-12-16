@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -68,15 +67,6 @@ const breadcrumbs = [
 
 const rent = rentByMarketAndBedroom[CITY];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Westerville unit turns`,
-  'Electricity comes from the City of Westerville, not from AEP Ohio',
-  'Electric, water, sewer and refuse arrive on one municipal utility account',
-  `Median rent across the units we manage in Westerville: ${usd(rent['3'].median)} for a 3 bedroom`,
-  `Median Westerville home was built in ${MEDIAN_YEAR_BUILT} (US Census, ACS 2024 5-year estimates)`,
-];
-
 const faq = [
   { q: 'Who provides electricity in Westerville, Ohio?',
     a: 'The City of Westerville, through its own Electric Division, which the city calls the only municipally owned and operated electric provider in central Ohio, running since 1898. Westerville rentals are not AEP Ohio accounts; electric, water, sewer and refuse are billed together by the city Utility Billing office at 21 S. State Street.' },
@@ -123,8 +113,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Westerville, at a glance" />
 
   <!-- THE MUNICIPAL UTILITY. The single most useful thing on this page. -->
   <section class="band-tight" aria-labelledby="util-h">

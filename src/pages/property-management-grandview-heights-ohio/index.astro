@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -74,13 +73,6 @@ const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Areas we serve', path: '/areas-we-serve/' },
   { name: 'Grandview Heights', path: PATH },
-];
-
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  'A separate incorporated city in Franklin County that writes its own code; Columbus ordinances do not apply',
-  'Evictions go to Franklin County Municipal Court, 375 S. High St., Columbus',
-  `Median rent for a one bedroom across the units we manage in ${CITY}: ${usd(oneBed.median)}`,
 ];
 
 const whoDecides = [
@@ -164,8 +156,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Grandview Heights, at a glance" />
 
   <!-- THE HOOK: a square mile of independent city inside Columbus. -->
   <section class="band-tight" aria-labelledby="indep-h">

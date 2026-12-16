@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PricingTable from '../../components/PricingTable.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -44,13 +43,6 @@ const perDoor = doors.map((d) => {
   const leasing = typicalManager.leasingFee(avgRent) * Math.round(d * 0.28);   // typical leasing fee x turns at the portfolio renewal rate
   return { d, flat, pct8: pct8 + leasing, pct10: pct10 + leasing, leasing };
 });
-
-const keyFacts = [
-  `Flat per-unit pricing, published: ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month`,
-  `Published investor pricing: ${tierLine}, custom from ${pricing.portfolioDiscount.customFrom} units`,
-  `${usd(pricing.leasingFee)} leasing fee, so cost per door does not spike on a turn`,
-  `${company.unitsManaged} units under management, in-house maintenance since ${company.founded}`,
-];
 
 const pillars = [
   { h: 'Cost per door that does not move',
@@ -119,8 +111,6 @@ const schemaNodes = [
   
     story="rents"
   />
-
-  <KeyFacts items={keyFacts} />
 
   <!-- THE PITCH IN ARITHMETIC -->
   <section class="band-tight" aria-labelledby="cost-h">

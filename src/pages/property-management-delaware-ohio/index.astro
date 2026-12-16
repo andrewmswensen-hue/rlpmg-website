@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -104,15 +103,6 @@ const breadcrumbs = [
 const publishesOwnRent = canPublishOwnRent(CITY);
 const utilitySetup = pricing.otherFees.find((f) => f.name === 'Utility setup');
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee each time a Delaware unit turns`,
-  'Evictions go to Delaware Municipal Court, which covers all of Delaware County',
-  'The city bills water, sewer and trash together, with a deposit set only for rentals',
-  'Electric is AEP Ohio or Ohio Edison, depending on the address',
-  'Exterior work in the Downtown Historic District needs city approval first',
-];
-
 const faq = [
   { q: 'What county is Delaware, Ohio in?',
     a: 'Delaware County, and the city is its county seat, so the municipal court and the county auditor are in the same city as your rental.' },
@@ -152,8 +142,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Delaware, at a glance" />
 
   <!-- HOUSING: two eras side by side is what makes Delaware different. -->
   <section class="band-tight" aria-labelledby="stock-h">

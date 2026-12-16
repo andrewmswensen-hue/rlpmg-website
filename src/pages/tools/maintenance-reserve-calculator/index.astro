@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -133,17 +132,6 @@ const answer =
   `${company.name} holds a ${usd(RESERVE_MIN)} to ${usd(RESERVE_MAX)} per-unit reserve on your account. ` +
   `Behind that, keep at least ${DEFAULT_MONTHS_OF_RENT} months of rent per unit in your own reserve, plus a ` +
   `monthly set-aside for the roof, HVAC and other big items.`;
-
-const facts = [
-  `${company.shortName} holds a reserve of ${usd(RESERVE_MIN)} to ${usd(RESERVE_MAX)} per unit on your account`,
-  'The reserve stays your money and is returned when management ends',
-  `Our starting point for your own cash reserve is ${DEFAULT_MONTHS_OF_RENT} months of rent per unit`,
-  `In-house labor is ${usd(m.inHouseHourly)} per hour plus a ${usd(m.tripCharge)} trip charge, ${m.rateYear} rate`,
-  `No minimum charge on maintenance work, and materials are provided at cost`,
-  `A ${REPAIR_HOURS}-hour repair runs ${usd(repairNormal)} on a weekday and ${usd(repairSunday)} on a Sunday`,
-  `Vendor project management is ${m.vendorProjectFeePct}% of vendor cost up to ${usd(m.vendorProjectFeeAppliesUpTo)}, capped at ${usd(m.vendorProjectFeeCap)}`,
-  `Median ${kpi('repairDays')} days to close a repair across the portfolio`,
-];
 
 const faq = [
   { q: 'How much should I hold in reserve per rental unit?',
@@ -363,8 +351,6 @@ const faq = [
       </p>
     </div>
   </section>
-
-  <KeyFacts items={facts} />
 
   <!-- THREE DIFFERENT NUMBERS -->
   <section class="band" aria-labelledby="two-h">

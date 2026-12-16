@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -109,15 +108,6 @@ const breadcrumbs = [
 
 const publishesOwnRent = canPublishOwnRent(CITY);
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a South Bloomfield unit turns`,
-  'New tenants must be reported to the village tax director within 30 days',
-  'The owner is responsible for the trash bill, even with a tenant in place',
-  'Shares the 43103 ZIP code with Ashville, but is its own village',
-  'Electric is South Central Power, and evictions go to Circleville',
-];
-
 const faq = [
   { q: 'Is South Bloomfield part of Ashville?',
     a: 'No. South Bloomfield is its own village in Harrison Township, Pickaway County, with its own council, utilities and income tax. It shares the 43103 ZIP code with Ashville, so mailing addresses and some builder listings use the Ashville name. Check the parcel record with the Pickaway County Auditor to confirm which village a house is in.' },
@@ -157,8 +147,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="South Bloomfield, at a glance" />
 
   <!-- THE HOOK: the village's own landlord duties. -->
   <section class="band-tight" aria-labelledby="duties-h">

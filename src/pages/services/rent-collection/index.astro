@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -31,17 +30,6 @@ const answer =
   `Rent is due ${rentPolicy.dueDate}, most residents pay by ${rentPolicy.lateFeesAfter}, and late fees are ` +
   `assessed after ${rentPolicy.lateFeesAfter}. ${company.name} collects ${kpi('collectedBy5')} of rent by the 5th ` +
   `and disburses owner funds on the ${rentPolicy.ownerDisbursementDay}th.`;
-
-const facts = [
-  `Rent due ${rentPolicy.dueDate} of the month`,
-  `Late fees assessed after ${rentPolicy.lateFeesAfter}`,
-  `${kpi('collectedBy5')} of rent collected by the 5th`,
-  `Owner disbursement on the ${rentPolicy.ownerDisbursementDay}th, ${rentPolicy.disbursementNote}`,
-  'Online payment, with automated late notices',
-  `${usd(0)} to post a 3-day or 30-day notice to vacate`,
-  `Month-to-month tenancy carries a ${rentPolicy.monthToMonthIncreasePct}% rent increase`,
-  `${kpi('occupancy')} portfolio occupancy`,
-];
 
 const timeline = [
   { when: `${rentPolicy.dueDate.replace(/^the/, 'The')}`, what: 'Rent is due in full. Residents pay online, and most of the portfolio is on autopay or pays within the first few days.' },
@@ -92,8 +80,6 @@ const schemaNodes = [
   
     story="collection"
   />
-
-  <KeyFacts items={facts} />
 
   <section class="band" aria-labelledby="policy-h">
     <div class="wrap max-w-[880px]">

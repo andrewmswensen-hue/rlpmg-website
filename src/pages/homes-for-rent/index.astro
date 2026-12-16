@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -42,15 +41,6 @@ const answer =
   `Browse what is available now, book a showing, and apply online. Median rent runs ` +
   `${usd(rentByBedroom['2'].median)} for a two bedroom and ${usd(rentByBedroom['3'].median)} for a three bedroom.`;
 
-const keyFacts = [
-  `${company.unitsManaged} homes under management across ${areas.length} Columbus area communities`,
-  `Median rent across the portfolio: 1 bed ${usd(rentByBedroom['1'].median)}, 2 bed ${usd(rentByBedroom['2'].median)}, 3 bed ${usd(rentByBedroom['3'].median)}, 4 bed ${usd(rentByBedroom['4'].median)}`,
-  `Rent is due on ${rentPolicy.dueDate}, late fees are assessed after ${rentPolicy.lateFeesAfter}`,
-  `Resident satisfaction ${kpis.metrics.find((m) => m.id === 'satisfaction')?.value} out of 5`,
-  `Repairs close in a median of ${kpis.metrics.find((m) => m.id === 'repairDays')?.value} days`,
-  `Approved pets are covered up to ${usd(pricing.petDamageCoverage.cap)} in damage above the deposit`,
-];
-
 /** Bedroom rows for the rent table. Read from the fact bank, never typed. */
 const bedroomRows = Object.entries(rentByBedroom).map(([beds, v]) => ({
   beds,
@@ -79,7 +69,7 @@ const faq = [
   { q: 'What areas do you have rentals in?',
     a: `We manage homes in ${areas.length} communities across the Columbus metro, including Columbus, Dublin, Upper Arlington, Westerville, Worthington, Gahanna, Hilliard, Powell, Reynoldsburg, New Albany, Grove City, Bexley and Pickerington, spanning Franklin, Delaware, Fairfield, Licking, Union, Madison and Pickaway counties.` },
   { q: 'Who handles repairs once I move in?',
-    a: `We do. Maintenance requests go through the resident portal and are handled by in-house technicians and vetted vendors. Median time to close a repair is ${repairDays} days, and emergency coverage runs 24 hours a day.` },
+    a: `We do. Maintenance requests go through the resident portal and are handled by in-house technicians and vetted vendors. Median time to close a repair is ${repairDays} days, and emergency coverage runs 24 hours a day. Resident satisfaction across the portfolio is ${kpis.metrics.find((m) => m.id === 'satisfaction')?.value} out of 5.` },
 ];
 ---
 <Base {title} {description} {faq} {breadcrumbs}>
@@ -91,8 +81,6 @@ const faq = [
     primaryCta={{ label: 'Start an application', href: '/residents/how-to-apply/' }}
     secondaryCta={{ label: 'See what you need to qualify', href: '/residents/application-criteria/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="The short version" />
 
   <!--
     LIVE LISTINGS. RentEngine is embed-only (Andrew, 2026-09-10): there is no

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -76,14 +75,6 @@ const breadcrumbs = [
   { name: 'Grove City', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  'Franklin County, so an eviction is filed at 375 S. High St., Columbus',
-  'Rental owner registration goes to the Franklin County Auditor, free, under R.C. 5323.02',
-  'Water comes from the City of Columbus under a contract community agreement',
-  `Median rent across the units we manage in ${CITY}: ${usd(rent['3'].median)} for a 3 bedroom, ${usd(rent['4'].median)} for a 4 bedroom`,
-];
-
 const faq = [
   { q: 'What county is Grove City, Ohio in?',
     a: 'Franklin County. Evictions go to Franklin County Municipal Court, 375 S. High St., Columbus (Courtroom 11B), and the Ohio Revised Code 5323.02 rental owner filing goes to the Franklin County Auditor, even though Grove City has its own council and code.' },
@@ -127,8 +118,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Grove City, at a glance" />
 
   <!-- THE HOOK: one search term, two different rental businesses. -->
   <section class="band-tight" aria-labelledby="stock-h">

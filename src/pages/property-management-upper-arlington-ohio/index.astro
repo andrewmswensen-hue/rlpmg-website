@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -75,15 +74,6 @@ const breadcrumbs = [
   { name: 'Upper Arlington', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time an Upper Arlington unit turns`,
-  `Median home built in ${MEDIAN_YEAR_BUILT} (US Census, ACS 2024 5-year estimates), the oldest stock we work`,
-  'Most Upper Arlington rentals are pre-1978, so federal lead paint disclosure applies at every lease',
-  `Median gross rent ${usd(CENSUS_MEDIAN_GROSS_RENT)} (US Census, ACS 2024 5-year estimates), not our figure`,
-  'Entirely in Franklin County, so evictions are heard at 375 S. High St., Columbus',
-];
-
 const faq = [
   { q: 'Does my Upper Arlington rental need a lead-based paint disclosure?',
     a: `Almost certainly. With a median year built of ${MEDIAN_YEAR_BUILT}, most Upper Arlington rentals are pre-1978 target housing, so Section 1018 of Title X requires the EPA pamphlet, disclosure of known lead-based paint and hazards, any records you have, and a signed Lead Warning Statement in the lease.` },
@@ -125,8 +115,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Upper Arlington, at a glance" />
 
   <!-- PRE-1978 HOUSING. The single most useful thing on this page. -->
   <section class="band-tight" aria-labelledby="lead-h">

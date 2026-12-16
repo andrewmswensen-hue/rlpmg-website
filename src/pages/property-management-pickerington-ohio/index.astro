@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -82,15 +81,6 @@ const breadcrumbs = [
   { name: 'Pickerington', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Pickerington unit turns`,
-  'Mostly Fairfield County, with part of the city extending into Franklin County',
-  'A Fairfield County eviction is filed at 136 W. Main St., Lancaster, not in Columbus',
-  'The state county auditor rental filing applies only to the Franklin County part of the city',
-  'The City of Pickerington runs its own water and sewer utility, not Columbus',
-];
-
 const courts = [
   {
     county: 'Fairfield County',
@@ -151,8 +141,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Pickerington, at a glance" />
 
   <!-- THE HOOK: Pickerington is not Franklin County, and the answer depends on
        the parcel. This is the thing a national or Columbus-default page gets

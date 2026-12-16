@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -35,15 +34,6 @@ const answer =
   `Applying to an ${company.name} home means touring it, applying online for every adult, passing the ` +
   `same screening every applicant gets, then signing and paying move-in funds. Applications are ranked ` +
   `by completion, not start.`;
-
-const keyFacts = [
-  'Every adult who will live in the home applies separately',
-  'Applications are reviewed in the order they are completed, not started',
-  'Application fee: [SOURCE NEEDED: amount, and per adult or per household]',
-  'Decision turnaround: [SOURCE NEEDED: business days from a complete application to a decision]',
-  `Rent is due on ${rentPolicy.dueDate} once you move in, late fees after ${rentPolicy.lateFeesAfter}`,
-  `Approved pets carry a monthly fee that funds up to ${usd(pricing.petDamageCoverage.cap)} in pet damage coverage`,
-];
 
 const steps = [
   {
@@ -83,7 +73,7 @@ const documents = [
   ['Proof of income', 'Recent pay stubs, an offer letter, benefit award letters, self-employment records, or another verifiable source. [SOURCE NEEDED: the exact document list accepted, and how many months are required]'],
   ['Rental history', 'Addresses and landlord contact details going back several years. [SOURCE NEEDED: how many years of history must be listed]'],
   ['Employer contact', 'A name and number that can confirm employment.'],
-  ['Pet details', 'Type, size, age and vaccination records for any animal moving in, including a service or assistance animal, which is not charged a pet fee.'],
+  ['Pet details', `Type, size, age and vaccination records for any animal moving in, including a service or assistance animal, which is not charged a pet fee. Approved pets carry a monthly fee that funds up to ${usd(pricing.petDamageCoverage.cap)} in pet damage coverage.`],
   ['Vehicle details', 'Make, model and plate for anything parking at the home.'],
 ];
 
@@ -117,8 +107,6 @@ const faq = [
     primaryCta={{ label: 'View available homes', href: '/homes-for-rent/' }}
     secondaryCta={{ label: 'Read the application criteria', href: '/residents/application-criteria/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Before you start" />
 
   <!-- THE STEPS -->
   <section class="band-tight" aria-labelledby="steps-h">

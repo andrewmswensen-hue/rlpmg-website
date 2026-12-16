@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -106,15 +105,6 @@ const lickingFiling = usd(lickingCourt.fee as number);
 const photography = pricing.otherFees.find((f) => f.name === 'Property photography')!.amount;
 const repairDays = kpis.metrics.find((m) => m.id === 'repairDays')!.value;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Newark unit turns`,
-  'Newark is the Licking County seat, and the eviction court is in town',
-  'Water, sewer and stormwater are billed by the City of Newark',
-  'Median home in Newark was built in 1963 (US Census)',
-  'No state county auditor rental filing: Licking County is under the 200,000-person line',
-];
-
 const faq = [
   { q: 'Which court hears an eviction in Newark, Ohio?',
     a: `Licking County Municipal Court, at 40 West Main Street in Newark. Ohio Revised Code 1901.02 gives that court jurisdiction across Licking County. The filing cost there is ${lickingFiling}, with a further $50 if a writ of restitution is needed.` },
@@ -154,8 +144,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Newark, at a glance" />
 
   <!-- THE HOOK: the city water rules that land on the owner. -->
   <section class="band-tight" aria-labelledby="water-h">

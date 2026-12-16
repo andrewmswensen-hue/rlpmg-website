@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -36,14 +35,6 @@ const std = pricing.plans[1];
 const avgRent = 1653;              // kpis.metrics avgRent, as a number for arithmetic
 const pct10Year = Math.round(avgRent * 0.10) * 12;
 const typicalLeasing = typicalManager.leasingFee(avgRent);
-
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee on every plan, every time a unit turns`,
-  `Median ${kpis.metrics[1].value} days to turn a unit`,
-  `${kpis.metrics[6].value} of rent collected by the 5th, owner funds sent on the ${rentPolicy.ownerDisbursementDay}th`,
-  `${pricing.portfolioDiscount.short}`,
-];
 
 const services = [
   { h: 'Marketing and leasing', p: 'Listings on every major rental portal, self-guided and agent-led showings, and pricing from our own Columbus data.', href: '/services/marketing-and-leasing/' },
@@ -105,8 +96,6 @@ const schemaNodes = [
   
     story="areas"
   />
-
-  <KeyFacts items={keyFacts} />
 
   <!-- COST. The question a portfolio owner opens the page with. -->
   <section class="band-tight" aria-labelledby="cost-h">

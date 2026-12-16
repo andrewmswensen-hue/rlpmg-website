@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -34,17 +33,6 @@ const answer =
   `electronically on the ${rentPolicy.ownerDisbursementDay}th, and gives you a real-time owner portal. Year-end ` +
   `reporting is covered by a ${techFee?.amount ?? ''} annual fee.`;
 
-const facts = [
-  `Monthly owner statement on every managed unit`,
-  `Electronic disbursement on the ${rentPolicy.ownerDisbursementDay}th, ${rentPolicy.disbursementNote}`,
-  'Real-time owner portal, not a monthly PDF only',
-  `${techFee?.amount ?? ''} annual technology and accounting fee, ${techFee?.note?.toLowerCase() ?? ''}`,
-  `${entityFee?.amount ?? ''} to change ownership entity, including year-to-date financials for the prior entity`,
-  `Reserve of ${usd(pricing.reserves.min)} to ${usd(pricing.reserves.max)} per unit, shown on your statement and still your money`,
-  `${kpi('collectedBy5')} of rent collected by the 5th`,
-  'Every published fee appears on the fee schedule, so a statement holds no surprises',
-];
-
 const lineItems = [
   ['Income', 'Rent collected, late fees, pet fees and other resident charges received. Collected, not just billed.'],
   ['Management fee', `Your flat plan fee, ${usd(pricing.plans[0].monthly)}, ${usd(pricing.plans[1].monthly)} or ${usd(pricing.plans[2].monthly)} per unit. It does not move when rent moves.`],
@@ -58,7 +46,7 @@ const faq = [
   { q: 'What is on a monthly owner statement?',
     a: `Income collected (not just billed), the flat management fee, maintenance labor and materials, any vendor invoices with the ${pricing.maintenance.vendorProjectFeePct}% project fee itemized, leasing or renewal fees, the reserve balance, and the amount disbursed to you, so your bank deposit ties to the bottom line without a phone call.` },
   { q: 'When are owner funds disbursed?',
-    a: `Electronically on the ${rentPolicy.ownerDisbursementDay}th of each month, taking ${rentPolicy.disbursementNote}. The month closes between the 5th and the 10th, so the statement and the deposit agree.` },
+    a: `Electronically on the ${rentPolicy.ownerDisbursementDay}th of each month, taking ${rentPolicy.disbursementNote}. The month closes between the 5th and the 10th, so the statement and the deposit agree. Across the portfolio, ${kpi('collectedBy5')} of rent is collected by the 5th.` },
   { q: 'Do I get a 1099 for my rental property?',
     a: `Yes. We issue a 1099 early each year, ahead of the filing deadline, reporting the rent collected on your behalf. Your accountant will also want the annual statement, which shows income and expenses by category for the full year.` },
   { q: 'Is there an accounting fee?',
@@ -94,8 +82,6 @@ const schemaNodes = [
   
     story="statement"
   />
-
-  <KeyFacts items={facts} />
 
   <section class="band" aria-labelledby="why-h">
     <div class="wrap max-w-[880px]">

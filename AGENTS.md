@@ -19,7 +19,7 @@ Read `CONTENT_STYLE.md` first. It is not optional; it is the copy contract.
 
 - Pages live at `src/pages/<path>/index.astro`. `trailingSlash` is `always`.
 - Use the existing components. Do not invent new layout primitives:
-  `PageHero`, `KeyFacts`, `Faq`, `Cta`, `RelatedLinks`, `Verified`.
+  `PageHero`, `Faq`, `Cta`, `RelatedLinks`, `Verified`.
 - Import the layout as `Base` and pass `title`, `description`, `faq`,
   `breadcrumbs`, and any page-specific `schemaNodes`.
 - **Reference implementation: `src/pages/pricing/index.astro`.** Match its shape.

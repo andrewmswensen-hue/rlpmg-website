@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -36,13 +35,6 @@ const answer =
   `the ${rentPolicy.monthToMonthIncreasePct}% month-to-month rent increase.`;
 
 const renewal = kpis.metrics.find((m) => m.id === 'renewal')?.value;
-
-const keyFacts = [
-  'Notice to vacate must be in writing. A conversation is not notice',
-  'A forwarding address in writing is required before a deposit can be sent',
-  `Rent stays due on ${rentPolicy.dueDate} through the end of the lease term, including your last month`,
-  `${renewal} of residents renew instead of moving`,
-];
 
 const deductionCauses = [
   ['Cleaning', 'The most common deduction, and the most avoidable. Return the home as clean as you got it and there is none.'],
@@ -96,8 +88,6 @@ const faq = [
     primaryCta={{ label: 'Go to the resident hub', href: '/residents/' }}
     secondaryCta={{ label: 'View available homes', href: '/homes-for-rent/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Move-out, in short" />
 
   <!-- NOTICE -->
   <section class="band-tight" aria-labelledby="notice-h">

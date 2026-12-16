@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -35,17 +34,6 @@ const answer =
   `An eviction in Franklin County costs ${usd(e.hardCostTotal)} in hard costs: ${usd(e.attorneyFee)} to the ` +
   `eviction attorney and ${usd(e.countyFilingFee)} to the county to file. ${company.shortName} charges ` +
   `${usd(e.rlpmProcessFee)} to run the case, so a typical total is ${usd(e.typicalTotal)}.`;
-
-const facts = [
-  `${usd(e.attorneyFee)} attorney fee, covering filing and up to two court appearances`,
-  `${usd(e.countyFilingFee)} county filing fee for the Eviction Complaint, paid to Franklin County`,
-  `${usd(e.hardCostTotal)} total hard cost billed to the owner`,
-  `${usd(e.rlpmProcessFee)} to ${company.shortName} to manage the process, including up to two appearances`,
-  `${usd(e.typicalTotal)} typical total before any setout`,
-  `${usd(e.tagAndSetoutFee)} tag and setout to Franklin County, only if the resident has not vacated`,
-  `${usd(e.setoutFee)} setout fee to ${company.shortName}, covering bailiff and locksmith scheduling`,
-  `Roughly ${e.disputeRatePct}% of rentals reach eviction, litigation or another significant dispute`,
-];
 
 const costRows = [
   ['Attorney fee', usd(e.attorneyFee), 'Paid to the eviction attorney for filing and up to two court appearances.'],
@@ -112,8 +100,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={facts} />
 
   <section class="band" aria-labelledby="cost-h">
     <div class="wrap max-w-[940px]">

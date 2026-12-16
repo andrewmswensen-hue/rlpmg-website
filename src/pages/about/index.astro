@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -23,15 +22,6 @@ const breadcrumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about
 /** "Licensed real estate brokerage in the State of Ohio", lowercased for mid-sentence use.
  *  Only the first letter changes, so "State of Ohio" keeps its capitals. */
 const lic = company.license.charAt(0).toLowerCase() + company.license.slice(1);
-
-const keyFacts = [
-  `Founded in ${company.founded} in Columbus, Ohio`,
-  `${company.unitsManaged} units under management`,
-  `${company.license}`,
-  `Flat pricing of ${priceRange()} per unit per month`,
-  `${usd(pricing.leasingFee)} leasing fee on every plan`,
-  `${areas.length} communities served across Central Ohio`,
-];
 
 /** Who we work with, from the current live About page. */
 const clients = [
@@ -97,8 +87,6 @@ const related = [
   
     story="reviews"
   />
-
-  <KeyFacts items={keyFacts} />
 
   <section class="band-tight" aria-labelledby="what-h">
     <div class="wrap max-w-[880px] prose-rl">

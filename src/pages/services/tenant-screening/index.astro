@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -36,17 +35,6 @@ const answer =
   `Tenant screening checks five things: credit, criminal record, income, rental history and prior evictions. ` +
   `${company.name} screens every applicant against one written standard, at no separate charge, as part of the ` +
   `${usd(pricing.leasingFee)} leasing fee.`;
-
-const facts = [
-  'Five checks on every applicant: credit, criminal, income, rental history, eviction record',
-  `Included in the ${usd(pricing.leasingFee)} leasing fee, on all three plans`,
-  'One written standard, applied the same way to every applicant',
-  `${kpi('renewal')} lease renewal rate across the portfolio`,
-  `${kpi('collectedBy5')} of rent collected by the 5th of the month`,
-  `Roughly ${pricing.eviction.disputeRatePct}% of rentals reach eviction, litigation or another significant dispute`,
-  `${kpi('satisfaction')} out of 5 resident satisfaction`,
-  `${company.unitsManaged} units screened and managed since ${company.founded}`,
-];
 
 const checks = [
   { h: 'Credit',
@@ -104,8 +92,6 @@ import MotionScript from '../../../components/MotionScript.astro';
     story="screening"
   />
 
-  <KeyFacts items={facts} />
-
   <section class="band" aria-labelledby="stakes-h">
     <div class="wrap max-w-[880px]">
       <h2 id="stakes-h" class="text-[clamp(28px,3.3vw,40px)]">What does one bad placement cost?</h2>
@@ -115,6 +101,8 @@ import MotionScript from '../../../components/MotionScript.astro';
         {' '}{usd(pricing.eviction.rlpmProcessFee)} fee to run the case, the vacancy while the unit is turned again,
         and whatever the damage runs. Roughly {pricing.eviction.disputeRatePct}% of rentals reach eviction,
         litigation or another significant dispute, which is why our screening standard is written and unbending.
+        Across the {company.unitsManaged} units we manage, the result shows in the numbers: a {kpi('renewal')} lease
+        renewal rate and {kpi('collectedBy5')} of rent collected by the 5th of the month.
       </p>
     </div>
   </section>

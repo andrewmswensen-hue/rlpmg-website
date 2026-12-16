@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -62,17 +61,6 @@ const answer =
   `Hire a manager when the work, the legal exposure or the distance costs you more than the fee. ` +
   `${company.name} charges ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit per month, flat, ` +
   `with a ${usd(pricing.leasingFee)} leasing fee. Self-managing one nearby unit can work well.`;
-
-const facts = [
-  `Flat management runs ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit per month`,
-  `On a ${usd(mid.rent)} rent that is ${mid.pct}% of gross rent for the year`,
-  `A year of management costs about the same as ${mid.daysOfVacancy} days of vacancy at ${usd(mid.rent)} rent`,
-  `Roughly ${pricing.eviction.disputeRatePct}% of rentals reach eviction, litigation or another significant dispute`,
-  `A Franklin County eviction costs ${usd(pricing.eviction.hardCostTotal)} in hard costs before anyone's time`,
-  `Portfolio results: ${kpi('renewal')} renewal rate, ${kpi('collectedBy5')} of rent collected by the 5th`,
-  `Median ${kpi('repairDays')} days to close a repair, ${kpi('turn')} days to turn a unit`,
-  `Self-managing is a real option. This page lists the work either way`,
-];
 
 /** The eight jobs. Written so a self-manager can use them as a checklist. */
 const jobs = [
@@ -174,8 +162,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See what management costs', href: '/pricing/' }}
   />
-
-  <KeyFacts items={facts} />
 
   <!-- THE HONEST FRAME -->
   <section class="band" aria-labelledby="frame-h">

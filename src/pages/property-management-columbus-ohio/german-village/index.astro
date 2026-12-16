@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -64,15 +63,6 @@ const breadcrumbs = [
 
 const cbus = rentByMarketAndBedroom['Columbus'];
 
-const keyFacts = [
-  'A Columbus neighborhood in Franklin County, zip code 43206',
-  'A 233-acre National Historic Landmark with more than 1,860 structures',
-  'Every exterior change needs a Certificate of Appropriateness from the German Village Commission',
-  'Evictions are heard at Franklin County Municipal Court, 375 S. High St.',
-  `Columbus rental registry applies: ${usd(15)} per unit per year, capped at ${usd(1500)} per complex`,
-  'Water and sewer billed by the City of Columbus, with the owner liable for unpaid charges',
-];
-
 const faq = [
   { q: 'Do I need approval to replace the windows on a German Village rental?',
     a: 'Yes. Every exterior alteration in the German Village Historic District requires a Certificate of Appropriateness from the German Village Commission, issued under Columbus City Code chapters 3116 and 3119. That covers windows, doors, roofing, siding, porches, fences and anything visible from the public right of way. Applications go through the Columbus Citizens Access Portal roughly a month before the meeting, so budget a review cycle before promising a repair date.' },
@@ -111,8 +101,6 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     secondaryCta={{ label: 'See pricing', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="German Village, the short version" />
 
   <!-- THE DISTRICT -->
   <section class="band-tight" aria-labelledby="dist-h">

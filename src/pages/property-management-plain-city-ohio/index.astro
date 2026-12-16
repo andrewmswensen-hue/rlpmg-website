@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -106,15 +105,6 @@ const breadcrumbs = [
 const publishesOwnRent = canPublishOwnRent(CITY);
 const photography = pricing.otherFees.find((f) => f.name === 'Property photography')!;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Plain City unit turns`,
-  'Plain City is a village split between Madison and Union counties',
-  'Madison County parcels go to court in London, Union County parcels in Marysville',
-  'Owners renting two or more units may owe the village a tenant list twice a year',
-  'Water and sewer moved to the Mid-Ohio Water and Sewer District in January 2024',
-];
-
 const courts = [
   {
     county: 'Madison County',
@@ -172,8 +162,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Plain City, at a glance" />
 
   <!-- THE TWO-COUNTY PROBLEM -->
   <section class="band-tight" aria-labelledby="county-h">

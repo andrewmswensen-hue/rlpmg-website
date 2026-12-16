@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -62,14 +61,6 @@ const breadcrumbs = [
   { name: 'Galloway', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  'Galloway is unincorporated Prairie Township, western Franklin County',
-  'Evictions go to Franklin County Municipal Court, 375 S. High St., Columbus',
-  'A 43119 mailing address can be township or inside the Columbus city limits',
-  `Median rent across the units we manage in Galloway: ${usd(rent['3'].median)} for a 3 bedroom`,
-];
-
 const faq = [
   { q: 'Is Galloway, Ohio a city?',
     a: 'No. Galloway is an unincorporated community in southern Prairie Township, in western Franklin County, at the intersection of Galloway Road and Sullivant Avenue. It has no mayor, council or municipal code; Prairie Township governs land use under Ohio Revised Code Chapter 519, and the Franklin County Sheriff provides law enforcement in the unincorporated portion.' },
@@ -113,8 +104,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Galloway, at a glance" />
 
   <!-- THE HOOK: the mailing address is not the jurisdiction. -->
   <section class="band-tight" aria-labelledby="jurisdiction-h">

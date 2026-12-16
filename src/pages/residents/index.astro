@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -35,15 +34,6 @@ const satisfaction = kpis.metrics.find((m) => m.id === 'satisfaction')?.value;
 const repairDays = kpis.metrics.find((m) => m.id === 'repairDays')?.value;
 const collected = kpis.metrics.find((m) => m.id === 'collectedBy5')?.value;
 const renewal = kpis.metrics.find((m) => m.id === 'renewal')?.value;
-
-const keyFacts = [
-  `Rent is due on ${rentPolicy.dueDate}, late fees after ${rentPolicy.lateFeesAfter}`,
-  `${collected} of rent is collected by the 5th across the portfolio`,
-  `Median ${repairDays} days to close a maintenance request`,
-  `Resident satisfaction ${satisfaction} out of 5`,
-  `${renewal} of residents renew their lease`,
-  `Emergency maintenance coverage 24 hours a day at ${company.phone}`,
-];
 
 const tasks = [
   { h: 'Pay rent', p: `Due on ${rentPolicy.dueDate}, late fees after ${rentPolicy.lateFeesAfter}. Where to pay, and what to do if you are short.`, href: '/residents/pay-rent/' },
@@ -95,8 +85,6 @@ const faq = [
   
     story="rent"
   />
-
-  <KeyFacts items={keyFacts} heading="The numbers that matter to a resident" />
 
   <!-- TASK ROUTER -->
   <section class="band-tight" aria-labelledby="tasks-h">

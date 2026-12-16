@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -35,15 +34,6 @@ const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Owners', path: '/columbus-property-management/' },
   { name: 'Owner FAQs', path: '/owner-faqs/' },
-];
-
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month`,
-  `${usd(pricing.leasingFee)} leasing fee, ${usd(pricing.leaseRenewalFee)} lease renewal`,
-  `Owner funds sent on the ${rentPolicy.ownerDisbursementDay}th of every month`,
-  `Eviction hard cost in Franklin County is ${usd(pricing.eviction.hardCostTotal)}`,
-  `In-house repairs at ${usd(pricing.maintenance.inHouseHourly)} per hour plus a ${usd(pricing.maintenance.tripCharge)} trip charge`,
-  `${usd(pricing.insuranceRequired.liabilityMin)} liability coverage required, naming us as additional insured`,
 ];
 
 const categories = [
@@ -232,8 +222,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} />
 
   <!-- Jump nav. Plain anchors, no JavaScript. -->
   <section class="band-tight" aria-labelledby="jump-h">

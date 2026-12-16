@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -40,15 +39,6 @@ const answer =
   `requests go through the resident portal, and emergencies are handled 24 hours a day at ` +
   `${company.phone}. Median time to close a repair is ${repairDays} days.`;
 
-const keyFacts = [
-  `Rent is due on ${rentPolicy.dueDate}, late fees after ${rentPolicy.lateFeesAfter}`,
-  `${collected} of rent across the portfolio is collected by the 5th`,
-  `Median ${repairDays} days to close a maintenance request`,
-  `Resident satisfaction ${satisfaction} out of 5`,
-  `${renewal} of residents renew their lease`,
-  `Emergencies answered 24 hours a day at ${company.phone}`,
-];
-
 /** Grouped for humans. Flattened below for schema. */
 const groups = [
   {
@@ -82,7 +72,7 @@ const groups = [
       { q: 'What if I cannot pay in full this month?',
         a: `Tell us before ${rentPolicy.lateFeesAfter}, in writing through the portal, and say when the rest arrives. [SOURCE NEEDED: whether payment plans are offered, who approves one, and whether partial payments are accepted].` },
       { q: 'Why does month-to-month cost more?',
-        a: `A tenancy that lapses into month-to-month rather than renewing carries a ${rentPolicy.monthToMonthIncreasePct}% higher rent, because a home that can be vacated on short notice can be turned in any month of the year.` },
+        a: `A tenancy that lapses into month-to-month rather than renewing carries a ${rentPolicy.monthToMonthIncreasePct}% higher rent, because a home that can be vacated on short notice can be turned in any month of the year. Most residents renew instead: ${renewal} of residents across the portfolio renew their lease.` },
     ],
   },
   {
@@ -167,8 +157,6 @@ const faq = groups.flatMap((g) => g.items);
     primaryCta={{ label: 'View available homes', href: '/homes-for-rent/' }}
     secondaryCta={{ label: 'Submit a maintenance request', href: '/residents/maintenance-requests/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="The numbers, first" />
 
   <!-- JUMP LINKS. Plain anchors, no script. -->
   <section class="band-tight" aria-labelledby="jump-h">

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -89,14 +88,6 @@ const REGISTRY_CAP = 1500;
 const CONDITIONAL_INSPECTION_FEE = 250;
 const REFUSE_UNIT_LIMIT = 4;
 
-const keyFacts = [
-  `Median rent across the units we manage in Columbus: ${rentRows.map((r) => `${r.beds} bed ${usd(r.median)}`).join(', ')}`,
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee on every plan`,
-  'Evictions are heard at Franklin County Municipal Court, 375 S. High St.',
-  `Columbus rental registry: ${usd(REGISTRY_PER_UNIT)} per unit per year, capped at ${usd(REGISTRY_CAP)} per complex`,
-  'Unpaid city water and sewer charges become a lien on the property',
-];
-
 const neighborhoods = [
   { n: 'Clintonville',                    d: '1920s to 1950s bungalows, Cape Cods and Foursquares along High Street, North Broadway to Morse Road.', href: `${PATH}clintonville/` },
   { n: 'German Village',                  d: 'A 233-acre National Historic Landmark of brick cottages and Dutch Doubles, with design review on every exterior change.', href: `${PATH}german-village/` },
@@ -177,8 +168,6 @@ const schemaNodes = [
   
     story="areas"
   />
-
-  <KeyFacts items={keyFacts} heading="Columbus, the short version" />
 
   <!-- RENT -->
   <section class="band-tight" aria-labelledby="rent-h">

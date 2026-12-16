@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -73,14 +72,6 @@ const breadcrumbs = [
 
 const rent = rentByMarketAndBedroom[CITY];
 
-const keyFacts = [
-  'Canal Winchester sits in both Franklin County and Fairfield County',
-  'Which court hears an eviction depends on the specific parcel, not the city',
-  'The city runs its own water plant, so this is not a Columbus water address',
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  `Median rent across the units we manage in Canal Winchester: ${usd(rent['3'].median)} for a 3 bedroom`,
-];
-
 const courts = [
   {
     county: 'Franklin County',
@@ -142,8 +133,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Canal Winchester, at a glance" />
 
   <!-- THE COUNTY LINE PROBLEM. The single most useful thing on this page. -->
   <section class="band-tight" aria-labelledby="county-h">

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -121,15 +120,6 @@ const lickingCourt = pricing.eviction.otherCountyFilingFees.find((f) => f.court 
 const lickingFiling = usd(lickingCourt.fee as number);
 const photography = pricing.otherFees.find((f) => f.name === 'Property photography')!.amount;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Granville unit turns`,
-  'Granville is a chartered village in Licking County, 7 miles west of Newark',
-  'Denison generally requires its students to live on campus',
-  'Nearly any exterior change needs a village zoning permit',
-  'Water and sewer come from the village’s own treatment plants',
-];
-
 const faq = [
   { q: 'Do Denison students rent houses in Granville?',
     a: 'Mostly not. Denison University states that its enrolled students are generally required to live in on-campus housing, and the US Census counts about 1,900 of Granville’s roughly 6,000 residents in group quarters, the category that includes residence halls. Underwrite a Granville rental for long-term households, not as a student house.' },
@@ -169,8 +159,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Granville, at a glance" />
 
   <!-- COVERAGE: plain language, no implied volume. -->
   <section class="band-tight" aria-labelledby="cover-h">

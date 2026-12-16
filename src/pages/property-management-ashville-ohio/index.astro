@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -111,18 +110,9 @@ const circlevilleCourt = pricing.eviction.otherCountyFilingFees.find((c) => c.co
 const circleville = { oneDefendant: circlevilleCourt.fee!, eachAdditional: circlevilleCourt.eachAdditionalDefendant! };
 const evictionTotal = pricing.eviction.attorneyFee + circleville.oneDefendant + pricing.eviction.rlpmProcessFee;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee each time an Ashville unit turns`,
-  'Ashville is a village in Pickaway County, 17 miles south of Columbus',
-  'Evictions are filed at Circleville Municipal Court, not in Columbus',
-  'The village requires a quarterly report of new and departing tenants',
-  'Water and sewer come from the Village of Ashville',
-];
-
 const faq = [
   { q: 'Is Ashville, Ohio a city?',
-    a: 'No. Ashville is a village in Harrison Township, Pickaway County, with 4,529 residents at the 2020 census. Circleville is the county seat, 8 miles south.' },
+    a: 'No. Ashville is a village in Harrison Township, Pickaway County, 17 miles south of Columbus, with 4,529 residents at the 2020 census. Circleville is the county seat, 8 miles south.' },
   { q: 'Do Ashville landlords have to report tenants to the village?',
     a: 'Yes. Under Codified Ordinance 192.23, part of the village income tax chapter, every rental owner reports new tenants and departing tenants to the Village Tax Administrator by the end of the month after each calendar quarter. Owners of three or more units also file a tenant list each March 15 and September 15.' },
   { q: 'Which court hears an eviction in Ashville?',
@@ -159,8 +149,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Ashville, at a glance" />
 
   <!-- THE HOOK: the village tenant report. -->
   <section class="band-tight" aria-labelledby="report-h">

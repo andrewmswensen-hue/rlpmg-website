@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -72,15 +71,6 @@ const breadcrumbs = [
 
 const publishesOwnRent = canPublishOwnRent(CITY);
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Whitehall unit turns`,
-  'Whitehall is a separate incorporated city, not a Columbus neighborhood',
-  'Evictions still go to Franklin County Municipal Court, 375 S. High St.',
-  'Whitehall has its own codified ordinances, code enforcement and Tax Commissioner',
-  'Whitehall ordinance 184.21 places a tenant-reporting duty on rental owners',
-];
-
 const faq = [
   { q: 'Is Whitehall part of Columbus?',
     a: 'No. Whitehall is a separate incorporated city in Franklin County with its own mayor, council, codified ordinances, police, fire, code enforcement, income tax and Tax Commissioner. Columbus surrounds it on nearly every side, but Columbus city code does not apply to a Whitehall parcel.' },
@@ -124,8 +114,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Whitehall, at a glance" />
 
   <!-- THE HOOK: same court, different city. -->
   <section class="band-tight" aria-labelledby="city-h">

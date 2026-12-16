@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -33,17 +32,6 @@ const answer =
   `${company.name} bills in-house maintenance at ${usd(m.inHouseHourly)} per hour plus a ${usd(m.tripCharge)} ` +
   `trip charge, materials at cost. Vendor work carries a ${m.vendorProjectFeePct}% project fee capped at ` +
   `${usd(m.vendorProjectFeeCap)}. Median time to close a repair is ${kpi('repairDays')} days.`;
-
-const facts = [
-  `${usd(m.inHouseHourly)} per hour in-house labor, ${m.rateYear} rate`,
-  `${usd(m.tripCharge)} trip charge per visit, materials at cost`,
-  'No minimum charge on a work order',
-  `${m.vendorProjectFeePct}% vendor project fee on vendor costs up to ${usd(m.vendorProjectFeeAppliesUpTo)}, capped at ${usd(m.vendorProjectFeeCap)}`,
-  `After hours: ${pricing.afterHours.weekdayEveningAndSaturday}x weekday evenings and Saturdays, ${pricing.afterHours.sunday}x Sundays`,
-  `Median ${kpi('repairDays')} days to close a repair`,
-  `Repair approval limit of ${usd(pricing.plans[0].repairApprovalLimit)}, ${usd(pricing.plans[1].repairApprovalLimit)} or ${usd(pricing.plans[2].repairApprovalLimit)} per item, by plan`,
-  `Reserve of ${usd(pricing.reserves.min)} to ${usd(pricing.reserves.max)} per unit held on your account`,
-];
 
 const rateRows = [
   ['In-house labor', `${usd(m.inHouseHourly)} per hour`, `Plus a ${usd(m.tripCharge)} trip charge per visit. Materials at cost. No minimum charge. ${m.rateYear} rate.`],
@@ -97,8 +85,6 @@ const schemaNodes = [
   
     story="repair"
   />
-
-  <KeyFacts items={facts} />
 
   <section class="band" aria-labelledby="rates-h">
     <div class="wrap max-w-[940px]">

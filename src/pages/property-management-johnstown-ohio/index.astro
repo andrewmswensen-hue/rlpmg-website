@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -75,15 +74,6 @@ const breadcrumbs = [
 
 const publishesOwnRent = canPublishOwnRent(CITY);
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Johnstown unit turns`,
-  'Johnstown is in Licking County, not Franklin County',
-  'Evictions are filed at Licking County Municipal Court in Newark',
-  'No state county auditor rental filing: Licking County is under the 200,000-person line',
-  'Intel Ohio One sits in Licking County immediately south of Johnstown',
-];
-
 const faq = [
   { q: 'What county is Johnstown, Ohio in?',
     a: 'Licking County. The eviction complaint, the property tax bill and the deed all run through Licking County, not Franklin, even though many owners arrive from New Albany listings assuming otherwise.' },
@@ -127,8 +117,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Johnstown, at a glance" />
 
   <!-- COURT: county first, because owners arrive here from New Albany listings. -->
   <section class="band-tight" aria-labelledby="court-h">

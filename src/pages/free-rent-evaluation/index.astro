@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -29,13 +28,6 @@ const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Owners', path: '/columbus-property-management/' },
   { name: 'Free rent evaluation', path: '/free-rent-evaluation/' },
-];
-
-const keyFacts = [
-  'Free, written, and yours whether or not you hire us',
-  `Priced against the ${company.unitsManaged} units we manage, not a national estimate tool`,
-  `${domAnnual.phrase} on market across the portfolio, our typical annual average`,
-  'No fee to place a resident if you do hire us',
 ];
 
 /** Bedroom medians we can publish, straight from the managed portfolio. */
@@ -105,8 +97,6 @@ const hintCls = 'block text-[13px] text-faint mt-1.5';
     secondaryCta={{ label: 'See our pricing first', href: '/pricing/' }}
   />
 
-  <KeyFacts items={keyFacts} />
-
   <!-- WHAT YOU GET -->
   <section class="band-tight" aria-labelledby="get-h">
     <div class="wrap max-w-[880px]">
@@ -117,8 +107,9 @@ const hintCls = 'block text-[13px] text-faint mt-1.5';
           'The comparable listings and recent leases behind it',
           'What is helping and hurting the price today',
           'Seasonal timing, if listing later would price better',
-          'An estimate of how long it should take to lease',
+          `An estimate of how long it should take to lease (across our portfolio, the typical annual average is ${domAnnual.phrase} on market)`,
           'No account, no gate, no drip sequence',
+          `Yours to keep whether or not you hire us, and ${usd(pricing.leasingFee)} to place a resident if you do`,
         ].map((x) => (
           <li class="flex gap-3 py-1.5 text-[15.5px]">
             <span class="text-crimson font-extrabold shrink-0" aria-hidden="true">✓</span><span>{x}</span>

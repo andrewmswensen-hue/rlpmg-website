@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -15,8 +14,6 @@ import { serviceNode } from '../../lib/schema';
  * "property management services columbus". It has to answer the generic
  * question honestly before it routes anyone to a service page.
  */
-
-const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)?.value ?? '';
 
 const title = 'Property Management Services in Columbus, Ohio | RL Property Management';
 const description =
@@ -49,17 +46,6 @@ const services = [
     line: 'Ohio landlord-tenant law, fair housing, local registration and insurance requirements.' },
 ];
 
-const facts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee on all three plans`,
-  `${usd(pricing.startupFeeOccupied)} startup fee on an occupied unit`,
-  `Median ${kpi('turn')} days to turn a unit`,
-  `${kpi('collectedBy5')} of rent collected by the 5th`,
-  `Owner funds disbursed on the ${rentPolicy.ownerDisbursementDay}th of each month`,
-  `${company.unitsManaged} units under management across ${areas.length} Central Ohio communities`,
-  `Managing ${company.propertyTypes} since ${company.founded}`,
-];
-
 const notIncluded = [
   ['Property photography', '$250 to $450',
     `Not covered by the ${usd(pricing.leasingFee)} leasing fee. Vendor cost plus our standard markup, by property size, on new vacant units and units with major cosmetic work. Existing photos are reused free while they still represent the property, and they are yours to keep. Effective October 1, 2026.`],
@@ -84,7 +70,7 @@ const faq = [
   { q: 'Do I still get called at 2am about a furnace?',
     a: 'No. Emergency response is included in the monthly fee and residents call us, not you. After-hours labor is billed at a multiplier: ' + `${pricing.afterHours.weekdayEveningAndSaturday}x on weekday evenings and Saturdays, ${pricing.afterHours.sunday}x on Sundays.` },
   { q: 'What kinds of property do you manage?',
-    a: `${company.propertyTypes.charAt(0).toUpperCase() + company.propertyTypes.slice(1)}. We manage ${company.unitsManaged} units across ${areas.length} Central Ohio communities in Franklin, Delaware, Fairfield, Licking, Union, Madison and Pickaway counties.` },
+    a: `${company.propertyTypes.charAt(0).toUpperCase() + company.propertyTypes.slice(1)}. We manage ${company.unitsManaged} units across ${areas.length} Central Ohio communities in Franklin, Delaware, Fairfield, Licking, Union, Madison and Pickaway counties. We have managed them since ${company.founded}.` },
   { q: 'What happens if my property sits vacant?',
     a: 'If a property has been listed for rent longer than 60 days, we proactively credit management fees back to your account.' },
   { q: 'What insurance do you require?',
@@ -114,8 +100,6 @@ import MotionScript from '../../components/MotionScript.astro';
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
 
-  <KeyFacts items={facts} />
-
   <ServiceVignettes />
 
   <section class="band" aria-labelledby="eight-h">
@@ -140,7 +124,8 @@ import MotionScript from '../../components/MotionScript.astro';
       <h2 id="fee-h" class="text-[clamp(28px,3.3vw,40px)]">What is included in the monthly fee, and what is not?</h2>
       <p class="text-[17.5px] text-muted mt-4 mb-7 max-w-[46em]">
         The monthly fee covers running the property: leasing, screening, rent, coordination, reporting,
-        inspections and compliance. Physical work on the building is billed separately.
+        inspections and compliance. Physical work on the building is billed separately. Bringing an occupied
+        unit under management costs {usd(pricing.startupFeeOccupied)}.
       </p>
       <div class="scroll-x">
         <table class="w-full border-collapse bg-white rounded-[12px] overflow-hidden text-[15.5px]">

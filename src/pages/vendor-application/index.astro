@@ -21,7 +21,6 @@
  */
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -36,15 +35,6 @@ const description =
 const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Vendor application', path: '/vendor-application/' },
-];
-
-const keyFacts = [
-  `${company.unitsManaged} units under management across Central Ohio`,
-  `Work is concentrated in ${company.propertyTypes}`,
-  'Repairs, unit turns, and larger projects',
-  'Scheduling and repair history run through one system, Property Meld',
-  'A real person reviews every application',
-  `Questions: ${company.phone}`,
 ];
 
 /** The published project management fee, which is what a vendor most wants to
@@ -65,7 +55,7 @@ const turnTiers = [
 
 const process = [
   { n: '1', h: 'You apply', p: 'Fill in the form below: what you do, where you work, how to reach you. A few minutes, no account.' },
-  { n: '2', h: 'We review it', p: 'A person checks it against what we need. Trades we already cover well move slower.' },
+  { n: '2', h: 'We review it', p: 'A real person reviews every application against what we need. Trades we already cover well move slower.' },
   { n: '3', h: 'We verify your paperwork', p: 'Insurance, licensing and tax documentation are confirmed before any work is assigned.' },
   { n: '4', h: 'You get in the system', p: 'Approved vendors get work orders, scheduling and repair history in one place.' },
   { n: '5', h: 'You get a first job', p: 'Usually small and well defined, so both sides can see how the other works.' },
@@ -116,8 +106,6 @@ const hintCls = 'block text-[13px] text-faint mt-1.5';
     primaryCta={{ label: 'Apply now', href: '#vendor-application-form' }}
     secondaryCta={{ label: `Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
   />
-
-  <KeyFacts items={keyFacts} heading="The short version" />
 
   <section class="band-tight" aria-labelledby="work-h">
     <div class="wrap max-w-[880px] prose-rl">

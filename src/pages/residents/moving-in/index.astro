@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -32,13 +31,6 @@ const answer =
   `Before keys are released, the lease is signed, move-in funds have cleared, and utilities are in your ` +
   `name. In your first days, complete the move-in condition report. Rent is then due on ` +
   `${rentPolicy.dueDate} each month.`;
-
-const keyFacts = [
-  'Utilities must be in your name before keys are released',
-  'The move-in condition report is what your deposit is measured against later',
-  `Rent is due on ${rentPolicy.dueDate}, late fees after ${rentPolicy.lateFeesAfter}`,
-  `Approved pets carry a monthly fee funding up to ${usd(pricing.petDamageCoverage.cap)} in pet damage coverage`,
-];
 
 /** Utility providers by service across the Columbus metro. Named, not numbered. */
 const utilities = [
@@ -88,8 +80,6 @@ const faq = [
     secondaryCta={{ label: 'Submit a maintenance request', href: '/residents/maintenance-requests/' }}
   />
 
-  <KeyFacts items={keyFacts} heading="Move-in, in short" />
-
   <!-- BEFORE KEYS -->
   <section class="band-tight" aria-labelledby="before-h">
     <div class="wrap max-w-[880px]">
@@ -102,7 +92,8 @@ const faq = [
           <span class="block font-serif text-[19px] font-semibold text-navy mb-1.5">1. Sign the lease</span>
           <span class="block text-[15.5px] text-muted">
             Read it first, especially utilities, alterations, pets, notice to vacate and the deposit. Ask
-            about anything unclear.
+            about anything unclear. Approved pets carry a monthly fee funding up to
+            {' '}{usd(pricing.petDamageCoverage.cap)} in pet damage coverage.
           </span>
         </li>
         <li class="card !p-6">

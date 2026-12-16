@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -112,15 +111,6 @@ const fairfieldFiling =
 const evictionTotal = pricing.eviction.attorneyFee + fairfieldFiling + pricing.eviction.rlpmProcessFee;
 const photography = pricing.otherFees.find((f) => f.name === 'Property photography')?.amount;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee each time a Lancaster unit turns`,
-  'Lancaster is the Fairfield County seat, about 33 miles southeast of Columbus',
-  'Evictions are filed at Fairfield County Municipal Court, 136 W. Main St.',
-  'The city itself sells natural gas, water, sewer and trash service',
-  'No city rental registry, and no state county auditor rental filing in Fairfield County',
-];
-
 const faq = [
   { q: 'Which court hears an eviction in Lancaster, Ohio?',
     a: `Fairfield County Municipal Court, 136 W. Main St., Lancaster. Ohio Revised Code 1901.02 gives it jurisdiction across Fairfield County. The court lists a ${usd(fairfieldFiling)} filing cost and sets trial about 21 days after filing.` },
@@ -162,8 +152,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Lancaster, at a glance" />
 
   <!-- THE HOOK: the city is the gas company. -->
   <section class="band-tight" aria-labelledby="util-h">
@@ -220,7 +208,8 @@ const schemaNodes = [
       <h2 id="court-h" class="text-[clamp(26px,3.2vw,38px)]">Which court hears an eviction in Lancaster?</h2>
       <p class="text-[17.5px] text-muted mt-4">
         Fairfield County Municipal Court, 136 W. Main St., downtown. Under Ohio Revised Code 1901.02 it hears
-        every eviction in Fairfield County. The complaint goes in with a copy of the three-day notice to leave
+        every eviction in Fairfield County, and Lancaster, about 33 miles southeast of Columbus, is the county
+        seat. The complaint goes in with a copy of the three-day notice to leave
         already served, and trial is set about 21 days after filing.
       </p>
       <p class="text-[17.5px] text-muted mt-5">

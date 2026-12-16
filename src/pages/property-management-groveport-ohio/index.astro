@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -61,14 +60,6 @@ const breadcrumbs = [
 const publishesOwnRent = canPublishOwnRent(CITY);
 const collectedBy5 = kpis.metrics.find((m) => m.id === 'collectedBy5');
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  'Groveport is in Franklin County, so evictions go to 375 S. High St., Columbus',
-  'The R.C. 5323 owner filing goes to the Franklin County Auditor',
-  'The Rickenbacker logistics cluster sits immediately next door',
-  'Shift work changes showing times, maintenance access and how rent arrives',
-];
-
 const faq = [
   { q: 'What county is Groveport, Ohio in?',
     a: 'Franklin County. Groveport is an incorporated Franklin County city in the southeast corner of the county, next to the Rickenbacker logistics hub, and every county-level filing runs through Franklin County.' },
@@ -112,8 +103,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Groveport, at a glance" />
 
   <!-- THE HOOK: the employment base is an operating fact, not local color. -->
   <section class="band-tight" aria-labelledby="shift-h">

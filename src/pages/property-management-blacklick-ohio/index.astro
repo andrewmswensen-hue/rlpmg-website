@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -67,14 +66,6 @@ const breadcrumbs = [
   { name: 'Blacklick', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  'Blacklick is not an incorporated city: it is unincorporated Jefferson Township, Franklin County',
-  'The 43004 ZIP is a postal designation, and its eastern reach crosses into Licking County',
-  'Franklin County parcels: eviction filed at 375 S. High St., Columbus',
-  'Blacklick and Blacklick Estates are two different places in two different townships',
-];
-
 const faq = [
   { q: 'Is Blacklick, Ohio a city?',
     a: 'No. Blacklick is an unincorporated community in southern Jefferson Township, Franklin County, and a postal designation attached to the 43004 ZIP code. There is no City of Blacklick, so the rules come from the township, the county and the State of Ohio, unless your parcel has been annexed into a neighboring city.' },
@@ -116,8 +107,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Blacklick, at a glance" />
 
   <!-- THE UNINCORPORATED PROBLEM. The differentiating section for this page. -->
   <section class="band-tight" aria-labelledby="incorp-h">

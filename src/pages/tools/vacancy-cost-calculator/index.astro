@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -166,17 +165,6 @@ const answer =
   `A vacant unit costs monthly rent divided by 30 for every day it sits empty. At the ${usd(three.rent)} ` +
   `portfolio median for a 3 bed, that is ${usd(three.daily)} a day and ${usd(three.atCycle)} across a ` +
   `typical ${cycleDays}-day turn and lease-up.`;
-
-const facts = [
-  `Daily cost of a vacant unit equals monthly rent divided by ${DAYS_IN_MONTH}`,
-  `At the ${usd(two.rent)} median 2 bed rent, that is ${usd(two.daily)} a day`,
-  `At the ${usd(three.rent)} median 3 bed rent, that is ${usd(three.daily)} a day`,
-  `Median ${turnDays} days to turn a unit plus ${domDays} days on market (${domHighNote}) is a ${cycleDays}-day cycle`,
-  `A ${cycleDays}-day cycle on a 3 bed costs ${usd(three.atCycle)}, about ${three.pctOfYear}% of a year's gross rent`,
-  `Portfolio occupancy is ${kpi('occupancy')}`,
-  `${company.shortName} credits management fees back after ${VACANCY_CREDIT_DAYS} days of vacancy`,
-  `Holding out for ${usd(RENT_CUT)} more rent pays off only if it costs under ${three.daysPerCut} extra vacant days on a 3 bed`,
-];
 
 const faq = [
   { q: 'How do you calculate the cost of a vacant rental property?',
@@ -351,8 +339,6 @@ const faq = [
       </form>
     </div>
   </section>
-
-  <KeyFacts items={facts} />
 
   <!-- THE FORMULA -->
   <section class="band" aria-labelledby="formula-h">

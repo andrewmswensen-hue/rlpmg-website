@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -36,13 +35,6 @@ const answer =
   `pay between ${rentPolicy.practicalWindow}. Late fees are assessed after ${rentPolicy.lateFeesAfter}, ` +
   `and ${collected} of rent is collected by then.`;
 
-const keyFacts = [
-  `Rent is due on ${rentPolicy.dueDate} of each month`,
-  `Late fees are assessed after ${rentPolicy.lateFeesAfter}`,
-  `${collected} of rent across the portfolio is collected by the 5th`,
-  `Rent on a month-to-month tenancy is ${rentPolicy.monthToMonthIncreasePct}% higher than on a signed lease`,
-];
-
 const faq = [
   { q: 'When is rent due?',
     a: `Rent is due on ${rentPolicy.dueDate} of each month. In practice many residents pay between ${rentPolicy.practicalWindow}, and late fees are assessed after ${rentPolicy.lateFeesAfter}. Across the portfolio, ${collected} of rent is collected by the 5th as of ${kpis.asOfLabel}.` },
@@ -55,7 +47,7 @@ const faq = [
   { q: 'Do you accept partial payments?',
     a: 'Talk to us before you send one. Once a notice to vacate has been posted, a partial payment can affect where the case stands, so we confirm with the eviction attorney before accepting one. If you are going to be short, tell us early and in writing.' },
   { q: 'What happens if rent is not paid at all?',
-    a: `Late fees are assessed first, then a written notice, then, if the balance stays unpaid, an eviction filing in the Franklin County Municipal Court for a Franklin County property. Roughly ${pricing.eviction.disputeRatePct}% of rentals reach eviction, litigation or another significant dispute,.` },
+    a: `Late fees are assessed first, then a written notice, then, if the balance stays unpaid, an eviction filing in the Franklin County Municipal Court for a Franklin County property. Roughly ${pricing.eviction.disputeRatePct}% of rentals reach eviction, litigation or another significant dispute.` },
   { q: 'Why is my rent higher now that my lease ended?',
     a: `A tenancy that lapses into month-to-month rather than renewing carries a ${rentPolicy.monthToMonthIncreasePct}% higher rent. It covers the risk that the home could be vacated on short notice, and is not a penalty. We reach out ahead of the end date with renewal terms.` },
   { q: 'Where do I see what I owe?',
@@ -72,8 +64,6 @@ const faq = [
     primaryCta={{ label: 'Go to the resident hub', href: '/residents/' }}
     secondaryCta={{ label: `Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
   />
-
-  <KeyFacts items={keyFacts} heading="Rent, in short" />
 
   <!-- HOW -->
   <section class="band-tight" aria-labelledby="how-h">

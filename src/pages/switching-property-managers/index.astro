@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -34,14 +33,6 @@ const breadcrumbs = [
 
 const ourEarlyTermination = pricing.otherFees.find((f) => f.name === 'Early termination');
 const ourDelinquentSetup = pricing.otherFees.find((f) => f.name === 'Delinquent tenant setup');
-
-const keyFacts = [
-  'Read the termination clause before you say anything to your manager',
-  'Security deposits and prepaid rent transfer, and Ohio law governs the deposit',
-  'The resident has to be told where to send rent on the 1st',
-  `Our own early termination fee is published: ${ourEarlyTermination?.note}`,
-  `Bringing an occupied unit to us costs ${usd(pricing.startupFeeOccupied)}`,
-];
 
 const signs = [
   { h: 'You cannot get an answer', p: 'Emails take days and nobody owns your account. Communication is the most common reason owners leave.' },
@@ -127,8 +118,6 @@ const schemaNodes = [
   
     image={{ src: "new-townhomes", alt: "A row of newly built townhomes on a quiet residential street", widths: [640, 1000, 1400], ratio: 1.5 }}
   />
-
-  <KeyFacts items={keyFacts} />
 
   <!-- SHOULD YOU -->
   <section class="band-tight" aria-labelledby="signs-h">

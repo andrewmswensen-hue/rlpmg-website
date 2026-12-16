@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -31,15 +30,6 @@ const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Owners', path: '/columbus-property-management/' },
   { name: 'How to choose a property manager', path: '/how-to-choose-a-property-manager-columbus/' },
-];
-
-const keyFacts = [
-  'Ask for the complete fee schedule in writing before any call',
-  'Verify the brokerage license with the State of Ohio yourself',
-  'Ask how days on market is measured, not just what the number is',
-  'Find out what the manager earns when a resident leaves',
-  'Read the termination clause before you read the pitch',
-  'A manager who will not publish numbers is asking for faith',
 ];
 
 /** The questions. `ours` is how RL Property Management answers, so the reader can calibrate. */
@@ -139,7 +129,7 @@ const redFlags = [
   { h: 'The fee schedule arrives only after a call', p: 'Pricing that has to be explained before it can be shown is pricing that varies by how much you already know.' },
   { h: 'A guaranteed lease date', p: 'A guarantee to fill a unit by a date is a guarantee to cut rent or lower the screening bar as that date approaches. You pay for both later.' },
   { h: 'No written screening criteria', p: 'Inconsistent screening is where fair housing exposure comes from, and it lands on the owner as well as the manager.' },
-  { h: 'Statistics with no definition', p: 'Ask how days on market is measured. If the answer is vague, you cannot rely on the number.' },
+  { h: 'Statistics with no definition', p: 'Ask how days on market is measured. If the answer is vague, you cannot rely on the number. A manager who will not publish numbers at all is asking for faith.' },
   { h: 'Maintenance markup you have to ask about twice', p: 'Maintenance is where the money moves. A markup that is hard to get in writing is usually the largest line you have not priced.' },
   { h: 'No named point of contact', p: 'If nobody owns your account, nobody answers for it. Ask for a name and what happens when that person is on vacation.' },
   { h: 'Pressure to sign on the first call', p: 'A management agreement is a year of your property. Any manager worth hiring will send the agreement and wait while you read it.' },
@@ -196,8 +186,6 @@ const schemaNodes = [
     secondaryCta={{ label: 'Book a consultation', href: '/property-management-consultation/' }}
     wide
   />
-
-  <KeyFacts items={keyFacts} />
 
   <section class="band-tight">
     <div class="wrap max-w-[880px]">
@@ -296,7 +284,7 @@ const schemaNodes = [
         brokerage, ask why, and get the relationship in writing before you sign.
       </p>
       <p class="text-[16px] text-muted mt-4">
-        {company.name} is a {company.license.toLowerCase()}. The principal broker is
+        {company.name} is a {company.license.charAt(0).toLowerCase() + company.license.slice(1)}. The principal broker is
         {' '}{company.brokerOfRecord.name}, {company.brokerOfRecord.title}, and our brokerage license number
         is {company.licenseNumber}. Verify any manager's license through the Ohio Department of Commerce
         eLicense lookup rather than taking the claim at face value, including ours.

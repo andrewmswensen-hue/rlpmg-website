@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -66,15 +65,6 @@ const breadcrumbs = [
 // figure without an editor deciding to. Assert the current state instead.
 const publishesOwnRent = canPublishOwnRent(CITY);
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Lewis Center unit turns`,
-  'Lewis Center is unincorporated Orange Township, Delaware County, not a city',
-  'Evictions are filed at Delaware Municipal Court, not in Franklin County',
-  'The R.C. 5323 owner filing goes to the Delaware County Auditor, 145 N. Union St.',
-  'Drinking water comes from Del-Co Water, not the City of Columbus',
-];
-
 const faq = [
   { q: 'Is Lewis Center, Ohio a city?',
     a: 'No. Lewis Center (ZIP 43035) is an unincorporated community in northwestern Orange Township, Delaware County, with no mayor, council, municipal code or city hall. Orange Township zones land under R.C. Chapter 519, the Delaware County Sheriff polices it, and there is no municipal income tax.' },
@@ -118,8 +108,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Lewis Center, at a glance" />
 
   <!-- THE HOOK: there is no city. Everything downstream follows from this. -->
   <section class="band-tight" aria-labelledby="unincorporated-h">

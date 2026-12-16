@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -55,14 +54,6 @@ const breadcrumbs = [
   { name: 'Gahanna', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, ${usd(pricing.leasingFee)} leasing fee`,
-  'Gahanna is entirely within Franklin County: one court, one auditor',
-  'Evictions are filed at 375 S. High St., Columbus, Courtroom 11B',
-  'Gahanna buys City of Columbus water under contract',
-  `Our office is at ${company.address.street}, in the ${company.address.postalCode} ZIP code`,
-];
-
 const faq = [
   { q: 'What county is Gahanna, Ohio in?',
     a: 'Gahanna is entirely within Franklin County, Ohio. Unlike Dublin, Reynoldsburg and the Blacklick area, no county line runs through it, so every Gahanna parcel answers to one court and one county auditor.' },
@@ -106,8 +97,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Gahanna, at a glance" />
 
   <!-- ONE COUNTY. The useful inverse of the Dublin and Reynoldsburg problem. -->
   <section class="band-tight" aria-labelledby="county-h">

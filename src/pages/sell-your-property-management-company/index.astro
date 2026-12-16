@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -25,14 +24,6 @@ const description =
 const breadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Sell your management company', path: '/sell-your-property-management-company/' },
-];
-
-const keyFacts = [
-  `${company.name} is a licensed Ohio brokerage operating in Columbus since ${company.founded}`,
-  `We currently manage ${company.unitsManaged} units across the metro`,
-  'We acquire management contracts and whole companies, in the Columbus metro only',
-  'Conversations are confidential, and we sign an NDA before you share anything',
-  'Your residents and owners keep working with a local team, not a call center',
 ];
 
 const faq = [
@@ -63,8 +54,6 @@ const schemaNodes = [serviceNode({
     primaryCta={{ label: 'Start a confidential conversation', href: `mailto:${company.email}` }}
     secondaryCta={{ label: `Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
   />
-
-  <KeyFacts items={keyFacts} heading="The short version" />
 
   <section class="band-tight">
     <div class="wrap max-w-[780px]">

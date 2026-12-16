@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -60,15 +59,6 @@ const breadcrumbs = [
 
 const rent = rentByMarketAndBedroom[CITY];
 
-const keyFacts = [
-  'Powell is in Delaware County, not Franklin County',
-  'Evictions are filed at Delaware Municipal Court, 70 N. Union St., Delaware',
-  'The R.C. 5323 owner filing goes to the Delaware County Auditor, 145 N. Union St.',
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Powell unit turns`,
-  'Median Powell home was built in 2001, per US Census ACS 2024 5-year estimates',
-];
-
 const utilities = [
   { service: 'Water', provider: 'Del-Co Water Company, Inc.', pays: 'Resident, in their own name, on our standard lease' },
   { service: 'Sanitary sewer', provider: 'Delaware County Regional Sewer District', pays: 'Resident' },
@@ -119,8 +109,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Powell, at a glance" />
 
   <!-- THE DELAWARE COUNTY PROBLEM. The single most useful thing on this page. -->
   <section class="band-tight" aria-labelledby="county-h">

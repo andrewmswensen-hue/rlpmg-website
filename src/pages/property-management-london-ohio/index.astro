@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -99,15 +98,6 @@ const breadcrumbs = [
 const publishesOwnRent = canPublishOwnRent(CITY);
 const photography = pricing.otherFees.find((f) => f.name === 'Property photography')!;
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a London unit turns`,
-  'London is the Madison County seat, about 25 miles southwest of Columbus',
-  'Evictions are filed at Madison County Municipal Court, 55 N. Oak St.',
-  'Water and sewer bills come from the Mid-Ohio Water and Sewer District',
-  'No city rental registration in the London code, and no state county auditor rental filing',
-];
-
 const faq = [
   { q: 'Do you manage rental property in London, Ohio?',
     a: `Yes. We manage rental property throughout London and the surrounding Madison County area. If you own a rental here, we can take it on. Pricing and process are the same as in Columbus: a flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month and a ${usd(pricing.leasingFee)} leasing fee.` },
@@ -147,8 +137,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="London, at a glance" />
 
   <!-- COVERAGE: plain statement, no volume implied. -->
   <section class="band-tight" aria-labelledby="cover-h">

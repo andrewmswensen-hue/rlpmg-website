@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -61,15 +60,6 @@ const breadcrumbs = [
 
 const publishesOwnRent = canPublishOwnRent(CITY);
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Pataskala unit turns`,
-  'Pataskala is in Licking County, not Franklin County',
-  'Evictions are filed at Licking County Municipal Court in Newark',
-  'No state county auditor rental filing: Licking County is under the 200,000-person line',
-  'About 28 square miles of city, with subdivisions, wells and septic systems inside the same limits',
-];
-
 const faq = [
   { q: 'What county is Pataskala, Ohio in?',
     a: 'Licking County. Pataskala is roughly 19 miles east of Columbus, and county business, from the eviction complaint to the property tax bill, goes to Licking County, even though its western edge sits near the Franklin County line.' },
@@ -113,8 +103,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Pataskala, at a glance" />
 
   <!-- COURT: the Licking County fact, first, because it is the one people get wrong. -->
   <section class="band-tight" aria-labelledby="court-h">

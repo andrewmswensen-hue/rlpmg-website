@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -62,15 +61,6 @@ const breadcrumbs = [
 
 const rent = rentByMarketAndBedroom[CITY];
 
-const keyFacts = [
-  'Hilliard buys water and sewer from the City of Columbus under contract',
-  'Columbus holds the property owner ultimately responsible for all water charges',
-  'Hilliard is entirely in Franklin County, so evictions go to 375 S. High St.',
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Hilliard unit turns`,
-  `Median rent across the units we manage in Hilliard: ${usd(rent['3'].median)} for a 3 bedroom`,
-];
-
 const utilities = [
   { service: 'Water and sewer', provider: 'Columbus Division of Water, under contract with Hilliard', pays: 'Resident under a Tenant Billing Agreement, but the owner remains liable to Columbus' },
   { service: 'Electricity', provider: 'AEP Ohio distributes. Hilliard also runs a community aggregation program', pays: 'Resident' },
@@ -121,8 +111,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Hilliard, at a glance" />
 
   <!-- THE COLUMBUS WATER PROBLEM. The single most useful thing on this page. -->
   <section class="band-tight" aria-labelledby="water-h">

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -60,15 +59,6 @@ const breadcrumbs = [
 ];
 
 const rent = rentByMarketAndBedroom[CITY];
-
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a Reynoldsburg unit turns`,
-  'Reynoldsburg lies in Franklin, Licking and Fairfield counties',
-  'Franklin County parcels: eviction filed at 375 S. High St., Columbus',
-  'Median year built in Reynoldsburg is 1984 (US Census, ACS 2024 5-year estimates)',
-  `Median rent across the units we manage in Reynoldsburg: ${usd(rent['3'].median)} for a 3 bedroom`,
-];
 
 const courts = [
   {
@@ -134,8 +124,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Reynoldsburg, at a glance" />
 
   <!-- THE THREE-COUNTY PROBLEM. The differentiating fact for this page. -->
   <section class="band-tight" aria-labelledby="county-h">

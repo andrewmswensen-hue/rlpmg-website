@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import KeyFacts from '../../components/KeyFacts.astro';
 import Faq from '../../components/Faq.astro';
 import Verified from '../../components/Verified.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -63,15 +62,6 @@ const breadcrumbs = [
   { name: 'New Albany', path: PATH },
 ];
 
-const keyFacts = [
-  `Flat ${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit per month, not a percentage of rent`,
-  `${usd(pricing.leasingFee)} leasing fee every time a New Albany unit turns`,
-  'Most of New Albany is in Franklin County, with a portion in Licking County',
-  'Franklin County parcels: eviction filed at 375 S. High St., Columbus',
-  'Chargeable parcels carry a community development charge, up to 9.75 mills, on top of property tax',
-  'New Albany buys City of Columbus water under contract',
-];
-
 const faq = [
   { q: 'Which court hears an eviction in New Albany, Ohio?',
     a: 'It depends on the parcel. Franklin County parcels go to Franklin County Municipal Court, 375 S. High St., Columbus, OH 43215, Courtroom 11B; Licking County parcels go to Licking County Municipal Court. Either way the case starts with a three-day notice under R.C. 1923.04 in the statutory wording.' },
@@ -111,8 +101,6 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="New Albany, at a glance" />
 
   <!-- THE MASTER-PLAN PROBLEM. The differentiating section for this page. -->
   <section class="band-tight" aria-labelledby="charge-h">

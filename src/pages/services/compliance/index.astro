@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -36,17 +35,6 @@ const answer =
   `A Columbus rental owner must comply with fair housing law, Ohio landlord-tenant law, local registration and ` +
   `inspection rules, and insurance obligations. ${company.name} handles the operating side and works from a ` +
   `custom lease reviewed by legal counsel.`;
-
-const facts = [
-  'Custom lease, reviewed by legal counsel, on every managed unit',
-  'One written screening standard applied identically to every applicant',
-  `${usd(pricing.insuranceRequired.liabilityMin)} minimum liability coverage required, with ${company.name} named as an additional insured`,
-  `${insuranceFee?.amount ?? ''} until proof of that coverage is on file`,
-  `${lawsuitFee?.amount ?? ''} for time spent on any lawsuit other than a normal eviction`,
-  `${usd(0)} to post a 3-day or 30-day notice to vacate`,
-  `Licensed real estate brokerage in the State of Ohio since ${company.founded}`,
-  `Approved pet damage covered to ${usd(pricing.petDamageCoverage.cap)}; service and assistance animals are not pets`,
-];
 
 const areasOfLaw = [
   { h: 'Fair housing',
@@ -102,8 +90,6 @@ const schemaNodes = [
     secondaryCta={{ label: 'See all services', href: '/services/' }}
   />
 
-  <KeyFacts items={facts} />
-
   <section class="band" aria-labelledby="why-h">
     <div class="wrap max-w-[880px]">
       <h2 id="why-h" class="text-[clamp(28px,3.3vw,40px)]">Why does compliance cost owners money?</h2>
@@ -143,7 +129,7 @@ const schemaNodes = [
           <ul class="text-[15.5px] text-muted grid gap-1.5">
             <li>A custom lease reviewed by legal counsel</li>
             <li>One written screening standard, applied consistently</li>
-            <li>Required notices, posted at no charge</li>
+            <li>Required notices, posted at no charge ({usd(0)} for a 3-day or 30-day notice to vacate)</li>
             <li>Entry notice and inspection scheduling</li>
             <li>Security deposit handling and documentation</li>
             <li>Eviction coordination with an eviction attorney</li>
@@ -163,7 +149,7 @@ const schemaNodes = [
         </div>
       </div>
       <p class="text-[15px] text-muted mt-7">
-        We are a licensed real estate brokerage in the State of Ohio, not a law firm. Nothing on this page is
+        We are a licensed real estate brokerage in the State of Ohio since {company.founded}, not a law firm. Nothing on this page is
         legal advice, and an owner should have their own counsel for their own situation.
       </p>
     </div>

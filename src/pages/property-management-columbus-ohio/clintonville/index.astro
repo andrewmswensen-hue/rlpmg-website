@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import KeyFacts from '../../../components/KeyFacts.astro';
 import Faq from '../../../components/Faq.astro';
 import Verified from '../../../components/Verified.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -67,15 +66,6 @@ const breadcrumbs = [
 
 const cbus = rentByMarketAndBedroom['Columbus'];
 
-const keyFacts = [
-  'A Columbus neighborhood in Franklin County, zip codes 43202 and 43214',
-  'Evictions are heard at Franklin County Municipal Court, 375 S. High St.',
-  `Columbus rental registry applies: ${usd(15)} per unit per year, capped at ${usd(1500)} per complex`,
-  'Water and sewer billed by the City of Columbus, with the owner liable for unpaid charges',
-  'Housing stock is mostly 1920s to 1950s: bungalows, Cape Cods, Foursquares and doubles',
-  'No neighborhood architectural review commission, unlike German Village or Victorian Village',
-];
-
 const faq = [
   { q: 'Is Clintonville part of Columbus?',
     a: 'Yes. Clintonville is a Columbus neighborhood inside Franklin County, running roughly from North Broadway up to Morse Road between the Olentangy River and I-71. Columbus ordinances apply: the rental registry, source of income protections, Columbus water and sewer, and city refuse collection. Clinton Township survives as scattered unincorporated islands, so check the parcel record at the Franklin County Auditor before assuming which rules apply.' },
@@ -114,8 +104,6 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     secondaryCta={{ label: 'See pricing', href: '/pricing/' }}
   />
-
-  <KeyFacts items={keyFacts} heading="Clintonville, the short version" />
 
   <!-- WHERE -->
   <section class="band-tight" aria-labelledby="where-h">
