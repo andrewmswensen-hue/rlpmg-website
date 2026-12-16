@@ -178,6 +178,12 @@
   .band { padding-block: 76px; }
   .band-tight { padding-block: 56px; }
   .band-wash { background: var(--color-wash-soft); }
+  /* Light-gray fills (table headers, cards) inside a gray band go one shade
+     darker so they still read as separate (2026-12-16, bands now alternate
+     gray-first after every page hero). */
+  .band-wash :is(.bg-wash-soft, .\!bg-wash-soft) { background: var(--color-wash) !important; }
+  /* "Where to go next" keeps the alternation: gray when the section above is white. */
+  :is(.band, .band-tight):not(.band-wash):not(.rl-strip) + .rl-strip { background: var(--color-wash-soft); border-top-color: transparent; }
 
   .prose-rl { max-width: 68ch; }
   .prose-rl p { margin: 0 0 1.1em; }

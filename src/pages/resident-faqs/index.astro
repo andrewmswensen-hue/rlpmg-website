@@ -159,7 +159,7 @@ const faq = groups.flatMap((g) => g.items);
   />
 
   <!-- JUMP LINKS. Plain anchors, no script. -->
-  <section class="band-tight" aria-labelledby="jump-h">
+  <section class="band-tight band-wash" aria-labelledby="jump-h">
     <div class="wrap max-w-[880px]">
       <h2 id="jump-h" class="text-[19px] mb-4">Jump to a topic</h2>
       <div class="flex flex-wrap gap-x-5 gap-y-2 text-[15.5px]">
@@ -174,7 +174,7 @@ const faq = groups.flatMap((g) => g.items);
   </section>
 
   {groups.map((g, i) => (
-    <section class={i % 2 === 0 ? 'band band-wash' : 'band'} id={g.id} aria-labelledby={`${g.id}-faq-h`}>
+    <section class={i % 2 === 0 ? 'band' : 'band band-wash'} id={g.id} aria-labelledby={`${g.id}-faq-h`}>
       <div class="wrap max-w-[820px]">
         <Faq items={g.items} heading={g.heading} id={`${g.id}-faq`} />
       </div>
