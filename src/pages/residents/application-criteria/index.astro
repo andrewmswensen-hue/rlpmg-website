@@ -101,7 +101,11 @@ const faq = [
     secondaryCta={{ label: 'How to apply', href: '/residents/how-to-apply/' }}
     image={{ src: "tenant-application", alt: "A rental application form on a desk surrounded by sticky notes with question marks", widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
-    storyCard={{ type: 'checklist', head: 'Tenant screening', items: criteria.map((c) => c.h) }}
+    storyCard={{
+      type: 'checklist', head: 'What we review',
+      items: criteria.map((c) => c.h),
+      footer: 'The same standard for every applicant',
+    }}
   />
 
   <!-- WHY PUBLISHED -->

@@ -79,9 +79,10 @@ const related = [
     image={{ src: "team-gathering", alt: "A team standing together in a bright office, talking", widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyPlace={{ below: true }}
-    storyCard={{ type: 'checklist', head: 'Our core values',
-      items: ['Clear communication', 'Do it in realtime', 'Figure it out, get it done', 'A place for everything', 'We lend a hand, always'],
-      pill: { chip: 'Respect', text: 'clients, residents, each other' } }}
+    storyCard={{
+      type: 'list', head: 'Our core values',
+      items: coreValues.map((v) => v.name),
+    }}
   />
 
   <section class="pb-4" aria-labelledby="purpose-h">

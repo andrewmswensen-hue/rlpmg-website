@@ -159,10 +159,9 @@ const schemaNodes = [
     image={{ src: 'phone-texting', alt: 'A person in a blazer typing a message on a smartphone', widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyCard={{
-      type: 'checklist',
-      head: 'What a manager handles',
+      type: 'checklist', head: 'What a manager handles',
       items: ['Marketing and leasing', 'Tenant screening', 'Rent collection', 'Maintenance and repairs', 'Ohio compliance'],
-      pill: { chip: `${mid.pct}%`, text: `Of gross rent at ${usd(mid.rent)}` },
+      footer: `Our cost: ${mid.pct}% of gross rent on a ${usd(mid.rent)} home`,
     }}
     title="Should you hire a property manager, or keep self-managing?"
     answer={answer}

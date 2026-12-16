@@ -159,15 +159,14 @@ const schemaNodes = [
     image={{ src: 'coins-magnifier', alt: 'A magnifying glass held over stacks of coins', widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyCard={{
-      type: 'compare',
-      head: `Year one, ${usd(mid.rent)} rent`,
+      type: 'compare', head: `Year one at ${usd(mid.rent)} rent`,
       bars: [
         { label: `${pctLabel(PCT_HIGH)} of rent`, value: mid.p10, display: usd(mid.p10) },
         { label: `${pctLabel(PCT_LOW)} of rent`, value: mid.p8, display: usd(mid.p8) },
         { label: 'Our flat fee', value: mid.us, display: usd(mid.us), accent: true },
       ],
-      note: 'Includes placing one resident',
-      pill: { chip: usd(pricing.leasingFee), text: `Leasing fee. Typical: ${usd(mid.lease)}` },
+      note: 'Each includes placing one resident',
+      footer: `${usd(mid.d10)} less than a ${pctLabel(PCT_HIGH)} manager in year one`,
     }}
   />
 

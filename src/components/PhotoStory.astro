@@ -1,8 +1,9 @@
 ---
 /**
- * PHOTO STORY (Andrew, 2026-12-09). A rounded photo with a small card that
- * animates in over its right edge, then a pill that pops in below. (A notched
- * corner was tried the same day and dropped as too much.) The
+ * PHOTO STORY (Andrew, 2026-12-09, reworked 12-16). A rounded photo and an
+ * animated card in a diagonal pair, touching only at one corner. The card may end
+ * in a red conclusion strip. No floating pills and no tag chips inside the card
+ * (Andrew: "remove pills within pills"). A notched corner was tried and dropped. The
  * idea came from a product site Andrew liked; the look is RL's own.
  *
  * Why it is cheap:
@@ -45,8 +46,6 @@ const {
   frameClass = 'aspect-[4/3] lg:aspect-[5/4]', custom, place = {},
 } = Astro.props;
 const side = place.side ?? 'right';
-/* A pill is optional: leave it off when it only repeats the card. */
-const showPill = place.pill !== false && (kind !== 'custom' || !!custom?.pill);
 const c = custom;
 
 const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)!.value;
@@ -54,6 +53,15 @@ const pct = (id: string) => parseInt(kpi(id), 10);
 const avgRent = parseInt(kpi('avgRent').replace(/[^0-9]/g, ''), 10);
 const planTwo = pricing.plans[1].monthly;
 const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+/* The red conclusion strip at the bottom of the card (Andrew, 2026-12-16: it
+   replaced the floating pill). Only where it adds a fact the card does not show. */
+const footer: string | undefined =
+  kind === 'custom' ? custom?.footer
+  : kind === 'repair' ? `Median ${kpi('repairDays')} days to close a repair`
+  : kind === 'leasing' ? `${usd(pricing.leasingFee)} leasing fee. A typical manager charges ${usd(typicalManager.leasingFee(avgRent))}.`
+  : kind === 'statement' ? `Paid out on the ${ord(rentPolicy.ownerDisbursementDay)} of every month`
+  : kind === 'collection' ? `Paid out to owners on the ${ord(rentPolicy.ownerDisbursementDay)}`
+  : undefined;
 
 /* Base delay so the card follows the photo instead of racing it. */
 const B = 2;
@@ -79,7 +87,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'custom' && c && (
       <>
-        <div class="ps-head"><span>{c.head}</span>{c.tag && <span class="ps-tag">{c.tag}</span>}</div>
+        <div class="ps-head"><span>{c.head}</span></div>
         {c.type === 'checklist' && (
           <ol class="ps-steps ps-steps-tight">
             {(c.items ?? []).map((t, n) => (
@@ -93,6 +101,18 @@ const maxBed = Math.max(...beds.map((x) => x.v));
               <li class="rv-check" style={step(1 + n * .9)}><span class="ps-numdot rv-tick">{n + 1}</span>{t}</li>
             ))}
           </ol>
+        )}
+        {c.type === 'list' && (
+          <ul class="ps-list">
+            {(c.items ?? []).map((t, n) => <li class="rv" style={step(1 + n * .6)}>{t}</li>)}
+          </ul>
+        )}
+        {c.type === 'rows' && (
+          <dl class="ps-rows">
+            {(c.rows ?? []).map((r, n) => (
+              <div class="rv" style={step(1 + n * .6)}><dt>{r.label}</dt><dd>{r.value}</dd></div>
+            ))}
+          </dl>
         )}
         {c.type === 'stat' && c.stat && (
           <>
@@ -120,7 +140,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'scorecard' && (
       <>
-        <div class="ps-head"><span>Scorecard</span><span class="ps-tag">{kpis.asOfLabel}</span></div>
+        <div class="ps-head"><span>Scorecard, {kpis.asOfLabel}</span></div>
         <div class="ps-ring-row">
           <svg class="ps-ring" viewBox="0 0 44 44" width="58" height="58">
             <circle cx="22" cy="22" r="18" class="ps-ring-bg" />
@@ -132,17 +152,19 @@ const maxBed = Math.max(...beds.map((x) => x.v));
             <div class="ps-label">Portfolio occupancy</div>
           </div>
         </div>
-        <div class="ps-row"><span class="ps-label">Rent collected by the 5th</span><b>{kpi('collectedBy5')}</b></div>
-        <div class="ps-track"><span class="ps-fill rv-grow-x" style={`width:${kpi('collectedBy5')};${step(3)}`}></span></div>
-        <div class="ps-row mt-2.5"><span class="ps-label">Lease renewal rate</span><b>{kpi('renewal')}</b></div>
-        <div class="ps-track"><span class="ps-fill rv-grow-x" style={`width:${kpi('renewal')};${step(4)}`}></span></div>
+        {/* The homepage grid beside this card already shows renewal and collection,
+            so the card carries the scorecard numbers the grid does not. */}
+        <dl class="ps-rows">
+          <div class="rv" style={step(3)}><dt>Average rent under management</dt><dd>{kpi('avgRent')}</dd></div>
+          <div class="rv" style={step(4)}><dt>Resident satisfaction</dt><dd>{kpi('satisfaction')} of 5</dd></div>
+        </dl>
       </>
     )}
 
     {kind === 'rent' && (
       <>
-        <div class="ps-head"><span>Resident portal</span><span class="ps-tag">Due {rentPolicy.dueDate}</span></div>
-        <div class="ps-label">Rent this month</div>
+        <div class="ps-head"><span>Resident portal</span></div>
+        <div class="ps-label">Rent due on {rentPolicy.dueDate}</div>
         <div class="ps-big">{usd(avgRent)}</div>
         <div class="ps-paybtn">
           <span class="ps-pay-a">Pay rent</span>
@@ -154,7 +176,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'repair' && (
       <>
-        <div class="ps-head"><span>Work order</span><span class="ps-tag">Appliance</span></div>
+        <div class="ps-head"><span>Appliance work order</span></div>
         <ol class="ps-steps">
           {['Request submitted', 'Repair scheduled', 'Repair completed'].map((s, n) => (
             <li class="rv-check" style={step(1 + n)}><span class="ps-tick rv-tick">✓</span>{s}</li>
@@ -165,7 +187,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'leasing' && (
       <>
-        <div class="ps-head"><span>Your listing</span><span class="ps-tag">Leasing</span></div>
+        <div class="ps-head"><span>Your listing</span></div>
         <div class="ps-flow">
           <svg viewBox="0 0 200 14" preserveAspectRatio="none" class="ps-flow-line" aria-hidden="true">
             <line x1="12" y1="7" x2="188" y2="7" class="ps-flow-bg" />
@@ -185,7 +207,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'statement' && (
       <>
-        <div class="ps-head"><span>Owner statement</span><span class="ps-tag">Example</span></div>
+        <div class="ps-head"><span>Example owner statement</span></div>
         <div class="ps-row rv" style={step(1)}><span class="ps-label">Rent collected</span><b>{usd(avgRent)}</b></div>
         <div class="ps-row rv" style={step(2)}><span class="ps-label">Management</span><b class="text-muted">&minus;{usd(planTwo)}</b></div>
         <div class="ps-rule"></div>
@@ -195,7 +217,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'collection' && (
       <>
-        <div class="ps-head"><span>Rent collected</span><span class="ps-tag">{kpis.asOfLabel}</span></div>
+        <div class="ps-head"><span>Rent collected, {kpis.asOfLabel}</span></div>
         <div class="ps-days">
           {[1, 2, 3, 4, 5].map((d, n) => (
             <span class="ps-day rv-pop" style={step(1 + n * .6)}>{ord(d)}</span>
@@ -208,7 +230,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'screening' && (
       <>
-        <div class="ps-head"><span>Application review</span><span class="ps-tag">Screening</span></div>
+        <div class="ps-head"><span>Application review</span></div>
         <ol class="ps-steps ps-steps-tight">
           {['Credit', 'Criminal', 'Income', 'Rental history', 'Eviction'].map((s, n) => (
             <li class="rv-check" style={step(1 + n * .7)}><span class="ps-tick rv-tick">✓</span>{s}</li>
@@ -219,7 +241,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'rents' && (
       <>
-        <div class="ps-head"><span>Median rent</span><span class="ps-tag">Homes we manage</span></div>
+        <div class="ps-head"><span>Median rent, homes we manage</span></div>
         <div class="ps-bars">
           {beds.map((x, n) => (
             <div class="ps-bar-col">
@@ -247,7 +269,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
 
     {kind === 'areas' && (
       <>
-        <div class="ps-head"><span>Where we work</span><span class="ps-tag">{areas.length} communities</span></div>
+        <div class="ps-head"><span>{areas.length} communities we serve</span></div>
         <svg viewBox="0 0 220 142" class="ps-map" aria-hidden="true">
           <circle cx="110" cy="66" r="52" class="ps-map-ring" />
           <path d="M110 16 V112 M40 66 H180" class="ps-map-road" />
@@ -264,21 +286,9 @@ const maxBed = Math.max(...beds.map((x) => x.v));
         </svg>
       </>
     )}
-  </div>
 
-  {showPill && <div class="ps-pill rv-pop" style={step(6)} aria-hidden="true">
-    {kind === 'custom' && c?.pill && <><span class="ps-chip">{c.pill.chip}</span> {c.pill.text}</>}
-    {kind === 'scorecard' && <><span class="ps-chip">Monthly</span> Updated every month, good or bad</>}
-    {kind === 'rent' && <><span class="ps-chip">Online</span> Pay through the resident portal</>}
-    {kind === 'repair' && <><span class="ps-chip">{kpi('repairDays')} days</span> Median time to close a repair</>}
-    {kind === 'leasing' && <><span class="ps-chip">$0</span> Leasing fee. Typical: <s class="rv-strike" style={step(6)}>{usd(typicalManager.leasingFee(avgRent))}</s></>}
-    {kind === 'statement' && <><span class="ps-chip">The {ord(rentPolicy.ownerDisbursementDay)}</span> Owner payouts every month</>}
-    {kind === 'collection' && <><span class="ps-chip">The {ord(rentPolicy.ownerDisbursementDay)}</span> Paid out to owners</>}
-    {kind === 'screening' && <><span class="ps-chip">Written</span> Same criteria for every applicant</>}
-    {kind === 'rents' && <><span class="ps-chip">2026</span> From the rentals we manage</>}
-    {kind === 'reviews' && <><span class="ps-chip">{company.reviews.rating} of 5</span> Rated on Google</>}
-    {kind === 'areas' && <><span class="ps-chip">{areaRegions.length} regions</span> Across Central Ohio</>}
-  </div>}
+    {footer && <div class="ps-foot rv" style={step(6)}>{footer}</div>}
+  </div>
 </figure>
 
 <style>
@@ -317,8 +327,8 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   /* Group photos: full-width photo, card tucked under its bottom edge on every screen. */
   .ps.ps-below .ps-frame { width: 100%; }
   .ps.ps-below .ps-card { position: relative; left: auto; right: auto; bottom: auto; width: min(290px, 86%);
-    margin: -48px 16px 0 auto; }
-  .ps.ps-below.ps-side-left .ps-card { margin: -48px auto 0 16px; }
+    margin: -20px 16px 0 auto; }
+  .ps.ps-below.ps-side-left .ps-card { margin: -20px auto 0 16px; }
   @media (max-width: 639px) {
     .ps.ps-below .ps-card { margin-top: -14px; }
     .ps.ps-below.ps-side-left .ps-card { margin-top: -14px; }
@@ -329,6 +339,18 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   .ps-numdot { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
     background: #fff; border: 2px solid var(--color-crimson); color: var(--color-crimson); font-size: 10.5px; font-weight: 800; }
   .ps-cmp { display: grid; gap: 9px; }
+  .ps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .ps-list li { position: relative; padding-left: 15px; font-weight: 600; }
+  .ps-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-crimson); }
+  .ps-rows { margin: 0; display: grid; gap: 0; }
+  .ps-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-top: 1px solid var(--color-line); }
+  .ps-rows > div:first-child { border-top: 0; padding-top: 0; }
+  .ps-rows dt { color: var(--color-muted); font-size: 12px; }
+  .ps-rows dd { margin: 0; font-weight: 700; text-align: right; }
+  /* Red conclusion strip across the bottom of the card. */
+  .ps-foot { margin: 12px -15px -14px; padding: 9px 15px 10px; background: var(--color-crimson); color: #fff;
+    border-radius: 0 0 13px 13px; font-weight: 700; font-size: 12.5px; line-height: 1.35; }
+  @media (max-width: 420px) { .ps-foot { margin: 11px -12px -12px; padding: 8px 12px 9px; } }
   .ps-fill-accent { background: var(--color-crimson); }
 
   /* The card */
@@ -350,8 +372,6 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   .ps-head { display: flex; justify-content: space-between; align-items: center; gap: 8px;
     font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted);
     margin-bottom: 9px; }
-  .ps-tag { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: 11px;
-    color: #fff; background: var(--color-navy); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
   .ps-label { color: var(--color-muted); font-size: 12px; }
   .ps-big { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--color-navy); }
   .ps-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -410,23 +430,6 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   .ps-pin-n { fill: #fff; font-size: 10px; font-weight: 800; text-anchor: middle; font-family: var(--font-sans); }
   .ps-pin-l { fill: var(--color-navy); font-size: 9.5px; font-weight: 700; text-anchor: middle; font-family: var(--font-sans); }
 
-  /* The pill sits on the photo's TOP edge, on the side away from the card, so the
-     two never touch (Andrew, 2026-12-16: they were overlapping at the bottom). */
-  .ps-pill { position: absolute; z-index: 4; left: 5%; top: -15px;
-    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-    background: #fff; border: 1px solid var(--color-line); border-radius: 999px; padding: 6px 13px 6px 6px;
-    box-shadow: 0 10px 24px -12px rgb(18 49 67 / .4);
-    font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--color-navy); }
-  .ps-side-left .ps-pill { left: auto; right: 5%; }
-  @media (max-width: 639px) {
-    .ps-pill { left: 12px; max-width: calc(100% - 24px); }
-    .ps-side-left .ps-pill { left: auto; right: 12px; }
-  }
-  @media (max-width: 420px) { .ps-pill { font-size: 11.5px; } }
-  .ps-chip { background: var(--color-crimson); color: #fff; font-weight: 800; font-size: 11px;
-    padding: 3px 8px; border-radius: 999px; letter-spacing: .02em; }
-  .ps-pill s { color: var(--color-muted); }
-  :global(.rv-js) .ps-pill s { text-decoration: none; }
 
   /* Custom motions on the kit's .rv-x hook. */
   @media (prefers-reduced-motion: no-preference) {

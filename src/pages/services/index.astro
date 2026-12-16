@@ -101,10 +101,9 @@ import MotionScript from '../../components/MotionScript.astro';
     image={{ src: 'craftsman-home-dusk', alt: 'A blue craftsman house at dusk with lit windows and a front walk leading to the porch', widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyCard={{
-      type: 'checklist',
-      head: 'In the monthly fee',
+      type: 'checklist', head: 'In the monthly fee',
       items: ['Listing and showings', 'Tenant screening', 'Rent collection', 'Maintenance coordination', 'Quarterly inspections'],
-      pill: { chip: `From ${usd(pricing.plans[0].monthly)}`, text: 'Per unit per month, flat' },
+      footer: `From ${usd(pricing.plans[0].monthly)} per unit per month, flat`,
     }}
   />
 

@@ -158,9 +158,16 @@ const faq = groups.flatMap((g) => g.items);
     secondaryCta={{ label: 'Submit a maintenance request', href: '/residents/maintenance-requests/' }}
     image={{ src: "living-room-couch", alt: "A bright living room with a gray sofa and teal throw pillows", widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
-    storyCard={{ type: 'checklist', head: 'Resident basics',
-      items: [`Rent due on ${rentPolicy.dueDate}`, `Late fees after ${rentPolicy.lateFeesAfter}`, 'Requests via the portal', 'Emergencies, any hour'],
-      pill: { chip: `${repairDays} days`, text: 'median time to close a repair' } }}
+    storyCard={{
+      type: 'rows', head: 'Resident basics',
+      rows: [
+        { label: 'Rent due', value: `On ${rentPolicy.dueDate}` },
+        { label: 'Late fees', value: `After ${rentPolicy.lateFeesAfter}` },
+        { label: 'Repairs', value: 'Through the portal' },
+        { label: 'Emergencies', value: 'Call any hour' },
+      ],
+      footer: `Median ${repairDays} days to close a repair`,
+    }}
   />
 
   <!-- JUMP LINKS. Plain anchors, no script. -->

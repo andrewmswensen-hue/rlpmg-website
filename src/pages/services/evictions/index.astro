@@ -102,10 +102,9 @@ const schemaNodes = [
     image={{ src: 'gavel-and-house', alt: 'A judge’s gavel beside a small model house and a stack of law books', widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyCard={{
-      type: 'steps',
-      head: 'Eviction process',
+      type: 'steps', head: 'Eviction process',
       items: [stages[0].h, stages[1].h, 'Filing the complaint', 'Court, then move-out'],
-      pill: { chip: usd(e.typicalTotal), text: 'Typical total, Franklin County' },
+      footer: `Typical total in Franklin County: ${usd(e.typicalTotal)}`,
     }}
   />
 

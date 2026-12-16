@@ -101,15 +101,13 @@ const faq = [
     image={{ src: 'percent-blocks-house', alt: 'Wooden blocks with a percent sign and up and down arrows next to a small model house', widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyCard={{
-      type: 'compare',
-      head: 'Placing a resident',
-      tag: `${usd(REF_RENT)} rent`,
+      type: 'compare', head: `Placing a resident at ${usd(REF_RENT)} rent`,
       bars: [
         { label: 'Typical manager', value: typicalLeasing, display: usd(typicalLeasing) },
         { label: company.shortName, value: pricing.leasingFee, display: usd(pricing.leasingFee), accent: true },
       ],
       note: `Typical: ${typicalManager.leasingFeePhrase}`,
-      pill: { chip: 'Flat', text: `${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit monthly` },
+      footer: `Monthly management: a flat ${usd(planLow.monthly)} to ${usd(planHigh.monthly)} per unit`,
     }}
   />
 

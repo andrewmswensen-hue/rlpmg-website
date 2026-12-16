@@ -12,15 +12,17 @@ export type StoryKind =
  *  - compare:   two or three horizontal bars; mark ours with `accent`
  */
 export interface CustomStory {
-  type: 'checklist' | 'steps' | 'stat' | 'compare';
+  type: 'checklist' | 'steps' | 'stat' | 'compare' | 'list' | 'rows';
   head: string;
-  tag?: string;
+  /** checklist (ticks: things done or checked), steps (a sequence), list (plain bullets). */
   items?: string[];
+  /** rows: label on the left, value on the right (prices, contact details). */
+  rows?: { label: string; value: string }[];
   stat?: { value: string; label: string; bar?: number };
   bars?: { label: string; value: number; display: string; accent?: boolean }[];
   note?: string;
-  /** Optional. Leave off when it would only repeat the card. */
-  pill?: { chip: string; text: string };
+  /** Optional red conclusion strip across the bottom of the card. Only when it adds a fact. */
+  footer?: string;
 }
 
 /** Where the card sits and how the photo is framed, so the card never hides the subject. */
@@ -31,8 +33,6 @@ export interface StoryPlacement {
   flip?: boolean;
   /** CSS object-position for the crop, e.g. '30% 50%'. Default center. */
   focus?: string;
-  /** false hides the pill (for the fixed card designs). */
-  pill?: boolean;
   /** Card sits under the photo, overlapping only its bottom edge (group photos). */
   below?: boolean;
   /** Photo frame aspect classes, e.g. 'aspect-[16/9]'. Default 4:3, 5:4 on desktop. */

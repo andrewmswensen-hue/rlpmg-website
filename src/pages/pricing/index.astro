@@ -199,13 +199,13 @@ import PhotoStory from '../../components/PhotoStory.astro';
     <PhotoStory kind="custom" eager
       image={{ src: 'house-calculator-coins', alt: 'A small model house beside a calculator, stacks of coins and house keys on paperwork', widths: [640, 1000, 1400], ratio: 1.5 }}
       custom={{
-        type: 'compare', head: 'One year of management', tag: `${usd(mid.rent)} rent`,
+        type: 'compare', head: `One year at ${usd(mid.rent)} rent`,
         bars: [
           { label: 'RL Property Management', value: mid.rl, display: usd(mid.rl), accent: true },
           { label: '8% plus a leasing fee', value: mid.p8, display: usd(mid.p8) },
           { label: '10% plus a leasing fee', value: mid.p10, display: usd(mid.p10) },
         ],
-        pill: { chip: usd(mid.save10), text: 'kept in a year vs. a 10% manager' },
+        footer: `You keep ${usd(mid.save10)} a year vs. a 10% manager`,
       }} />
     </div>
   </section>

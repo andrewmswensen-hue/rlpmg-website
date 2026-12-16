@@ -80,9 +80,11 @@ const faq = [
     secondaryCta={{ label: 'Submit a maintenance request', href: '/residents/maintenance-requests/' }}
     image={{ src: "keys-handoff-desk", alt: "One hand passing a set of keys to another over paperwork on a desk", widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
-    storyCard={{ type: 'checklist', head: 'Before you get keys',
-      items: ['Sign the lease', 'Pay funds due at signing', 'Utilities in your name'],
-      pill: { chip: 'Then', text: 'complete the condition report' } }}
+    storyCard={{
+      type: 'steps', head: 'Moving in',
+      items: ['Sign the lease', 'Pay funds due at signing', 'Put utilities in your name', 'Get your keys'],
+      footer: 'Then complete the condition report in your first days',
+    }}
   />
 
   <!-- BEFORE KEYS -->

@@ -195,9 +195,11 @@ const related = [
     image={{ src: "rl-team-full", alt: "The RL Property Management team standing together in two rows against a white wall", widths: [640, 1000, 1400], ratio: 1.7779 }}
     story="custom"
     storyPlace={{ below: true, aspect: 'aspect-[16/9]' }}
-    storyCard={{ type: 'checklist', head: `${company.address.city} team`,
+    storyCard={{
+      type: 'list', head: `Our ${company.address.city} team`,
       items: ['Leasing', 'Maintenance', 'Resident support', 'Operations'],
-      pill: { chip: company.unitsManaged, text: 'units managed by this team' } }}
+      footer: `Managing ${company.unitsManaged} units`,
+    }}
   />
 
   <!-- BROKER OF RECORD -->

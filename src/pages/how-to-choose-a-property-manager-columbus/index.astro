@@ -188,10 +188,9 @@ const schemaNodes = [
     image={{ src: 'question-blocks-houses', alt: 'A hand placing a question-mark block among small wooden house blocks', widths: [640, 1000, 1400], ratio: 1.5 }}
     story="custom"
     storyCard={{
-      type: 'checklist',
-      head: 'Before you sign',
+      type: 'checklist', head: 'Ask before you sign',
       items: ['Written fee schedule', 'Ohio license, verified', 'How stats are measured', 'What they earn at turnover', 'The termination clause'],
-      pill: { chip: `${questions.length}`, text: 'Questions, with our answers' },
+      footer: `${questions.length} questions below, each with our own answer`,
     }}
   />
 

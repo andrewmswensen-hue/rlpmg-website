@@ -111,10 +111,9 @@ const hintCls = 'block text-[13px] text-faint mt-1.5';
     story="custom"
     storyPlace={{ below: true }}
     storyCard={{
-      type: 'steps',
-      head: 'After you refer',
-      items: ['We confirm receipt', 'We contact the owner', 'Evaluation and quote', 'You get the outcome'],
-      pill: { chip: usd(referral.fee), text: 'Flat, paid to your brokerage' },
+      type: 'steps', head: 'After you refer an owner',
+      items: ['We confirm receipt', 'We contact the owner', 'Evaluation and quote', 'You hear the outcome'],
+      footer: `${usd(referral.fee)} flat referral fee, paid to your brokerage`,
     }}
   />
 
