@@ -485,7 +485,7 @@ const schemaNodes = [serviceNode({
     .card-link:hover .svc-ico, .card-link:focus-within .svc-ico { transform: none; }
     .card-link:hover .svc-arrow, .card-link:focus-within .svc-arrow { transform: none; }
   }
-  .region-col { background: #fff; color: var(--color-crimson); border: 2px solid var(--color-crimson); border-radius: 16px; overflow: hidden; }
+  .region-col { background: #fff; color: var(--color-crimson); border: 2px solid var(--color-crimson); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
   .region-h { font-size: 20px; line-height: 1.2; color: var(--color-crimson) !important; margin: 0; }
   /* Five columns: keep every region name on one line so the headers line up. */
   @media (min-width: 1024px) { .region-h { white-space: nowrap; font-size: clamp(16px, 1.45vw, 20px); } }
@@ -510,7 +510,8 @@ const schemaNodes = [serviceNode({
     .region-plus { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .region-plus::before, .region-plus::after { transition: none; } }
-  .region-list { list-style: none; margin: 0; padding: 4px 20px 10px; background: var(--color-crimson); }
+  /* flex-grow: when one column is taller, the red fills every card to the bottom. */
+  .region-list { list-style: none; margin: 0; padding: 4px 20px 10px; background: var(--color-crimson); flex: 1 0 auto; }
   .region-list li { border-bottom: 1px solid rgb(255 255 255 / .14); }
   .region-list li:last-child { border-bottom: 0; }
   /* B9 (2026-12-09): on phones, a region's cities slide in one after another when it opens. */
@@ -522,6 +523,17 @@ const schemaNodes = [serviceNode({
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 0; font-family: var(--font-sans); font-size: 15px; font-weight: 500;
     color: #fff; text-decoration: none;
+  }
+  /* Five columns: every city stays on one line ("Grandview Heights" was wrapping). */
+  @media (min-width: 1024px) {
+    .region-list a > span:first-child, .region-list li > span { white-space: nowrap; }
+    .region-list a, .region-list li > span { font-size: clamp(13.5px, 1.12vw, 15px); }
+  }
+  /* Narrow desktops: a little less side padding so the longest name still fits. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .region-sum { padding-inline: 15px; }
+    .region-list { padding-inline: 15px; }
+    .region-list a, .region-list li > span { gap: 6px; }
   }
   .region-arrow { flex: 0 0 auto; opacity: .7; transition: transform .15s, opacity .15s; }
   .region-list a:hover .region-arrow, .region-list a:focus-visible .region-arrow { opacity: 1; transform: translateX(3px); }
