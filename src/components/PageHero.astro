@@ -1,7 +1,7 @@
 ---
 import Photo from './Photo.astro';
 import PhotoStory from './PhotoStory.astro';
-import type { StoryKind } from '../lib/photoStory';
+import type { StoryKind, CustomStory, StoryPlacement } from '../lib/photoStory';
 /**
  * Standard page opening: breadcrumb, eyebrow, H1, the direct answer, and CTAs.
  *
@@ -28,6 +28,10 @@ interface Props {
   image?: { src: string; alt: string; widths: number[]; ratio: number };
   /** With an image: show it as a notched photo with an animated card (PhotoStory). */
   story?: StoryKind;
+  /** With story="custom": the card content, built from src/data. */
+  storyCard?: CustomStory;
+  /** Card side, mirroring and crop focus for the story photo. */
+  storyPlace?: StoryPlacement;
 }
 const {
   eyebrow, title, answer, breadcrumbs = [],
@@ -37,6 +41,8 @@ const {
   wide = false,
   image,
   story,
+  storyCard,
+  storyPlace,
 } = Astro.props;
 ---
 <section class="pt-14 pb-10">
@@ -69,7 +75,7 @@ const {
     )}
   </div>
     {image && story && (
-      <PhotoStory kind={story} image={image} eager sizes="(max-width: 1024px) 92vw, 42vw" />
+      <PhotoStory kind={story} image={image} eager sizes="(max-width: 1024px) 92vw, 42vw" custom={storyCard} place={storyPlace} />
     )}
     {image && !story && (
       <div class="rounded-[18px] overflow-hidden border border-line aspect-[4/3] lg:aspect-[5/4]"

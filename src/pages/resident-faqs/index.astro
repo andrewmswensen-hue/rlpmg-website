@@ -156,6 +156,11 @@ const faq = groups.flatMap((g) => g.items);
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'View available homes', href: '/homes-for-rent/' }}
     secondaryCta={{ label: 'Submit a maintenance request', href: '/residents/maintenance-requests/' }}
+    image={{ src: "living-room-couch", alt: "A bright living room with a gray sofa and teal throw pillows", widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{ type: 'checklist', head: 'Resident basics',
+      items: [`Rent due on ${rentPolicy.dueDate}`, `Late fees after ${rentPolicy.lateFeesAfter}`, 'Requests via the portal', 'Emergencies, any hour'],
+      pill: { chip: `${repairDays} days`, text: 'median time to close a repair' } }}
   />
 
   <!-- JUMP LINKS. Plain anchors, no script. -->

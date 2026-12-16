@@ -95,6 +95,15 @@ const related = [
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'See open positions', href: '#open-positions' }}
     secondaryCta={{ label: 'Meet the team', href: '/team/' }}
+    image={{ src: 'rl-team', alt: 'The RL Property Management team together in a group photo', widths: [640, 1000, 1400], ratio: 2.5489 }}
+    story="custom"
+    storyPlace={{ below: true, aspect: 'aspect-[5/2]' }}
+    storyCard={{
+      type: 'checklist',
+      head: 'Benefits',
+      items: benefits.slice(0, 4).map((b) => b.h),
+      pill: { chip: `${areas.length}`, text: 'Central Ohio communities served' },
+    }}
   />
 
   <section class="band-tight band-wash" aria-labelledby="why-h">

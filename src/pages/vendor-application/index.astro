@@ -105,6 +105,14 @@ const hintCls = 'block text-[13px] text-faint mt-1.5';
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'Apply now', href: '#vendor-application-form' }}
     secondaryCta={{ label: `Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
+    image={{ src: 'roof-repair-crew', alt: 'Roofers working on a house roof with a ladder against the eaves', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'steps',
+      head: 'Vendor onboarding',
+      items: process.slice(0, 4).map((s) => s.h),
+      pill: { chip: `Net ${vendors.paymentTermsDays}`, text: 'Days from an approved invoice' },
+    }}
   />
 
   <section class="band-tight band-wash" aria-labelledby="work-h">

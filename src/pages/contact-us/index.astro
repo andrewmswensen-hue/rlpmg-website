@@ -84,6 +84,11 @@ const related = [
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: `Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
     secondaryCta={{ label: `Email ${company.email}`, href: `mailto:${company.email}` }}
+    image={{ src: "main-street-bridge", alt: "The Main Street Bridge in Columbus lit up at dusk", widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{ type: 'checklist', head: 'Reach the office',
+      items: [company.phone, company.email, company.address.street],
+      pill: { chip: company.address.city, text: 'office, by appointment only' } }}
   />
 
   <!-- NAP. This block is the canonical rendering of name, address and phone. -->

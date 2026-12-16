@@ -41,6 +41,11 @@ const faq = [
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: `Email ${company.email}`, href: `mailto:${company.email}` }}
     secondaryCta={{ label: 'Read our application criteria', href: '/residents/application-criteria/' }}
+    image={{ src: "clipboard-notes", alt: "A hand writing notes on a clipboard", widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{ type: 'steps', head: 'Appealing a decision',
+      items: ['Email the correction', 'Attach supporting docs', 'A person reviews it', 'Same criteria applied'],
+      pill: { chip: 'Every', text: 'appeal reviewed by a person' } }}
   />
 
   <section class="band-tight band-wash">

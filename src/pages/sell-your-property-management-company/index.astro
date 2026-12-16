@@ -53,6 +53,14 @@ const schemaNodes = [serviceNode({
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'Start a confidential conversation', href: `mailto:${company.email}` }}
     secondaryCta={{ label: `Call ${company.phone}`, href: `tel:${company.phoneE164}` }}
+    image={{ src: 'handshake-model-homes', alt: 'Two people shaking hands above two small model houses', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'checklist',
+      head: 'What you get',
+      items: ['An NDA before you share', 'A local buyer', 'The same Columbus office', 'Continuity for clients'],
+      pill: { chip: company.unitsManaged, text: 'Units we already manage' },
+    }}
   />
 
   <section class="band-tight band-wash">

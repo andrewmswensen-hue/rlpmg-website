@@ -26,7 +26,7 @@ import Stars from './Stars.astro';
 import { kpis, company, pricing, rentPolicy, areas, areaRegions, usd, typicalManager } from '../data/facts';
 import { rentByBedroom } from '../data/markets';
 
-import type { StoryKind } from '../lib/photoStory';
+import type { StoryKind, CustomStory, StoryPlacement } from '../lib/photoStory';
 
 interface Props {
   kind: StoryKind;
@@ -35,11 +35,17 @@ interface Props {
   eager?: boolean;
   /** Aspect classes for the photo frame. */
   frameClass?: string;
+  /** Required when kind is 'custom'. */
+  custom?: CustomStory;
+  /** Card side, mirroring and crop focus. Always check the card leaves the subject visible. */
+  place?: StoryPlacement;
 }
 const {
   kind, image, sizes = '(max-width: 1024px) 92vw, 42vw', eager = false,
-  frameClass = 'aspect-[4/3] lg:aspect-[5/4]',
+  frameClass = 'aspect-[4/3] lg:aspect-[5/4]', custom, place = {},
 } = Astro.props;
+const side = place.side ?? 'right';
+const c = custom;
 
 const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)!.value;
 const pct = (id: string) => parseInt(kpi(id), 10);
@@ -60,13 +66,55 @@ const regionShort: Record<string, string> = { 'Central Columbus': 'Central' };
 const beds = (['1', '2', '3', '4'] as const).map((b) => ({ b, v: rentByBedroom[b].median }));
 const maxBed = Math.max(...beds.map((x) => x.v));
 ---
-<figure class:list={['ps', `ps-${kind}`]}>
-  <div class:list={['ps-frame', frameClass]}>
+<figure class:list={['ps', `ps-${kind}`, `ps-side-${side}`, { 'ps-flip': place.flip, 'ps-below': place.below }]}
+        style={place.focus ? `--ps-focus:${place.focus}` : undefined}>
+  <div class:list={['ps-frame', place.aspect ?? frameClass]}>
     <Photo src={image.src} alt={image.alt} widths={image.widths} ratio={image.ratio} eager={eager}
            sizes={sizes} imgClass="w-full h-full object-cover" />
   </div>
 
   <div class="ps-card rv" style={step(0)} aria-hidden="true">
+
+    {kind === 'custom' && c && (
+      <>
+        <div class="ps-head"><span>{c.head}</span>{c.tag && <span class="ps-tag">{c.tag}</span>}</div>
+        {c.type === 'checklist' && (
+          <ol class="ps-steps ps-steps-tight">
+            {(c.items ?? []).map((t, n) => (
+              <li class="rv-check" style={step(1 + n * .7)}><span class="ps-tick rv-tick">✓</span>{t}</li>
+            ))}
+          </ol>
+        )}
+        {c.type === 'steps' && (
+          <ol class="ps-num">
+            {(c.items ?? []).map((t, n) => (
+              <li class="rv-check" style={step(1 + n * .9)}><span class="ps-numdot rv-tick">{n + 1}</span>{t}</li>
+            ))}
+          </ol>
+        )}
+        {c.type === 'stat' && c.stat && (
+          <>
+            <div class="ps-big rv-pop" style={step(1)}>{c.stat.value}</div>
+            <div class="ps-label mt-1">{c.stat.label}</div>
+            {c.stat.bar != null && (
+              <div class="ps-track mt-2.5"><span class="ps-fill rv-grow-x" style={`width:${c.stat.bar}%;${step(2)}`}></span></div>
+            )}
+          </>
+        )}
+        {c.type === 'compare' && (
+          <div class="ps-cmp">
+            {(() => { const mx = Math.max(...(c.bars ?? []).map((b) => b.value)); return (c.bars ?? []).map((b, n) => (
+              <div class="ps-cmp-row">
+                <div class="ps-row"><span class="ps-label">{b.label}</span><b class:list={[{ 'ps-net': b.accent }]}>{b.display}</b></div>
+                <div class="ps-track"><span class:list={['ps-fill rv-grow-x', { 'ps-fill-accent': b.accent }]}
+                  style={`width:${Math.max(4, Math.round((b.value / mx) * 100))}%;${step(1 + n)}`}></span></div>
+              </div>
+            )); })()}
+          </div>
+        )}
+        {c.note && <div class="ps-label mt-2">{c.note}</div>}
+      </>
+    )}
 
     {kind === 'scorecard' && (
       <>
@@ -217,6 +265,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   </div>
 
   <div class="ps-pill rv-pop" style={step(6)} aria-hidden="true">
+    {kind === 'custom' && c && <><span class="ps-chip">{c.pill.chip}</span> {c.pill.text}</>}
     {kind === 'scorecard' && <><span class="ps-chip">Monthly</span> Updated every month, good or bad</>}
     {kind === 'rent' && <><span class="ps-chip">Online</span> Pay through the resident portal</>}
     {kind === 'repair' && <><span class="ps-chip">{kpi('repairDays')} days</span> Median time to close a repair</>}
@@ -238,14 +287,41 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   /* Tablet and up: the photo is a little narrower than its column, so the card
      hangs past its right edge and covers less of the picture. */
   @media (min-width: 640px) { .ps-frame { width: 86%; } }
-  .ps-frame :global(img) { display: block; }
+  .ps-frame :global(img) { display: block; object-position: var(--ps-focus, 50% 50%); }
+  .ps-flip .ps-frame :global(img) { transform: scaleX(-1); }
+  /* Card on the left: the photo moves right and the card hangs off its left edge. */
+  @media (min-width: 640px) {
+    .ps-side-left .ps-frame { margin-left: auto; }
+    .ps-side-left .ps-card { right: auto; left: 0; }
+  }
+  @media (min-width: 640px) { .ps-side-left .ps-pill { left: auto; right: 5%; } }
+
+  /* Group photos: full-width photo, card tucked under its bottom edge on every screen. */
+  .ps.ps-below .ps-frame { width: 100%; }
+  .ps.ps-below .ps-card { position: relative; left: auto; right: auto; bottom: auto; width: min(290px, 86%);
+    margin: -48px 16px 0 auto; }
+  .ps.ps-below.ps-side-left .ps-card { margin: -48px auto 0 16px; }
+  @media (max-width: 639px) {
+    .ps.ps-below .ps-card { margin-top: -14px; }
+    .ps.ps-below.ps-side-left .ps-card { margin-top: -14px; }
+  }
+  .ps.ps-below .ps-pill { position: relative; left: auto; right: auto; bottom: auto; translate: none;
+    display: flex; width: max-content; margin: -14px 24px 0 auto; }
+  .ps-num { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; position: relative; }
+  .ps-num::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: var(--color-wash); }
+  .ps-num li { position: relative; display: flex; align-items: center; gap: 9px; font-weight: 600; }
+  .ps-numdot { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
+    background: #fff; border: 2px solid var(--color-crimson); color: var(--color-crimson); font-size: 10.5px; font-weight: 800; }
+  .ps-cmp { display: grid; gap: 9px; }
+  .ps-fill-accent { background: var(--color-crimson); }
 
   /* The card */
   .ps-card { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: min(250px, 62%);
     background: #fff; border: 1px solid var(--color-line); border-radius: 14px; padding: 13px 15px 14px;
     box-shadow: 0 1px 2px rgb(18 49 67 / .06), 0 18px 38px -14px rgb(18 49 67 / .38);
     font-family: var(--font-sans); color: var(--color-navy); font-size: 13px; line-height: 1.35; }
-  @media (min-width: 640px) { .ps-card { right: 0; bottom: 14%; } }
+  /* Card hangs off the photo's lower corner (2026-12-16) so the subject in the middle stays clear. */
+  @media (min-width: 640px) { .ps-card { right: 0; bottom: 0; } }
   /* Phones: the card sits under the photo, overlapping its bottom edge, so it
      never covers most of the picture. */
   @media (max-width: 639px) {
@@ -254,6 +330,8 @@ const maxBed = Math.max(...beds.map((x) => x.v));
       margin: -64px 12px 0 auto; padding-bottom: 20px; }
     .ps .ps-pill { position: relative; left: auto; bottom: auto; translate: none; z-index: 4;
       display: flex; width: max-content; max-width: calc(100% - 24px); margin: -14px 20px 0 auto; }
+    .ps-side-left .ps-card { margin: -64px auto 0 12px; }
+    .ps.ps-side-left .ps-pill { margin: -14px auto 0 20px; }
   }
 
   .ps-head { display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -325,7 +403,8 @@ const maxBed = Math.max(...beds.map((x) => x.v));
     background: #fff; border: 1px solid var(--color-line); border-radius: 999px; padding: 6px 13px 6px 6px;
     box-shadow: 0 10px 24px -12px rgb(18 49 67 / .4);
     font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--color-navy); }
-  @media (min-width: 1024px) { .ps-pill { left: auto; right: 8%; translate: none; } }
+  /* Pill sits under the opposite lower corner from the card. */
+  @media (min-width: 640px) { .ps-pill { left: 5%; right: auto; translate: none; } }
   @media (max-width: 420px) { .ps-pill { font-size: 11.5px; } }
   .ps-chip { background: var(--color-crimson); color: #fff; font-weight: 800; font-size: 11px;
     padding: 3px 8px; border-radius: 999px; letter-spacing: .02em; }

@@ -107,6 +107,15 @@ const hintCls = 'block text-[13px] text-faint mt-1.5';
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'Submit a referral', href: '#referral-form' }}
     secondaryCta={{ label: 'See what your client would pay', href: '/pricing/' }}
+    image={{ src: 'handshake-front-walk', alt: 'A man and a woman shaking hands on the front walk of a house', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyPlace={{ below: true }}
+    storyCard={{
+      type: 'steps',
+      head: 'After you refer',
+      items: ['We confirm receipt', 'We contact the owner', 'Evaluation and quote', 'You get the outcome'],
+      pill: { chip: usd(referral.fee), text: 'Flat, paid to your brokerage' },
+    }}
   />
 
   <!-- WHY -->

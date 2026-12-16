@@ -221,6 +221,19 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
+    image={{ src: 'couple-reviewing-contract', alt: 'A couple reviewing a document with an advisor across a table', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'checklist',
+      head: 'Fees at a glance',
+      items: [
+        `${usd(pricing.plans[0].monthly)} to ${usd(pricing.plans[2].monthly)} per unit`,
+        `${usd(pricing.leasingFee)} leasing fee`,
+        `${usd(pricing.startupFeeOccupied)} startup if occupied`,
+        `Owner funds on the ${rentPolicy.ownerDisbursementDay}th`,
+      ],
+      pill: { chip: company.unitsManaged, text: 'Units across the Columbus metro' },
+    }}
   />
 
   <!-- Jump nav. Plain anchors, no JavaScript. -->

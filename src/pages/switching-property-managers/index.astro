@@ -117,6 +117,13 @@ const schemaNodes = [
     secondaryCta={{ label: 'See our pricing first', href: '/pricing/' }}
   
     image={{ src: "new-townhomes", alt: "A row of newly built townhomes on a quiet residential street", widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'steps',
+      head: 'How to switch',
+      items: ['Read your agreement', 'Line up the new manager', 'Give notice in writing', 'Move leases and deposits'],
+      pill: { chip: usd(pricing.startupFeeOccupied), text: 'Startup fee on occupied units' },
+    }}
   />
 
   <!-- SHOULD YOU -->

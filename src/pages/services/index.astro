@@ -98,6 +98,14 @@ import MotionScript from '../../components/MotionScript.astro';
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
+    image={{ src: 'craftsman-home-dusk', alt: 'A blue craftsman house at dusk with lit windows and a front walk leading to the porch', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'checklist',
+      head: 'In the monthly fee',
+      items: ['Listing and showings', 'Tenant screening', 'Rent collection', 'Maintenance coordination', 'Quarterly inspections'],
+      pill: { chip: `From ${usd(pricing.plans[0].monthly)}`, text: 'Per unit per month, flat' },
+    }}
   />
 
   <ServiceVignettes />

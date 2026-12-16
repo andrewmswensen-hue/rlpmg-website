@@ -156,6 +156,19 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
     secondaryCta={{ label: 'Get a portfolio quote', href: '/property-management-consultation/' }}
+    image={{ src: 'coins-magnifier', alt: 'A magnifying glass held over stacks of coins', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'compare',
+      head: `Year one, ${usd(mid.rent)} rent`,
+      bars: [
+        { label: `${pctLabel(PCT_HIGH)} of rent`, value: mid.p10, display: usd(mid.p10) },
+        { label: `${pctLabel(PCT_LOW)} of rent`, value: mid.p8, display: usd(mid.p8) },
+        { label: 'Our flat fee', value: mid.us, display: usd(mid.us), accent: true },
+      ],
+      note: 'Includes placing one resident',
+      pill: { chip: usd(pricing.leasingFee), text: `Leasing fee. Typical: ${usd(mid.lease)}` },
+    }}
   />
 
   <!-- WHAT THE TWO STRUCTURES ACTUALLY ARE -->

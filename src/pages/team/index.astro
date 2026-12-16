@@ -192,6 +192,12 @@ const related = [
     breadcrumbs={breadcrumbs}
     secondaryCta={{ label: 'Contact us', href: '/contact-us/' }}
     wide
+    image={{ src: "rl-team-full", alt: "The RL Property Management team standing together in two rows against a white wall", widths: [640, 1000, 1400], ratio: 1.7779 }}
+    story="custom"
+    storyPlace={{ below: true, aspect: 'aspect-[16/9]' }}
+    storyCard={{ type: 'checklist', head: `${company.address.city} team`,
+      items: ['Leasing', 'Maintenance', 'Resident support', 'Operations'],
+      pill: { chip: company.unitsManaged, text: 'units managed by this team' } }}
   />
 
   <!-- BROKER OF RECORD -->

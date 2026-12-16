@@ -84,7 +84,14 @@ const schemaNodes = [
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See all services', href: '/services/' }}
   
-    image={{ src: "empty-living-room", alt: "A clean, empty living room with large windows and afternoon light, ready to show", widths: [640, 1000, 1400], ratio: 1.5 }}
+    image={{ src: 'inspector-clipboard', alt: 'An inspector in a hi-vis vest holding a clipboard while checking a window frame', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'checklist',
+      head: 'What we check',
+      items: ['Water and leaks', 'HVAC and the filter', 'Smoke and CO detectors', 'Occupancy and pets', 'Gutters and grading'],
+      pill: { chip: 'Quarterly', text: 'Included in the monthly fee' },
+    }}
   />
 
   <section class="band band-wash" aria-labelledby="often-h">

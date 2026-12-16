@@ -99,6 +99,14 @@ const schemaNodes = [
     breadcrumbs={breadcrumbs}
     primaryCta={{ label: 'Get a free rent evaluation', href: '/free-rent-evaluation/' }}
     secondaryCta={{ label: 'See the full fee schedule', href: '/pricing/' }}
+    image={{ src: 'gavel-and-house', alt: 'A judge’s gavel beside a small model house and a stack of law books', widths: [640, 1000, 1400], ratio: 1.5 }}
+    story="custom"
+    storyCard={{
+      type: 'steps',
+      head: 'Eviction process',
+      items: [stages[0].h, stages[1].h, 'Filing the complaint', 'Court, then move-out'],
+      pill: { chip: usd(e.typicalTotal), text: 'Typical total, Franklin County' },
+    }}
   />
 
   <section class="band band-wash" aria-labelledby="cost-h">

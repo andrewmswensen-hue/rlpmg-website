@@ -172,12 +172,14 @@ const schemaNodes = [
   },
 ];
 import MotionScript from '../../components/MotionScript.astro';
+import PhotoStory from '../../components/PhotoStory.astro';
 ---
 <Base {title} {description} {faq} {breadcrumbs} {schemaNodes}>
   <MotionScript />
 
   <section class="pt-14 pb-10">
-    <div class="wrap max-w-[880px]">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,42%)] lg:items-center">
+    <div>
       <nav aria-label="Breadcrumb" class="mb-5 text-[13px] text-faint">
         <a href="/" class="no-underline hover:text-crimson">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Pricing</span>
       </nav>
@@ -193,6 +195,18 @@ import MotionScript from '../../components/MotionScript.astro';
         <a href="/property-management-consultation/#consultation-form" class="btn btn-primary">Schedule a free consultation</a>
         <a href="#plans-h" class="btn btn-ghost">See pricing for your portfolio</a>
       </div>
+    </div>
+    <PhotoStory kind="custom" eager
+      image={{ src: 'house-calculator-coins', alt: 'A small model house beside a calculator, stacks of coins and house keys on paperwork', widths: [640, 1000, 1400], ratio: 1.5 }}
+      custom={{
+        type: 'compare', head: 'One year of management', tag: `${usd(mid.rent)} rent`,
+        bars: [
+          { label: 'RL Property Management', value: mid.rl, display: usd(mid.rl), accent: true },
+          { label: '8% plus a leasing fee', value: mid.p8, display: usd(mid.p8) },
+          { label: '10% plus a leasing fee', value: mid.p10, display: usd(mid.p10) },
+        ],
+        pill: { chip: usd(mid.save10), text: 'kept in a year vs. a 10% manager' },
+      }} />
     </div>
   </section>
 
