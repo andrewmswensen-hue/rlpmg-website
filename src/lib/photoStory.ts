@@ -19,7 +19,8 @@ export interface CustomStory {
   stat?: { value: string; label: string; bar?: number };
   bars?: { label: string; value: number; display: string; accent?: boolean }[];
   note?: string;
-  pill: { chip: string; text: string };
+  /** Optional. Leave off when it would only repeat the card. */
+  pill?: { chip: string; text: string };
 }
 
 /** Where the card sits and how the photo is framed, so the card never hides the subject. */
@@ -30,6 +31,8 @@ export interface StoryPlacement {
   flip?: boolean;
   /** CSS object-position for the crop, e.g. '30% 50%'. Default center. */
   focus?: string;
+  /** false hides the pill (for the fixed card designs). */
+  pill?: boolean;
   /** Card sits under the photo, overlapping only its bottom edge (group photos). */
   below?: boolean;
   /** Photo frame aspect classes, e.g. 'aspect-[16/9]'. Default 4:3, 5:4 on desktop. */

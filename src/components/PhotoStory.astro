@@ -45,6 +45,8 @@ const {
   frameClass = 'aspect-[4/3] lg:aspect-[5/4]', custom, place = {},
 } = Astro.props;
 const side = place.side ?? 'right';
+/* A pill is optional: leave it off when it only repeats the card. */
+const showPill = place.pill !== false && (kind !== 'custom' || !!custom?.pill);
 const c = custom;
 
 const kpi = (id: string) => kpis.metrics.find((m) => m.id === id)!.value;
@@ -264,8 +266,8 @@ const maxBed = Math.max(...beds.map((x) => x.v));
     )}
   </div>
 
-  <div class="ps-pill rv-pop" style={step(6)} aria-hidden="true">
-    {kind === 'custom' && c && <><span class="ps-chip">{c.pill.chip}</span> {c.pill.text}</>}
+  {showPill && <div class="ps-pill rv-pop" style={step(6)} aria-hidden="true">
+    {kind === 'custom' && c?.pill && <><span class="ps-chip">{c.pill.chip}</span> {c.pill.text}</>}
     {kind === 'scorecard' && <><span class="ps-chip">Monthly</span> Updated every month, good or bad</>}
     {kind === 'rent' && <><span class="ps-chip">Online</span> Pay through the resident portal</>}
     {kind === 'repair' && <><span class="ps-chip">{kpi('repairDays')} days</span> Median time to close a repair</>}
@@ -276,7 +278,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
     {kind === 'rents' && <><span class="ps-chip">2026</span> From the rentals we manage</>}
     {kind === 'reviews' && <><span class="ps-chip">{company.reviews.rating} of 5</span> Rated on Google</>}
     {kind === 'areas' && <><span class="ps-chip">{areaRegions.length} regions</span> Across Central Ohio</>}
-  </div>
+  </div>}
 </figure>
 
 <style>
@@ -294,7 +296,6 @@ const maxBed = Math.max(...beds.map((x) => x.v));
     .ps-side-left .ps-frame { margin-left: auto; }
     .ps-side-left .ps-card { right: auto; left: 0; }
   }
-  @media (min-width: 640px) { .ps-side-left .ps-pill { left: auto; right: 5%; } }
 
   /* Group photos: full-width photo, card tucked under its bottom edge on every screen. */
   .ps.ps-below .ps-frame { width: 100%; }
@@ -305,8 +306,6 @@ const maxBed = Math.max(...beds.map((x) => x.v));
     .ps.ps-below .ps-card { margin-top: -14px; }
     .ps.ps-below.ps-side-left .ps-card { margin-top: -14px; }
   }
-  .ps.ps-below .ps-pill { position: relative; left: auto; right: auto; bottom: auto; translate: none;
-    display: flex; width: max-content; margin: -14px 24px 0 auto; }
   .ps-num { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; position: relative; }
   .ps-num::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: var(--color-wash); }
   .ps-num li { position: relative; display: flex; align-items: center; gap: 9px; font-weight: 600; }
@@ -328,10 +327,7 @@ const maxBed = Math.max(...beds.map((x) => x.v));
     .ps { margin-bottom: 8px; }
     .ps-card { position: relative; right: auto; bottom: auto; width: min(270px, 82%);
       margin: -64px 12px 0 auto; padding-bottom: 20px; }
-    .ps .ps-pill { position: relative; left: auto; bottom: auto; translate: none; z-index: 4;
-      display: flex; width: max-content; max-width: calc(100% - 24px); margin: -14px 20px 0 auto; }
     .ps-side-left .ps-card { margin: -64px auto 0 12px; }
-    .ps.ps-side-left .ps-pill { margin: -14px auto 0 20px; }
   }
 
   .ps-head { display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -397,14 +393,18 @@ const maxBed = Math.max(...beds.map((x) => x.v));
   .ps-pin-n { fill: #fff; font-size: 10px; font-weight: 800; text-anchor: middle; font-family: var(--font-sans); }
   .ps-pin-l { fill: var(--color-navy); font-size: 9.5px; font-weight: 700; text-anchor: middle; font-family: var(--font-sans); }
 
-  /* The pill under the card, overlapping the photo's bottom edge. */
-  .ps-pill { position: absolute; z-index: 3; left: 50%; bottom: -17px; translate: -50% 0;
+  /* The pill sits on the photo's TOP edge, on the side away from the card, so the
+     two never touch (Andrew, 2026-12-16: they were overlapping at the bottom). */
+  .ps-pill { position: absolute; z-index: 4; left: 5%; top: -15px;
     display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
     background: #fff; border: 1px solid var(--color-line); border-radius: 999px; padding: 6px 13px 6px 6px;
     box-shadow: 0 10px 24px -12px rgb(18 49 67 / .4);
     font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--color-navy); }
-  /* Pill sits under the opposite lower corner from the card. */
-  @media (min-width: 640px) { .ps-pill { left: 5%; right: auto; translate: none; } }
+  .ps-side-left .ps-pill { left: auto; right: 5%; }
+  @media (max-width: 639px) {
+    .ps-pill { left: 12px; max-width: calc(100% - 24px); }
+    .ps-side-left .ps-pill { left: auto; right: 12px; }
+  }
   @media (max-width: 420px) { .ps-pill { font-size: 11.5px; } }
   .ps-chip { background: var(--color-crimson); color: #fff; font-weight: 800; font-size: 11px;
     padding: 3px 8px; border-radius: 999px; letter-spacing: .02em; }
