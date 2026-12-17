@@ -171,22 +171,11 @@ const schemaNodes = [
     answer={`${company.name} manages single-family and small multifamily rentals in ${markets.length} Central Ohio communities across seven counties, from Columbus out to Delaware, Newark, Lancaster and Marysville. Pricing is flat and the leasing fee is ${usd(pricing.leasingFee)} in every one of them.`}
     breadcrumbs={breadcrumbs}
     secondaryCta={{ label: 'See pricing', href: '/pricing/' }}
-    image={{ src: "sunset-subdivision", alt: "An aerial view of a subdivision of homes at sunset", widths: [640, 1000, 1400], ratio: 1.5 }}
-    story="areas"
+    background={{ src: "/images/photos/map-pins-band", widths: [1100, 1700, 2400], width: 2400, height: 686 }}
   />
 
   <!-- COLUMBUS, THE ANCHOR -->
 
-  <div class="wrap">
-    <div class="rounded-[18px] overflow-hidden border border-line" style="aspect-ratio:3.5">
-      <img src="/images/photos/map-pins-band-1100.webp"
-           srcset="/images/photos/map-pins-band-1100.webp 1100w, /images/photos/map-pins-band-1700.webp 1700w, /images/photos/map-pins-band-2400.webp 2400w"
-           sizes="(max-width: 1168px) 100vw, 1120px"
-           alt="A map dotted with red location pins connected by route lines, standing for the communities across Central Ohio where we manage property"
-           width="2400" height="686" loading="lazy" decoding="async"
-           class="w-full h-full object-cover" />
-    </div>
-  </div>
   <section class="band-tight band-wash" aria-labelledby="cbus-h">
     <div class="wrap max-w-[880px]">
       <h2 id="cbus-h" class="text-[clamp(26px,3vw,36px)]">Where is most of the portfolio?</h2>

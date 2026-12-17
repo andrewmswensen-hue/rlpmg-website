@@ -32,6 +32,12 @@ interface Props {
   storyCard?: CustomStory;
   /** Card side, mirroring and crop focus for the story photo. */
   storyPlace?: StoryPlacement;
+  /**
+   * Full-width photo behind the hero, like the homepage skyline. The text sits
+   * in a white card on top. The photo is decorative (alt is empty) because the
+   * card carries all the content. `src` is the base path without the width.
+   */
+  background?: { src: string; widths: number[]; width: number; height: number; focus?: string };
 }
 const {
   eyebrow, title, answer, breadcrumbs = [],
@@ -43,8 +49,50 @@ const {
   story,
   storyCard,
   storyPlace,
+  background,
 } = Astro.props;
 ---
+{background ? (
+<section class="relative isolate overflow-hidden bg-navy">
+  <img
+    src={`${background.src}-${background.widths[1] ?? background.widths[0]}.webp`}
+    srcset={background.widths.map((w) => `${background.src}-${w}.webp ${w}w`).join(', ')}
+    sizes="100vw" alt="" aria-hidden="true" width={background.width} height={background.height}
+    loading="eager" fetchpriority="high" decoding="async"
+    class="absolute inset-0 -z-10 w-full h-full object-cover hero-push"
+    style={background.focus ? `object-position:${background.focus}` : undefined} />
+  <div class="absolute inset-0 -z-10" aria-hidden="true"
+       style="background:linear-gradient(180deg, rgb(11 34 48 / .45) 0%, rgb(11 34 48 / .62) 100%)"></div>
+  <div class="wrap pt-6 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
+    <div class="card !p-6 sm:!p-8 md:!p-10 !rounded-[22px] max-w-[760px]">
+      {breadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-5 text-[13px] text-faint">
+          {breadcrumbs.map((b, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true"> / </span>}
+              {i === breadcrumbs.length - 1
+                ? <span aria-current="page">{b.name}</span>
+                : <a href={b.path} class="no-underline hover:text-crimson">{b.name}</a>}
+            </>
+          ))}
+        </nav>
+      )}
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1 class="text-[clamp(32px,4.2vw,50px)] tracking-[-.022em]">{title}</h1>
+      <p class="text-[18px] sm:text-[20px] text-muted mt-5 max-w-[40em]">{answer}</p>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <a href={primaryCta.href} class="btn btn-primary">{primaryCta.label}</a>
+        {secondaryCta && <a href={secondaryCta.href} class="btn btn-ghost">{secondaryCta.label}</a>}
+      </div>
+      {textLink && (
+        <p class="mt-4 mb-0">
+          <a href={textLink.href} class="text-[17.5px] font-semibold text-crimson no-underline hover:underline">{textLink.label} &rarr;</a>
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+) : (
 <section class="pt-14 pb-10">
   <div class={image ? 'wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,42%)] lg:items-center'
                     : `wrap ${wide ? 'max-w-[1000px]' : 'max-w-[880px]'}`}>
@@ -87,3 +135,4 @@ const {
     )}
   </div>
 </section>
+)}
